@@ -1,0 +1,1320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array,graphicx,pdflscape}
+\usepackage{xcolor,hyperref,xurl,enumitem,caption,pgfplots}
+\pgfplotsset{compat=1.18}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*}
+
+\title{\textbf{Where the Same Songs Travel}\\[4pt]\large Desire, emotional loss and violence in the circulation of popular lyrics across 68 markets}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How does the geographic reach of a recording change what we infer about the portrayal of sexuality in popular music? We link 153,501 classified recordings to 461,447 distinct chart memberships and examine objectification conditional on sexual explicitness. Among explicit recordings observed in one market, the Northern European share coded for objectification was 55.17\%, compared with 61.23\% elsewhere. Among recordings observed in ten or more markets, the corresponding shares were 59.25\% and 53.31\%. The resulting contrast was 11.99 percentage points. Restriction to the same 814 widely circulating recordings preserved a 3.53-point regional gap because different songs reached different numbers of markets in each region. Equal weighting of markets removed the sign reversal. Human interpretations of identical texts reveal a parallel distinction between the presence of a sexual scene and its narrative importance. Together these findings identify a specific source of disagreement in comparative cultural research: the distribution of songs across charts can alter the apparent geography of their meanings even when the words and their assigned scores remain fixed.
+Across 26 dimensions we also examine all pairwise and three-way combinations. In a 51-market panel, the share of classified streams combining affection with heartbreak increased in all ten Northern European markets between 2017 and 2021. Replacement of chart repertoire accounts for most of that increase. These contrasts distinguish the geography of distribution from changes in the narratives present on charts.
+\end{abstract}
+
+\clearpage\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{What travels with a song?}
+A single recording can appear on a dozen charts without changing a word. For a study of writing, it supplies one text. For a study of circulation, its twelve appearances represent twelve distinct entries into national repertoires. For a study of audiences, neither count establishes how often anyone heard it. Choosing among these quantities determines which cultural claim the evidence can support.
+
+This distinction matters particularly for sexuality. A narrator may describe desire in detail while attending to a partner's wishes. Another may mention sex only obliquely while presenting a partner as evidence of rank. A national ordering based on explicitness cannot tell these narratives apart. We ask whether the association between explicit language and the representation of persons as objects differs between narrowly and widely charting repertoire, and whether this contrast survives changes in the unit of comparison.
+
+Earlier work distinguishes degrading from other sexual content \cite{primack}, tracks thematic change within a national chart \cite{christenson}, and measures stylistic change across decades \cite{parada,paradacorrection}. A particularly close precedent examines status markers in 4,117 lyrics across six markets \cite{status}. Research on international listening documents the divergence of chart repertoires \cite{bello}. These approaches leave an empirical question open. How much of a regional contrast survives when both sides contain exactly the same set of recordings? We connect content analysis to the geographic distribution of each recording and answer this question directly.
+
+\section{Design and measurement}
+\subsection{From chart positions to repertoires}
+The historical observation window runs from 1 January 2017 to 13 March 2022. The principal Spotify Top 200 series contains 21,257,472 observations. Overlapping chart collections cannot be added as independent listening events. We retain each native recording identifier once per market across the historical frame, collapsing repeated dates, years and sources. This yields 652,121 distinct recording--market pairs, of which 461,447 (70.8\%) have linked classifications. The 153,501 linked recordings include different editions when their identifiers differ. Covers, remixes and reissues can therefore retain statistical dependence.
+
+We chose breadth over a small annual selection because an annual top 80 captured a median of only 41.7\% of observed streams in the earlier coverage analysis. Even the annual top 200 captured 68.7\%. A short list would preferentially remove the less widely distributed repertoire needed for comparison. Our measure still excludes music outside the observed charts and gives a one-day entry the same membership as a persistent hit.
+
+Northern Europe follows the sovereign-country entries in the UN M49 regional classification available in the chart frame: Denmark, Estonia, Finland, Iceland, Ireland, Latvia, Lithuania, Norway, Sweden, and the United Kingdom \cite{m49}. The Nordic subset is Denmark, Finland, Iceland, Norway, and Sweden. The two labels are not interchangeable. Other Northern European territories without an observed analytical estimate are not silently represented by a neighbouring country.
+
+The comparison comprises the other 58 observed markets. Both groups contain multilingual repertoires. A recording found in just one market may be foreign to that market. Reach measures observed dispersion, independently of the nationality of the artist.
+
+\subsection{Two decisions about a lyric}
+The historical Vertex-based ratings assign ordinal intensities from 0 to 3 across 26 dimensions. We define $E_i$ as explicitness of at least two and $O_i$ as objectification of at least two. The former concerns how directly sexuality is expressed. The latter captures representations that reduce a person to use, display or bodily attributes. These are operational readings of the ratings. They cannot determine authorial intent. Sexual agency is coded separately, so it can coexist with objectification across speakers or verses.
+
+Let $M_{ic}$ indicate chart membership, $b_i=\sum_c M_{ic}$ denote reach, and $w_{ig}=\sum_{c\in g}M_{ic}$ count markets reached in group $g$. For reach band $B$ we estimate
+\[
+ q_{gB}=100\frac{\sum_{i:b_i\in B} w_{ig}E_iO_i}
+ {\sum_{i:b_i\in B} w_{ig}E_i},\qquad
+ D_B=q_{\mathrm{North},B}-q_{\mathrm{Other},B}.
+\]
+The focal contrast is $D_{\geq10}-D_1$. We chose one market as the boundary of observed exclusivity and ten as a round threshold for broad reach. We retained the intermediate group to expose departures from a smooth trend. All choices were exploratory. We used the original historical labels throughout this analysis to keep the measurement rule constant. The separate country index in the appendix includes a human-review sensitivity calculation.
+
+\section{Results}
+\subsection{Less explicit repertoire, yet more objectification conditional on explicitness}
+Of 85,833 Northern European memberships, 7,966 (9.28\%) met the explicitness threshold. Elsewhere 40,413 of 375,614 (10.76\%) did so. Restricting attention to those explicit memberships changes the direction of the comparison. Objectification appeared in 59.43\% versus 56.40\%, respectively. The joint prevalence in \emph{all} memberships was nevertheless lower in the North (5.52\% versus 6.07\%). Readers asking how common the combination is and those asking how explicit songs depict their subjects thus obtain different answers.
+
+\begin{table}[ht]
+\centering
+\caption{Objectification among sexually explicit memberships. Each fraction gives the number meeting both thresholds over the number meeting the explicitness threshold. Differences are in percentage points.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Markets reached & Northern Europe & \% & Other markets & \% & Difference\\
+\midrule
+1 & 672/1,218 &55.17&3,160/5,161&61.23&$-6.06$\\
+2--9 &939/1,477&63.57&6,258/10,165&61.56&$+2.01$\\
+10 or more &3,123/5,271&59.25&13,374/25,087&53.31&$+5.94$\\
+\midrule
+All &4,734/7,966&59.43&22,792/40,413&56.40&$+3.03$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 48,379 explicit memberships represent 11,037 recordings. Just 1,226 of these recordings account for 30,358 memberships. Consequently, the broadest group comprises 11.1\% of the explicit recordings and 62.8\% of their geographic appearances. Its contribution to the aggregate is disproportionate by construction. The Northern European rate peaks in the intermediate group. The largest fall elsewhere occurs between intermediate and broad reach. A simple claim that objectification increases with international success would miss both patterns.
+
+\subsection{Holding the words constant}
+Of the 1,226 widely distributed explicit recordings, 814 appeared in both regions. The remaining 412 appeared only in the comparison group. Restriction to these 814 leaves the Northern numerator and denominator unchanged. In the comparison group, 10,346 of 18,567 memberships now meet the objectification threshold (55.72\%). The excluded recordings contributed 3,028 of 6,520 (46.44\%). Removing them narrows the broad-reach gap from 5.94 to 3.53 points.
+
+This comparison admits an exact interpretation. Within the shared set $S$, let $\pi_{ig}=w_{ig}/\sum_{j\in S}w_{jg}$. Then
+\[
+D_S=100\sum_{i\in S}(\pi_{i,\mathrm{North}}-\pi_{i,\mathrm{Other}})O_i.
+\]
+Every common recording has the same score in both groups. The remaining difference arises entirely from the distribution of market memberships over these recordings. Counting each common recording once per group forces this difference to zero. In this specific restriction, roughly three fifths of the original gap survives identical repertoire membership. This fraction describes a particular sequence of exclusions and reweighting. It does not identify a causal mechanism.
+
+There is a structural asymmetry. Northern Europe contains exactly ten markets here. A recording confined to this group must chart in every one of them to enter the broad band. A recording confined to the other group need reach only ten of 58. Restricting to shared songs addresses the resulting difference in available titles, while unequal opportunities for circulation remain. 
+\subsection{What changes when the comparison is balanced?}
+We drew ten of the other 58 markets without replacement within each of 1,000 draws, retained the ten Northern markets and recalculated reach across the resulting twenty markets. The median narrow gap was $-3.85$ points and the median broad gap $+3.90$. The sign reversal appeared in 788 draws. The broad gap exceeded the narrow gap in 956 draws, with a median contrast of 7.62 points and a central 95\% range from $-0.78$ to $13.92$. These overlapping comparisons describe sensitivity to the choice of countries. They are not independent replications.
+
+\begin{table}[ht]
+\centering
+\caption{Which comparison survives a change of unit? Northern minus comparison group, in percentage points. The narrow band always contains recordings charting in one market.}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Weight and broad reach threshold & Narrow & Broad & Broad minus narrow\\
+\midrule
+Membership, 5 markets & $-6.06$ & 6.25 &12.31\\
+Membership, 10 markets & $-6.06$ &5.94 &11.99\\
+Membership, 20 markets & $-6.06$ &4.52 &10.58\\
+Membership, 30 markets & $-6.06$ &4.22 &10.27\\
+One vote per recording per region, 10 & $-6.06$ &4.03 &10.08\\
+One vote per recording per region, 30 & $-6.06$ &0.03 &6.08\\
+One vote per market, 10 &0.99 &6.16 &5.17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+When each market contributes its own conditional percentage with equal weight, the single-market rate becomes 57.42\% versus 56.43\%. A market with a single eligible observation now counts as much as Brazil with 460. This is the decisive counterexample to interpreting the reversal as a feature of the average country. Conversely, deleting any one market from the aggregation while holding the original reach bands fixed preserves both signs. Sensitivity to weighting is distributed across the sample.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.86\linewidth,height=6.1cm,xmin=-10,xmax=10,ymin=.55,ymax=4.55,
+ytick={1,2,3,4},yticklabels={Equal markets,Shared titles only,All memberships,All memberships},
+ylabel={},xlabel={Northern Europe minus other markets (percentage points)},
+xtick={-10,-5,0,5,10},axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick style={draw=none},
+yticklabel style={font=\small},xticklabel style={font=\small},xmajorgrids,grid style={gray!18}]
+\addplot[gray,thin] coordinates {(0,.55)(0,4.55)};
+\addplot[very thick,blue!65!black,mark=*] coordinates {(-6.06,4)(-6.06,4)};
+\addplot[very thick,blue!65!black] coordinates {(-9.09,4)(-2.91,4)};
+\addplot[very thick,teal!75!black] coordinates {(3.88,3)(7.99,3)};
+\addplot[only marks,mark=square*,teal!75!black,mark size=3pt] coordinates {(5.94,3)(3.53,2)(6.16,1)};
+\addplot[only marks,mark=*,blue!65!black,mark size=3pt] coordinates {(0.99,1)(-6.06,4)};
+\end{axis}
+\end{tikzpicture}
+\caption{Regional differences in objectification among explicit recordings. Circles denote one market and squares at least ten. Lines show recording bootstrap intervals for the two principal estimates. Shared titles necessarily reach more than one market. Equal weighting of markets places both estimates above zero.}
+\end{figure}
+\paragraph{Uncertainty and thresholds.}
+We assigned independent Poisson(1) weights to the 11,037 explicit recording identifiers, preserving all memberships of each recording together. Across 2,000 replicates, the central 95\% interval for the contrast was 8.37 to 15.70 points. The corresponding intervals were $[-9.09,-2.91]$ and $[3.88,7.99]$ for the narrow and broad gaps. Both resampling procedures used separate NumPy default generators seeded with 20261218, sorting recording identifiers and comparison market codes lexicographically. These intervals condition on observed markets, labels and reach. They omit dependence between songs by one artist and uncertainty in text recovery.
+
+Lowering both thresholds to one gives narrow rates of 72.53\% versus 73.71\% and broad rates of 77.39\% versus 75.68\%. Raising both to three gives 26.96\% versus 31.52\% and 33.10\% versus 22.47\%. Direction persists while magnitude depends strongly on what counts as thematic presence. These analyses change the eligible songs and the outcome jointly.
+
+
+\section{The structure of lyrical content across all 26 dimensions}
+\subsection{Moving from a single comparison to the entire repertoire}
+The conditional result raises a wider question. When a chart contains fewer songs about mutual desire, does it also contain fewer portrayals of affection, agency and loss? We examine all 26 original dimensions, the 325 distinct pairs and the 2,600 distinct triples. The full pair estimates are given in Appendix~\ref{pairlist}. For triples we report the largest contrasts using a stated selection rule, alongside theoretically motivated combinations. These are exploratory comparisons of ratings. The number of possible comparisons makes unusually large observed contrasts likely even under modest noise.
+
+In this section the unit of regional comparison is the market. First take the percentage of uniquely identified classified recordings meeting a threshold within each market. Then average the ten Northern percentages or the other 58 percentages with equal weights. This answers a different question from the membership estimates above. The scores here precede the limited review adjustments in the ranking. All 26 historical scores are observed for every linked membership. A joint event always requires the same recording to meet all specified thresholds, regardless of whether its themes occur in the same verse.
+
+For each dimension, the table reports regional means, their difference, the difference after removing Iceland from the Northern mean, and the low and high markets within the North. The Iceland sensitivity is motivated by the concentration of observed maxima and is therefore exploratory. The dimension numbers also identify pairs in the appendix.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrrr}
+\caption{Historical thematic prevalence by market group. Gaps are percentage points. Excl. IS is the recalculated gap.}\\
+\toprule
+Dimension & North & Other & Gap & Excl. IS & Low & High \\
+\midrule\endfirsthead
+\toprule
+Dimension & North & Other & Gap & Excl. IS & Low & High \\
+\midrule\endhead
+1. Explicitness & 9.57 & 10.84 & -1.27 & -1.75 & FI 6.56 & IS 13.91 \\
+2. Desire & 10.52 & 14.61 & -4.09 & -4.21 & FI 8.72 & GB 11.86 \\
+3. Innuendo & 6.29 & 8.93 & -2.64 & -2.66 & SE 5.30 & GB 7.22 \\
+4. Explicit act & 6.10 & 6.46 & -0.36 & -0.74 & FI 4.01 & IS 9.49 \\
+5. Explicit anatomy & 2.96 & 3.02 & -0.06 & -0.20 & SE 2.02 & IS 4.20 \\
+6. Affection & 33.93 & 39.84 & -5.91 & -5.44 & IS 29.66 & SE 36.54 \\
+7. Heartbreak & 19.98 & 23.33 & -3.34 & -3.06 & IS 17.46 & LT 22.02 \\
+8. Infidelity & 2.87 & 3.99 & -1.13 & -1.20 & SE 2.12 & IS 3.50 \\
+9. Transactional sex & 1.26 & 1.24 & 0.02 & -0.08 & SE 0.81 & IS 2.12 \\
+10. Casual sex & 9.54 & 11.52 & -1.98 & -2.40 & FI 7.16 & IS 13.33 \\
+11. Jealousy/possession & 2.87 & 3.54 & -0.67 & -0.66 & SE 2.43 & IE 3.29 \\
+12. Reciprocity & 14.48 & 19.30 & -4.82 & -4.65 & LV 12.58 & SE 16.01 \\
+13. Objectification & 7.36 & 7.54 & -0.18 & -0.68 & SE 4.74 & IS 11.84 \\
+14. Misogyny & 4.14 & 3.66 & 0.48 & 0.13 & SE 2.19 & IS 7.25 \\
+15. Sexual agency & 6.73 & 9.63 & -2.90 & -2.87 & LV 6.06 & IE 7.70 \\
+16. Status symbolism & 4.74 & 4.44 & 0.30 & -0.08 & SE 2.83 & IS 8.17 \\
+17. Commodification & 1.39 & 1.36 & 0.03 & -0.09 & SE 0.77 & IS 2.43 \\
+18. Money & 17.33 & 16.23 & 1.10 & 0.29 & FI 11.09 & IS 24.63 \\
+19. Materialism & 15.39 & 14.36 & 1.03 & 0.21 & FI 9.67 & IS 22.77 \\
+20. Conspicuous spending & 14.84 & 13.88 & 0.96 & 0.15 & FI 9.35 & IS 22.15 \\
+21. Wealth as status & 15.82 & 14.52 & 1.31 & 0.45 & FI 9.92 & IS 23.50 \\
+22. Drugs/alcohol & 12.57 & 12.65 & -0.08 & -0.53 & FI 9.57 & IS 16.64 \\
+23. Crime & 11.22 & 9.26 & 1.96 & 1.44 & FI 6.99 & IS 15.92 \\
+24. Violence & 10.38 & 8.14 & 2.23 & 1.79 & NO 7.75 & IS 14.42 \\
+25. Weapons & 8.21 & 6.29 & 1.92 & 1.50 & FI 5.02 & IS 12.00 \\
+26. Territorial identity & 7.36 & 7.47 & -0.11 & -0.25 & FI 5.63 & GB 9.53 \\
+\bottomrule\end{longtable}
+\endgroup
+
+
+\subsection{Which aspects of sexuality distinguish the repertoires?}
+Desire has a 4.09-point deficit in the Northern market average. For anatomical description the deficit is approximately 0.06 points. Even the highest Northern desire estimate, in the United Kingdom, lies below the comparison mean. Thus the clearest distinction within the sexual domain concerns expressed motivation. A theory predicting uniformly less direct depictions would also predict large differences in acts and anatomy. Those dimensions provide little descriptive support for it.
+
+The distinction extends to relationships. Casual sex is considerably more frequent than infidelity or jealousy in both regions. Transactional sex is rare and near parity. Its proximity to commodification warrants particular caution. If the same exchange is used to justify each label, their conjunction can count one interpretive decision twice. For infidelity and jealousy, a breach of commitment and an emotional reaction may occur separately. Their joint occurrence is below one per cent in the Northern mean. These findings favour separate questions about action, motive and evaluation in future annotation.
+
+\subsection{Gendered representation and material display}
+The Northern mean for objectification is close to that elsewhere, while agency is lower by 2.90 points. Misogyny and status symbolism are somewhat higher. Explicit hostility, treatment of another person as an instrument, and a speaker's ability to pursue a desire are distinct judgments. The aggregate cannot identify whose agency is asserted or whose status is being enhanced. Treating agency as a negative weight against objectification would erase narratives that contain both.
+
+Money, materialism, conspicuous consumption and wealth as status all have higher Northern means. Removing Iceland shrinks the money gap from 1.10 to 0.29 points and the conspicuous consumption gap from 0.96 to 0.15. A regional interpretation of conspicuous display is particularly sensitive to one chart. By contrast the violence gap remains 1.79 points after the same exclusion. Substance references and territorial identity are close to parity despite higher rates of crime, violence and weapons. A general category of transgression would obscure this selectivity.
+
+\subsection{Ten markets, several distinct profiles}
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrrrrrrr}
+\caption{All Northern markets, percentage of distinct classified recordings. DK Denmark, EE Estonia, FI Finland, IS Iceland, IE Ireland, LV Latvia, LT Lithuania, NO Norway, SE Sweden, GB United Kingdom.}\\
+\toprule
+ID & DK & EE & FI & IS & IE & LV & LT & NO & SE & GB \\
+\midrule\endfirsthead
+\toprule
+ID & DK & EE & FI & IS & IE & LV & LT & NO & SE & GB \\
+\midrule\endhead
+1 Explicitness & 9.39 & 9.97 & 6.56 & 13.91 & 9.01 & 11.01 & 9.00 & 8.73 & 7.21 & 10.93 \\
+2 Desire & 11.58 & 10.12 & 8.72 & 11.60 & 10.74 & 10.25 & 10.25 & 10.60 & 9.43 & 11.86 \\
+3 Innuendo & 6.56 & 6.50 & 5.65 & 6.45 & 6.69 & 6.36 & 6.38 & 5.74 & 5.30 & 7.22 \\
+4 Explicit act & 5.80 & 6.33 & 4.01 & 9.49 & 5.65 & 7.19 & 5.73 & 5.48 & 4.24 & 7.09 \\
+5 Explicit anatomy & 3.10 & 3.17 & 2.07 & 4.20 & 2.63 & 3.55 & 2.72 & 2.81 & 2.02 & 3.30 \\
+6 Affection & 32.39 & 35.03 & 32.52 & 29.66 & 36.38 & 31.38 & 36.42 & 35.87 & 36.54 & 33.07 \\
+7 Heartbreak & 18.02 & 21.63 & 19.24 & 17.46 & 20.97 & 19.09 & 22.02 & 21.65 & 21.13 & 18.61 \\
+8 Infidelity & 2.71 & 2.92 & 2.34 & 3.50 & 3.11 & 3.08 & 2.87 & 2.74 & 2.12 & 3.27 \\
+9 Transactional sex & 1.19 & 1.18 & 0.82 & 2.12 & 1.11 & 1.67 & 1.28 & 0.97 & 0.81 & 1.43 \\
+10 Casual sex & 9.72 & 9.44 & 7.16 & 13.33 & 9.03 & 10.73 & 8.73 & 9.08 & 7.33 & 10.88 \\
+11 Jealousy/possession & 2.65 & 2.89 & 2.59 & 2.81 & 3.29 & 3.05 & 3.16 & 2.73 & 2.43 & 3.09 \\
+12 Reciprocity & 14.22 & 15.15 & 13.97 & 12.97 & 15.82 & 12.58 & 14.77 & 14.81 & 16.01 & 14.55 \\
+13 Objectification & 7.12 & 7.72 & 4.83 & 11.84 & 6.32 & 9.63 & 7.12 & 6.37 & 4.74 & 7.92 \\
+14 Misogyny & 3.66 & 4.54 & 2.78 & 7.25 & 3.34 & 6.09 & 4.16 & 3.51 & 2.19 & 3.83 \\
+15 Sexual agency & 6.61 & 6.73 & 6.25 & 6.48 & 7.70 & 6.06 & 7.25 & 6.68 & 6.14 & 7.43 \\
+16 Status symbolism & 4.25 & 4.78 & 2.84 & 8.17 & 4.09 & 6.28 & 4.86 & 4.01 & 2.83 & 5.31 \\
+17 Commodification & 1.26 & 1.39 & 0.92 & 2.43 & 1.19 & 1.98 & 1.42 & 1.06 & 0.77 & 1.44 \\
+18 Money & 20.36 & 16.19 & 11.09 & 24.63 & 14.99 & 20.12 & 15.59 & 14.25 & 15.58 & 20.48 \\
+19 Materialism & 17.63 & 15.03 & 9.67 & 22.77 & 12.81 & 18.40 & 14.25 & 12.58 & 12.86 & 17.86 \\
+20 Conspicuous spending & 16.78 & 14.59 & 9.35 & 22.15 & 12.64 & 17.72 & 13.96 & 12.27 & 11.49 & 17.51 \\
+21 Wealth as status & 17.86 & 15.32 & 9.92 & 23.50 & 13.47 & 18.77 & 14.75 & 12.88 & 13.11 & 18.66 \\
+22 Drugs/alcohol & 12.59 & 12.35 & 9.57 & 16.64 & 10.60 & 14.74 & 11.06 & 11.63 & 12.62 & 13.91 \\
+23 Crime & 12.04 & 9.39 & 6.99 & 15.92 & 10.32 & 11.96 & 9.44 & 8.53 & 12.56 & 15.04 \\
+24 Violence & 9.51 & 9.18 & 8.05 & 14.42 & 10.16 & 11.25 & 9.05 & 7.75 & 11.07 & 13.35 \\
+25 Weapons & 7.71 & 7.36 & 5.02 & 12.00 & 7.94 & 9.01 & 7.30 & 5.86 & 8.96 & 10.92 \\
+26 Territorial identity & 7.79 & 6.09 & 5.63 & 8.69 & 7.52 & 7.30 & 5.72 & 6.90 & 8.45 & 9.53 \\
+\bottomrule\end{longtable}
+\endgroup
+
+
+Iceland has the largest estimate on 18 of 26 dimensions, yet the lowest affection estimate. Its high scores extend across materially and semantically related labels. Eighteen maxima should therefore carry less evidential weight than 18 independent observations. In Finland, relatively low explicitness and low material display coexist with an affection rate below the Northern mean. Sweden combines the highest affection and reciprocity with the lowest objectification. Its high crime--violence overlap, examined below, complicates any ordering from gentle to aggressive repertoire.
+
+Denmark and Norway differ more in material imagery than in desire paired with reciprocity. Ireland has the highest agency score, while the United Kingdom has the highest desire, innuendo and territorial identity. Estonia and Lithuania have similar affection--heartbreak overlap. Latvia stands apart from them in objectification and in the overlap of all four material dimensions. These contrasts describe the repertoire that reached each chart. A market code cannot identify the language, residence or intentions of the authors.
+
+\section{Which themes travel together?}
+\subsection{Frequency, dependence and the risk of double counting}
+For market $c$, let $p_{ac}$ and $p_{bc}$ denote proportions meeting the two thresholds. We calculate the joint proportion $p_{abc}$, where the final subscript identifies the market, and the excess in percentage points
+\[
+ E_{ab,c}=100(p_{abc}-p_{ac}p_{bc}).
+\]
+The product is the expected overlap under independent assignment within a market with fixed marginal proportions. Averaging this excess across markets avoids treating differences between market means as within-song association. It remains sensitive to base rates, common genres, language and overlapping coding rules. It is neither an adjusted causal effect nor a correlation coefficient.
+
+Of 325 pairs, 228 have positive excess in all ten Northern markets and 66 have negative excess in all ten. The remaining 31 fail one of these strict sign criteria. Shared recordings and a common scoring instrument can generate recurrent signs. The next table selects the twelve largest absolute regional differences in excess. Its final column counts Northern markets whose excess exceeds the other-group mean.
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrrr}
+\caption{Largest contrasts in within-market excess. N denotes Northern Europe and O the other markets.}\\
+\toprule
+Pair & Joint N & Joint O & Excess N & Excess O & Gap & Above \\
+\midrule\endfirsthead
+\toprule
+Pair & Joint N & Joint O & Excess N & Excess O & Gap & Above \\
+\midrule\endhead
+Desire+Innuendo & 4.79 & 7.61 & 4.13 & 5.92 & -1.79 & 0 \\
+Crime+Violence & 8.39 & 6.48 & 7.17 & 5.46 & 1.71 & 8 \\
+Desire+Reciprocity & 3.93 & 7.26 & 2.41 & 4.06 & -1.65 & 0 \\
+Desire+Sexual agency & 5.06 & 7.78 & 4.35 & 5.99 & -1.64 & 0 \\
+Casual sex+Sexual agency & 2.75 & 5.06 & 2.10 & 3.73 & -1.63 & 0 \\
+Desire+Casual sex & 5.99 & 8.63 & 4.98 & 6.58 & -1.61 & 0 \\
+Violence+Weapons & 7.21 & 5.44 & 6.32 & 4.76 & 1.56 & 8 \\
+Innuendo+Casual sex & 3.18 & 5.35 & 2.57 & 4.09 & -1.52 & 0 \\
+Crime+Weapons & 6.97 & 5.30 & 6.00 & 4.50 & 1.49 & 8 \\
+Reciprocity+Sexual agency & 3.32 & 5.91 & 2.34 & 3.79 & -1.44 & 0 \\
+Innuendo+Sexual agency & 3.08 & 5.14 & 2.65 & 4.04 & -1.38 & 0 \\
+Casual sex+Reciprocity & 1.62 & 4.01 & 0.25 & 1.62 & -1.37 & 0 \\
+\bottomrule\end{longtable}
+\endgroup
+
+
+Desire and reciprocity appear together in 3.93\% of the Northern repertoire and 7.26\% elsewhere. Their excesses are 2.41 and 4.06 points. Of the 3.33-point joint gap, about half is accounted for arithmetically by different marginal products. The rest reflects a difference in their tendency to occur together. For crime and violence the joint gap is 1.91 points and the excess gap approximately 1.71. Most of the latter contrast survives removal of the independence benchmark.
+
+Affection and reciprocity provide a counterexample. Their overlap is lower in the North (12.45 versus 15.19\%), yet their excess is higher (7.52 versus 7.02 points). Given how often each label appears, they are more closely associated in absolute excess terms. Affection and money exhibit the strongest negative Northern excess, about $-4.48$ points. The two themes still appear together in 1.34\% of recordings. A plausible explanation is sorting between musical repertoires. A competing explanation is competition for salience in a rubric that privileges central themes. Comparing verse-level codes with whole-song judgments could distinguish the two.
+
+\subsection{Three-way and four-way configurations}
+For binary indicators $X,Y,Z$ within one market, we also calculate
+\[
+ K=100\,\mathbb E[(X-\bar X)(Y-\bar Y)(Z-\bar Z)].
+\]
+Equivalently, subtract the three products of a marginal and the complementary pair proportion from the triple proportion, then add twice the product of all three marginals and multiply by 100. This third central moment characterises joint departures around the three means. It can be large for overlapping definitions. It is distinct from a fitted three-way log-linear interaction. We rank all triples by the absolute difference in mean $K$ between groups.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrr}
+\caption{Twelve largest absolute contrasts in third central moments. Numbers refer to the dimension key above.}\\
+\toprule
+Dimensions & Joint N & Joint O & $K_N$ & $K_O$ & Difference \\
+\midrule\endfirsthead
+\toprule
+Dimensions & Joint N & Joint O & $K_N$ & $K_O$ & Difference \\
+\midrule\endhead
+23, 24, 25 & 6.51 & 4.89 & 4.38 & 3.26 & 1.12 \\
+18, 19, 21 & 13.64 & 12.42 & 7.21 & 6.27 & 0.94 \\
+19, 20, 21 & 13.71 & 12.54 & 7.62 & 6.74 & 0.88 \\
+18, 20, 21 & 12.87 & 11.72 & 6.77 & 5.93 & 0.84 \\
+18, 19, 20 & 12.92 & 11.88 & 6.90 & 6.08 & 0.82 \\
+10, 12, 15 & 1.31 & 3.38 & 0.67 & 1.43 & -0.76 \\
+2, 10, 15 & 2.43 & 4.75 & 1.39 & 2.13 & -0.74 \\
+3, 10, 15 & 1.44 & 3.27 & 0.84 & 1.56 & -0.72 \\
+2, 3, 10 & 2.67 & 4.97 & 1.62 & 2.32 & -0.70 \\
+18, 21, 23 & 6.38 & 5.38 & 2.90 & 2.21 & 0.69 \\
+19, 21, 23 & 6.29 & 5.32 & 3.02 & 2.35 & 0.67 \\
+18, 19, 23 & 6.17 & 5.27 & 2.80 & 2.13 & 0.67 \\
+\bottomrule\end{longtable}
+\endgroup
+
+
+Crime, violence and weapons form the leading three-way contrast. The four possible triples formed from the four material labels occupy the next four positions. The latter pattern is a warning about redundancy. In the North, 12.71\% of recordings meet all four material thresholds, compared with 14.84\% meeting the conspicuous consumption threshold. A single material narrative can therefore contribute to several high-ranking combinations. A useful future test would remove each repeated cue from the text presented to coders and measure how many labels change together.
+
+Casual sex, agency and reciprocity have the opposite regional ordering. Their overlap is 1.31\% in the North and 3.38\% elsewhere. The co-presence of reciprocity and objectification is especially uncommon in the North. Before inferring a difference in interpersonal scripts, one should test whether annotators treat these labels as mutually exclusive when different speakers or different moments support both.
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrrrrr}
+\caption{Joint prevalence in each Northern market. Ranges require every numbered dimension from the first through the last.}\\
+\toprule
+Market & 6+7 & 2+12 & 2+12+15 & 10+13 & 18--21 & 23+24 & 23--25 & 12+13 \\
+\midrule\endfirsthead
+\toprule
+Market & 6+7 & 2+12 & 2+12+15 & 10+13 & 18--21 & 23+24 & 23--25 & 12+13 \\
+\midrule\endhead
+DK & 11.10 & 4.26 & 3.13 & 5.50 & 13.97 & 7.78 & 5.98 & 0.40 \\
+EE & 13.20 & 4.14 & 3.06 & 5.90 & 12.49 & 7.22 & 5.57 & 0.38 \\
+FI & 11.41 & 3.39 & 2.66 & 3.67 & 7.53 & 5.20 & 3.69 & 0.24 \\
+IS & 10.40 & 3.67 & 2.79 & 9.51 & 19.55 & 12.20 & 9.75 & 0.39 \\
+IE & 12.62 & 4.36 & 3.47 & 4.98 & 10.79 & 8.30 & 6.39 & 0.45 \\
+LV & 11.30 & 3.22 & 2.43 & 7.35 & 15.34 & 9.06 & 6.92 & 0.40 \\
+LT & 12.90 & 4.00 & 3.25 & 5.41 & 12.16 & 7.46 & 5.75 & 0.31 \\
+NO & 13.07 & 3.92 & 3.01 & 5.10 & 10.46 & 6.01 & 4.55 & 0.31 \\
+SE & 13.31 & 4.01 & 2.98 & 3.59 & 9.69 & 9.33 & 7.51 & 0.34 \\
+GB & 10.97 & 4.37 & 3.28 & 6.38 & 15.09 & 11.33 & 9.00 & 0.55 \\
+North & 12.03 & 3.93 & 3.01 & 5.74 & 12.71 & 8.39 & 6.51 & 0.38 \\
+Other & 15.23 & 7.26 & 5.51 & 5.97 & 11.55 & 6.48 & 4.89 & 1.25 \\
+\bottomrule\end{longtable}
+\endgroup
+
+
+The most extreme Iceland--Finland contrasts include all four material indicators (19.55 versus 7.53\%) and crime, violence and weapons (9.75 versus 3.69\%). For desire, reciprocity and agency the corresponding difference is only 0.13 points. The same two markets can therefore be far apart on one configuration and nearly indistinguishable on another. Sweden's armed-violence configuration reaches 7.51\% alongside its low objectification score. The empirical separation of these domains argues against treating them as interchangeable indicators of one underlying disposition.
+
+
+
+\section{How far does the same-repertoire result extend?}
+\subsection{A common distribution across all 26 dimensions}
+The earlier comparison of 814 recordings concerned widely charting explicit songs. We now remove both restrictions and retain the equal-market interpretation. This produces a distribution over recordings for each group. Imagine choosing a market uniformly, then choosing a classified title uniformly within that market. Let $n_c$ be the classified repertoire size and define
+\[
+ u_i=\frac{1}{10}\sum_{c\in N}\frac{M_{ic}}{n_c},
+ \qquad v_i=\frac{1}{58}\sum_{c\in O}\frac{M_{ic}}{n_c}.
+\]
+The group difference for any binary outcome $z$ is $100\sum_i(u_i-v_i)z_i$. Let $S$ comprise the recordings with both weights positive. Separating this sum over $S$ and its complement gives two additive contributions. The shared contribution includes the unequal total weight of shared songs. We therefore also divide the two sets of shared weights by their respective totals to compare the distribution of precisely the same titles.
+
+Only 15,313 recordings appear on both sides, compared with 25,401 observed solely in the North and 112,787 solely elsewhere. Yet the common titles account for 69.66\% of the Northern distribution and 48.59\% of the comparison distribution. A uniformly sampled market followed by a uniformly sampled title thus yields a very different picture of overlap from a count of unique identifiers.
+
+One further distinction separates sharing a title from assigning it the same weight. Matching the smaller weight of every recording across groups gives $\sum_i\min(u_i,v_i)=0.4173$. The unmatched 58.27\% is the total variation distance between the two distributions. On the matched portion, every lyrical indicator has exactly the same contribution on both sides. This is an algebraic consequence of using one score per recording. It yields a common benchmark against which any proposed regional explanation can be evaluated.
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrr}
+\caption{Northern minus other markets in points. Shared and Exclusive sum to Gap before rounding. Same titles renormalises each group over the common set. Text unit uses the independent deduplication rule described below.}\\
+\toprule
+Outcome & Gap & Shared & Exclusive & Same titles & Text unit \\
+\midrule\endfirsthead
+\toprule
+Outcome & Gap & Shared & Exclusive & Same titles & Text unit \\
+\midrule\endhead
+Explicitness & -1.27 & 2.39 & -3.66 & -0.00 & -1.17 \\
+Desire & -4.09 & 1.58 & -5.67 & -1.85 & -4.04 \\
+Innuendo & -2.64 & 0.78 & -3.43 & -1.45 & -2.59 \\
+Explicit act & -0.36 & 1.75 & -2.11 & 0.43 & -0.31 \\
+Explicit anatomy & -0.06 & 0.74 & -0.80 & -0.00 & -0.03 \\
+Affection & -5.91 & 5.83 & -11.74 & -3.19 & -5.94 \\
+Heartbreak & -3.34 & 3.58 & -6.93 & -1.62 & -3.39 \\
+Infidelity & -1.13 & 0.68 & -1.81 & -0.05 & -1.09 \\
+Transactional sex & 0.02 & 0.36 & -0.34 & 0.06 & 0.01 \\
+Casual sex & -1.98 & 2.20 & -4.17 & -0.27 & -1.91 \\
+Jealousy/possession & -0.67 & 0.47 & -1.14 & -0.47 & -0.66 \\
+Reciprocity & -4.82 & 1.94 & -6.76 & -2.77 & -4.82 \\
+Objectification & -0.18 & 2.21 & -2.39 & 0.74 & -0.11 \\
+Misogyny & 0.48 & 1.57 & -1.09 & 0.96 & 0.50 \\
+Sexual agency & -2.90 & 0.62 & -3.52 & -2.16 & -2.87 \\
+Status symbolism & 0.30 & 1.43 & -1.13 & 0.40 & 0.29 \\
+Commodification & 0.03 & 0.41 & -0.38 & 0.08 & 0.03 \\
+Money & 1.10 & 4.69 & -3.59 & 1.47 & 1.16 \\
+Materialism & 1.03 & 4.28 & -3.25 & 1.34 & 1.08 \\
+Conspicuous spending & 0.96 & 4.12 & -3.16 & 1.13 & 1.04 \\
+Wealth as status & 1.31 & 4.40 & -3.10 & 1.34 & 1.35 \\
+Drugs/alcohol & -0.08 & 3.35 & -3.42 & 1.39 & -0.02 \\
+Crime & 1.96 & 3.38 & -1.42 & 1.89 & 1.99 \\
+Violence & 2.23 & 3.26 & -1.02 & 1.78 & 2.24 \\
+Weapons & 1.92 & 2.76 & -0.84 & 1.69 & 1.91 \\
+Territorial identity & -0.11 & 1.78 & -1.88 & 0.67 & -0.02 \\
+Affection + heartbreak & -3.21 & 1.98 & -5.19 & -1.37 & -3.22 \\
+Desire + reciprocity & -3.32 & 0.17 & -3.49 & -1.63 & -3.32 \\
+Desire + reciprocity + agency & -2.51 & 0.08 & -2.58 & -1.37 & -2.50 \\
+Casual sex + reciprocity & -2.39 & -0.00 & -2.38 & -0.83 & -2.37 \\
+Explicitness + objectification & -0.22 & 1.73 & -1.95 & 0.53 & -0.13 \\
+Objectification + misogyny & 0.48 & 1.38 & -0.90 & 0.85 & 0.50 \\
+All four material themes & 1.15 & 3.68 & -2.53 & 1.18 & 1.21 \\
+Crime + violence & 1.91 & 2.67 & -0.77 & 1.50 & 1.92 \\
+Crime + violence + weapons & 1.62 & 2.15 & -0.53 & 1.28 & 1.64 \\
+Reciprocity + objectification & -0.88 & -0.00 & -0.87 & -0.19 & -0.85 \\
+\bottomrule\end{longtable}
+\endgroup
+
+For explicitness, the regional gap of $-1.27$ points falls to nearly zero on the normalised common repertoire. For desire, a gap of $-1.85$ remains, and for agency the residual is $-2.16$. In contrast, objectification moves from $-0.18$ overall to $+0.74$ on shared titles. This sign change concerns all classified songs. The earlier sign reversal conditioned on explicitness and compared reach bands. Confusing the two would mistake a difference in conditioning for a replication.
+
+For crime, violence and weapons the common-title difference remains $+1.28$ points against $+1.62$ overall. Thus much of the contrast can be observed even after restricting both groups to identical titles. For substance references, near parity across complete repertoires conceals a common-title difference of $+1.39$ points. A country-level comparison that stops at the marginal rate would overlook this pattern.
+
+\subsection{A consistency test using repeated lyric texts}
+Different recording identifiers sometimes link to the same stored lyric text. The 153,501 identifiers reduce to 148,331 distinct text hashes. Among the 3,234 hashes associated with multiple identifiers (8,404 recordings), 1,508 show different ordinal ratings on at least one dimension. For 613 hashes, involving 1,794 recordings, at least one disagreement crosses the threshold of two. Reciprocity accounts for the most such groups (124), followed by affection (63) and heartbreak (56). An identical hash establishes equality of stored text under the hashing procedure. It cannot establish equality of contextual metadata, inference settings, source completeness or performance.
+
+We excluded all 613 threshold-discordant groups. Within each market we then retained one occurrence of each remaining hash, giving 452,144 market--text pairs. Every retained duplicate has the same binary profile, so choosing a representative cannot change any binary event. Across 26 individual dimensions and 25 combinations the maximum absolute shift in the regional gap was 0.101 points. Aggregate stability here coexists with substantial inconsistency for individual texts. Repeated hashes are a selected sample of recordings, so their disagreement rate cannot estimate general error.
+
+\subsection{Does the direction depend on the threshold or one market?}
+We repeated the comparisons at scores of at least one and exactly three, changing every component of each combination together. At the primary threshold we also removed each of the 68 markets in turn and recomputed the two regional averages. The resulting ranges measure influence, without a probabilistic interpretation.
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrr}
+\caption{Regional gaps under three thresholds and extremes after omitting one market at a time. The omission columns use threshold two.}\\
+\toprule
+Outcome & At least 1 & At least 2 & Only 3 & Min. omission & Max. omission \\
+\midrule\endfirsthead
+\toprule
+Outcome & At least 1 & At least 2 & Only 3 & Min. omission & Max. omission \\
+\midrule\endhead
+Explicitness & -2.43 & -1.27 & -0.50 & -1.75 & -0.93 \\
+Desire & -3.19 & -4.09 & -2.18 & -4.24 & -3.83 \\
+Innuendo & -2.84 & -2.64 & -0.04 & -2.75 & -2.47 \\
+Explicit act & -1.11 & -0.36 & -0.42 & -0.74 & -0.13 \\
+Explicit anatomy & -0.77 & -0.06 & -0.01 & -0.20 & 0.04 \\
+Affection & -5.37 & -5.91 & -4.84 & -6.20 & -5.44 \\
+Heartbreak & -3.06 & -3.34 & -2.99 & -3.57 & -3.06 \\
+Infidelity & -1.64 & -1.13 & -0.53 & -1.20 & -1.05 \\
+Transactional sex & 0.21 & 0.02 & 0.03 & -0.08 & 0.07 \\
+Casual sex & -1.92 & -1.98 & -1.06 & -2.40 & -1.71 \\
+Jealousy/possession & -3.39 & -0.67 & -0.05 & -0.72 & -0.62 \\
+Reciprocity & -5.49 & -4.82 & -0.81 & -5.03 & -4.61 \\
+Objectification & -1.75 & -0.18 & 0.03 & -0.68 & 0.11 \\
+Misogyny & 1.44 & 0.48 & 0.03 & 0.13 & 0.70 \\
+Sexual agency & -3.11 & -2.90 & -0.39 & -3.00 & -2.73 \\
+Status symbolism & 0.10 & 0.30 & 0.03 & -0.08 & 0.51 \\
+Commodification & 0.20 & 0.03 & 0.04 & -0.09 & 0.10 \\
+Money & 0.66 & 1.10 & 0.69 & 0.29 & 1.79 \\
+Materialism & 0.44 & 1.03 & 0.76 & 0.21 & 1.66 \\
+Conspicuous spending & 0.50 & 0.96 & 0.71 & 0.15 & 1.57 \\
+Wealth as status & 0.51 & 1.31 & 0.79 & 0.45 & 1.96 \\
+Drugs/alcohol & -0.03 & -0.08 & 0.10 & -0.53 & 0.26 \\
+Crime & 2.27 & 1.96 & 0.69 & 1.44 & 2.43 \\
+Violence & 2.68 & 2.23 & 0.99 & 1.79 & 2.53 \\
+Weapons & 1.94 & 1.92 & 0.82 & 1.50 & 2.27 \\
+Territorial identity & -0.61 & -0.11 & -0.01 & -0.35 & 0.12 \\
+Affection + heartbreak & -3.23 & -3.21 & -1.25 & -3.35 & -3.03 \\
+Desire + reciprocity & -4.55 & -3.32 & -0.15 & -3.42 & -3.15 \\
+Desire + reciprocity + agency & -3.64 & -2.51 & -0.13 & -2.58 & -2.38 \\
+Casual sex + reciprocity & -3.29 & -2.39 & -0.03 & -2.45 & -2.27 \\
+Explicitness + objectification & -1.68 & -0.22 & 0.01 & -0.63 & 0.01 \\
+Objectification + misogyny & 1.19 & 0.48 & 0.03 & 0.16 & 0.68 \\
+All four material themes & 0.84 & 1.15 & 0.60 & 0.39 & 1.73 \\
+Crime + violence & 2.22 & 1.91 & 0.78 & 1.48 & 2.26 \\
+Crime + violence + weapons & 1.90 & 1.62 & 0.65 & 1.26 & 1.93 \\
+Reciprocity + objectification & -3.05 & -0.88 & 0.00 & -0.90 & -0.82 \\
+\bottomrule\end{longtable}
+\endgroup
+
+The crime--violence--weapons gap remains positive across all three thresholds and ranges from 1.26 to 1.93 points under single-market omissions. The direction for desire and reciprocity also persists, but the gap contracts to just $-0.15$ points when both must receive the maximum rating. An interpretation about the most intense depictions would consequently have little quantitative support. The objectification contrast crosses zero under both forms of sensitivity analysis. These checks distinguish hypotheses worth replicating from contrasts too dependent on a particular decision rule.
+\section{From chart presence to observed listening}
+\subsection{Three weighting rules applied to the same recordings}
+We restrict the analysis to a single daily chart source (MGD), the five calendar years 2017--2021 and 51 markets observed throughout, including all ten Northern markets. The 278,209 classified recording--market--year observations represent 78,275 recording identifiers. All agree on all 26 ratings with the historical recording table. The comparison group now comprises 41 markets. These restrictions change the source, period and composition of the sample. Within the panel we vary the weighting rule while holding its rows constant.
+
+For an event $A$ we estimate its percentage within each market and year as
+\[
+ 100\frac{\sum_i w_{icy}\mathbf 1(A_i)}{\sum_i w_{icy}},
+ \qquad w_{icy}\in\{1,\text{observed chart days},\text{observed chart streams}\}.
+\]
+We average market--year percentages equally. Re-entry contributes to chart days. Stream shares refer to classified chart streams only. In 2021 the median market coverage of observed stream volume was 73.1\%. Listener counts, off-chart listening, purchases and earnings are unavailable. The term \emph{alone} below excludes only the other member of the affection--heartbreak pair. Other themes can occur freely.
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrrr}
+\caption{All dimensions. Each cell is an equal average of market--year percentages.}\\
+\toprule
+Theme & N titles & N days & N streams & O titles & O days & O streams \\
+\midrule\endfirsthead
+\toprule
+Theme & N titles & N days & N streams & O titles & O days & O streams \\
+\midrule\endhead
+Explicitness & 8.90 & 9.82 & 9.48 & 12.00 & 15.18 & 16.64 \\
+Desire & 10.32 & 12.67 & 12.67 & 18.38 & 24.33 & 27.23 \\
+Innuendo & 6.68 & 8.46 & 8.32 & 11.40 & 14.71 & 16.58 \\
+Explicit act & 5.31 & 5.31 & 5.23 & 6.80 & 8.39 & 9.20 \\
+Explicit anatomy & 2.61 & 2.78 & 2.69 & 2.92 & 3.55 & 3.46 \\
+Affection & 35.80 & 41.32 & 41.37 & 42.26 & 48.04 & 47.89 \\
+Heartbreak & 20.59 & 23.98 & 24.12 & 24.94 & 27.94 & 28.18 \\
+Infidelity & 2.78 & 2.49 & 2.43 & 5.02 & 6.31 & 6.53 \\
+Transactional sex & 1.27 & 1.26 & 1.34 & 1.23 & 1.24 & 1.20 \\
+Casual sex & 8.99 & 10.16 & 10.17 & 13.40 & 16.65 & 17.86 \\
+Jealousy/possession & 2.95 & 3.39 & 3.61 & 4.10 & 4.78 & 5.22 \\
+Reciprocity & 16.09 & 19.26 & 19.53 & 23.23 & 28.98 & 30.85 \\
+Objectification & 6.85 & 7.33 & 6.91 & 7.93 & 9.41 & 9.67 \\
+Misogyny & 3.53 & 3.08 & 2.71 & 3.16 & 2.81 & 2.57 \\
+Sexual agency & 6.87 & 8.61 & 9.09 & 12.20 & 16.31 & 18.43 \\
+Status symbolism & 4.51 & 5.38 & 5.17 & 4.44 & 5.31 & 5.46 \\
+Commodification & 1.33 & 1.24 & 1.33 & 1.38 & 1.48 & 1.47 \\
+Money & 17.45 & 17.75 & 17.21 & 16.87 & 16.31 & 16.29 \\
+Materialism & 15.80 & 16.86 & 16.29 & 15.10 & 15.13 & 15.32 \\
+Conspicuous spending & 15.52 & 16.62 & 16.20 & 14.91 & 15.19 & 15.55 \\
+Wealth as status & 16.32 & 17.18 & 16.68 & 15.22 & 15.02 & 15.18 \\
+Drugs/alcohol & 12.42 & 12.98 & 12.85 & 13.96 & 15.31 & 16.30 \\
+Crime & 10.71 & 9.74 & 9.19 & 9.07 & 7.67 & 7.37 \\
+Violence & 9.63 & 7.92 & 7.45 & 7.26 & 5.75 & 5.50 \\
+Weapons & 7.69 & 6.49 & 6.07 & 5.83 & 5.07 & 4.82 \\
+Territorial identity & 7.71 & 8.25 & 8.49 & 7.74 & 7.02 & 7.07 \\
+\bottomrule\end{longtable}
+\endgroup
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrrr}
+\caption{Combinations. $^*$Excludes the other affective category only. Each cell is an equal average of market--year percentages.}\\
+\toprule
+Theme & N titles & N days & N streams & O titles & O days & O streams \\
+\midrule\endfirsthead
+\toprule
+Theme & N titles & N days & N streams & O titles & O days & O streams \\
+\midrule\endhead
+Affection alone$^*$ & 22.93 & 25.81 & 25.97 & 25.65 & 28.98 & 28.66 \\
+Heartbreak alone$^*$ & 7.73 & 8.47 & 8.73 & 8.33 & 8.87 & 8.94 \\
+Affection + heartbreak & 12.86 & 15.51 & 15.39 & 16.61 & 19.06 & 19.23 \\
+Affection + reciprocity & 14.05 & 16.51 & 16.71 & 17.40 & 20.87 & 21.45 \\
+Desire + reciprocity & 4.16 & 5.77 & 6.12 & 10.37 & 15.15 & 17.73 \\
+Desire + reciprocity + agency & 3.23 & 4.40 & 4.73 & 7.91 & 11.40 & 13.14 \\
+Casual sex + reciprocity & 1.58 & 2.32 & 2.47 & 5.92 & 8.56 & 9.72 \\
+Casual sex + objectification & 5.28 & 5.68 & 5.51 & 6.33 & 7.75 & 8.08 \\
+Explicitness + objectification & 5.34 & 6.17 & 5.92 & 6.37 & 8.02 & 8.29 \\
+Explicitness + agency & 2.52 & 3.08 & 3.15 & 5.73 & 8.14 & 9.32 \\
+Objectification + misogyny & 3.08 & 2.80 & 2.49 & 2.69 & 2.47 & 2.22 \\
+All four material themes & 13.24 & 14.25 & 13.91 & 12.27 & 12.40 & 12.51 \\
+Crime + violence & 7.93 & 6.87 & 6.44 & 6.03 & 5.02 & 4.78 \\
+Crime + violence + weapons & 6.19 & 5.46 & 5.16 & 4.65 & 3.98 & 3.73 \\
+Substances + crime + violence & 3.68 & 3.44 & 3.20 & 3.08 & 2.69 & 2.53 \\
+Territory + violence & 3.57 & 3.13 & 3.09 & 2.97 & 2.46 & 2.38 \\
+Money + affection & 1.40 & 1.84 & 1.88 & 1.62 & 2.12 & 2.45 \\
+Money + objectification & 5.17 & 5.29 & 5.10 & 4.95 & 5.46 & 5.42 \\
+Infidelity + jealousy & 0.73 & 0.61 & 0.67 & 1.32 & 1.52 & 1.71 \\
+Transactional + commodification & 1.06 & 1.01 & 1.14 & 1.07 & 1.13 & 1.10 \\
+Explicitness + act + anatomy & 1.94 & 1.98 & 2.01 & 2.36 & 2.85 & 2.81 \\
+Money + crime + violence & 5.37 & 5.22 & 4.97 & 4.37 & 3.95 & 3.74 \\
+Status symbol + objectification + money & 3.60 & 3.98 & 3.80 & 3.38 & 3.84 & 3.77 \\
+Reciprocity + objectification & 0.32 & 0.44 & 0.49 & 1.89 & 2.96 & 3.21 \\
+Casual sex + agency + reciprocity & 1.31 & 1.90 & 2.03 & 5.08 & 7.44 & 8.51 \\
+\bottomrule\end{longtable}
+\endgroup
+
+
+\subsection{The popularity of mixed emotional narratives}
+The motivating question of whether affection or heartbreak attracts more listening is ill posed when songs can express both. In the Northern panel, affection without heartbreak accounts for 25.97\% of classified streams, heartbreak without affection for 8.73\%, and their overlap for 15.39\%. The mixed category attracts a larger share than heartbreak without affection. A study assigning each song to a single emotion could change its conclusion merely by changing the priority rule.
+
+All three shares exceed their corresponding equal-title shares. The mixed category rises from 12.86 to 15.39\%, with almost all the increase already present under chart-day weighting (15.51\%). For desire and reciprocity the step from days to streams adds 0.35 points in the North and 2.58 elsewhere. Chart longevity and volume capture distinguishable features of success.
+
+\subsection{A regional difference that grows with stream weighting}
+The equal-title gap for desire and reciprocity in this panel is approximately $-6.21$ points. Under stream weighting it reaches $-11.61$ points. The Northern share itself rises from 4.16 to 6.12\%. The gap widens because the comparison share rises still more, from 10.37 to 17.73\%. A relative deficit can grow while the theme gains prominence in both groups.
+
+For crime, violence and weapons, stream weights reduce the Northern share from 6.19 to 5.16\%, and the other share from 4.65 to 3.73\%. The Northern excess survives. Explicitness paired with objectification rises more modestly in the North than elsewhere. These results qualify any claim that popularity systematically favours a single kind of sexual or violent narrative.
+
+\subsection{Five annual observations and the risk of comparing endpoints}
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrrrr}
+\caption{Northern stream shares. Change is the 2021 minus 2017 difference in points. Up counts markets with positive endpoint changes.}\\
+\toprule
+Theme & 2017 & 2018 & 2019 & 2020 & 2021 & Change & Up \\
+\midrule\endfirsthead
+\toprule
+Theme & 2017 & 2018 & 2019 & 2020 & 2021 & Change & Up \\
+\midrule\endhead
+Affection alone$^*$ & 36.37 & 23.24 & 22.04 & 22.69 & 25.52 & -10.85 & 0 \\
+Heartbreak alone$^*$ & 7.46 & 9.27 & 7.48 & 7.69 & 11.74 & 4.28 & 10 \\
+Affection + heartbreak & 12.40 & 15.99 & 14.26 & 16.38 & 17.94 & 5.53 & 10 \\
+Affection + reciprocity & 26.21 & 15.80 & 14.11 & 12.67 & 14.74 & -11.47 & 0 \\
+Desire + reciprocity & 11.67 & 5.55 & 5.36 & 4.63 & 3.40 & -8.28 & 0 \\
+Desire + reciprocity + agency & 9.86 & 4.82 & 4.10 & 2.41 & 2.45 & -7.40 & 0 \\
+Explicitness + objectification & 4.74 & 7.00 & 5.53 & 8.72 & 3.59 & -1.14 & 1 \\
+All four material themes & 14.39 & 14.95 & 12.92 & 17.50 & 9.78 & -4.61 & 2 \\
+Crime + violence & 2.49 & 5.62 & 7.81 & 11.33 & 4.93 & 2.44 & 9 \\
+Crime + violence + weapons & 1.55 & 4.20 & 5.97 & 10.03 & 4.07 & 2.52 & 10 \\
+Reciprocity + objectification & 1.02 & 0.10 & 0.08 & 0.81 & 0.44 & -0.58 & 1 \\
+\bottomrule\end{longtable}
+\endgroup
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.90\linewidth,height=7cm,xtick={2017,2018,2019,2020,2021},xticklabel style={/pgf/number format/1000 sep={}},ymin=0,ymax=25,ylabel={Share of classified streams (\%)},legend style={at={(.5,-.18)},anchor=north,legend columns=2,font=\scriptsize},ymajorgrids,grid style={gray!20}]
+
+\addplot[thick,blue!70!black,solid,mark=*] coordinates {(2017,12.403) (2018,15.987) (2019,14.255) (2020,16.379) (2021,17.936)}; \addlegendentry{Affection + heartbreak (North)}
+\addplot[thick,blue!70!black,dashed,mark=*] coordinates {(2017,15.814) (2018,18.486) (2019,18.018) (2020,20.536) (2021,23.303)}; \addlegendentry{Affection + heartbreak (Other)}
+\addplot[thick,orange!85!black,solid,mark=square*] coordinates {(2017,11.671) (2018,5.546) (2019,5.362) (2020,4.627) (2021,3.396)}; \addlegendentry{Desire + reciprocity (North)}
+\addplot[thick,orange!85!black,dashed,mark=square*] coordinates {(2017,21.932) (2018,17.549) (2019,17.531) (2020,16.284) (2021,15.366)}; \addlegendentry{Desire + reciprocity (Other)}
+\addplot[thick,teal!75!black,solid,mark=triangle*] coordinates {(2017,1.547) (2018,4.196) (2019,5.966) (2020,10.026) (2021,4.071)}; \addlegendentry{Crime + violence + weapons (North)}
+\addplot[thick,teal!75!black,dashed,mark=triangle*] coordinates {(2017,2.183) (2018,3.435) (2019,3.589) (2020,6.034) (2021,3.420)}; \addlegendentry{Crime + violence + weapons (Other)}
+
+\end{axis}\end{tikzpicture}
+\caption{Three combinations under the same exposure measure. Lines connect annual observations. The comparison group comprises 41 markets throughout.}
+\end{figure}
+
+Affection without heartbreak declined in every Northern market between the endpoints. Heartbreak without affection and the mixed category increased in all ten. Mixed narratives also grew elsewhere, from 15.81 to 23.30\%. The rise in mixed emotions is shared, whereas its magnitude differs. Desire with reciprocity fell in every Northern market, with the largest annual fall occurring between 2017 and 2018. A straight trend fitted to five annual values would conceal that early shift.
+
+The crime--violence--weapons combination rose from 1.55 to 10.03\% by 2020 and then fell to 4.07\% in 2021. The comparison panel also peaked in 2020 at 6.03\%. A shared peak invites hypotheses about common releases and distribution. Five observations cannot identify a period shock.
+
+\subsection{Repertoire replacement versus changing shares of returning songs}
+Within each market let $s_{it}$ denote recording $i$'s percentage of classified streams in year $t$, and let $A$ and $B$ be the sets observed in 2017 and 2021. For an indicator $z_i$, the endpoint change is exactly
+\[
+ \Delta=\underbrace{\sum_{i\in B\setminus A}s_{i,2021}z_i}_{\text{2021 only}}
+ -\underbrace{\sum_{i\in A\setminus B}s_{i,2017}z_i}_{\text{2017 only}}
+ +\underbrace{\sum_{i\in A\cap B}(s_{i,2021}-s_{i,2017})z_i}_{\text{shared recordings}} .
+\]
+We calculate this identity separately in all ten markets and then average. Exclusivity refers to the two endpoints. A recording may have charted in any intervening year. A new identifier can also represent a reissue.
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrr}
+\caption{Northern decomposition in points. Subtract the first column from the second, then add the shared contribution. Components are rounded separately.}\\
+\toprule
+Theme & 2017 only & 2021 only & Net replacement & Shared & Total \\
+\midrule\endfirsthead
+\toprule
+Theme & 2017 only & 2021 only & Net replacement & Shared & Total \\
+\midrule\endhead
+Affection alone$^*$ & 31.87 & 23.45 & -8.42 & -2.43 & -10.85 \\
+Heartbreak alone$^*$ & 6.83 & 11.33 & 4.51 & -0.22 & 4.28 \\
+Affection + heartbreak & 11.72 & 17.06 & 5.33 & 0.20 & 5.53 \\
+Affection + reciprocity & 23.13 & 13.63 & -9.51 & -1.96 & -11.47 \\
+Desire + reciprocity & 10.32 & 3.18 & -7.14 & -1.13 & -8.28 \\
+Desire + reciprocity + agency & 8.63 & 2.26 & -6.37 & -1.03 & -7.40 \\
+Explicitness + objectification & 4.56 & 3.45 & -1.11 & -0.03 & -1.14 \\
+All four material themes & 14.33 & 9.75 & -4.58 & -0.03 & -4.61 \\
+Crime + violence & 2.45 & 4.92 & 2.47 & -0.03 & 2.44 \\
+Crime + violence + weapons & 1.51 & 4.06 & 2.55 & -0.03 & 2.52 \\
+Reciprocity + objectification & 1.02 & 0.44 & -0.58 & 0.00 & -0.58 \\
+\bottomrule\end{longtable}
+\endgroup
+
+
+For mixed affection and heartbreak, endpoint-specific songs contribute about 5.34 points and shifting shares of returning songs contribute 0.20. For desire and reciprocity, replacement contributes about $-7.14$ points and returning recordings another $-1.13$. The apparent change in emotional emphasis chiefly reflects which recordings occupied the charts at the two endpoints. It cannot show that the same listeners changed their tastes.
+
+\paragraph{How much can a few recordings explain?}
+For each combination and year we sum a recording's market-specific stream shares over all ten markets, assigning zero where absent and dividing by ten. We rank those contributions separately within each combination and year. Removing the ten largest contributions while keeping total classified streams fixed measures the remaining contribution of the other recordings. This is an accounting exercise rather than a prediction of replacement listening.
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrrr}
+\caption{Northern contribution to classified stream share in points. IDs count distinct qualifying recordings.}\\
+\toprule
+Combination & Year & IDs & Total & First & Top ten & Remainder \\
+\midrule\endfirsthead
+\toprule
+Combination & Year & IDs & Total & First & Top ten & Remainder \\
+\midrule\endhead
+Affection + heartbreak & 2017 & 665 & 12.40 & 0.99 & 4.76 & 7.64 \\
+Affection + heartbreak & 2020 & 755 & 16.38 & 1.04 & 6.63 & 9.75 \\
+Affection + heartbreak & 2021 & 863 & 17.94 & 1.40 & 6.76 & 11.17 \\
+Desire + reciprocity & 2017 & 236 & 11.67 & 3.22 & 8.40 & 3.27 \\
+Desire + reciprocity & 2020 & 195 & 4.63 & 0.62 & 3.00 & 1.63 \\
+Desire + reciprocity & 2021 & 184 & 3.40 & 0.58 & 2.04 & 1.36 \\
+Crime + violence + weapons & 2017 & 130 & 1.55 & 0.35 & 1.06 & 0.48 \\
+Crime + violence + weapons & 2020 & 515 & 10.03 & 1.44 & 6.49 & 3.54 \\
+Crime + violence + weapons & 2021 & 463 & 4.07 & 0.36 & 1.83 & 2.24 \\
+\bottomrule\end{longtable}
+\endgroup
+
+
+For desire with reciprocity the remainder falls from about 3.26 to 1.36 points. The decline persists but contracts substantially once the leading recordings are set aside. For crime, violence and weapons, the 2020 peak contains 515 distinct recordings, yet the ten leading titles supply 6.49 of 10.03 points. The remaining contribution still exceeds the 2021 remainder of about 2.24. Concentration and a wider change in repertoire can occur together.
+
+\section{Can lyrical profiles stand in for social conditions?}
+Three exploratory cross-sectional comparisons provide a check on interpretations linking lyrics to the societies in which they circulate. These exploratory 2021 MGD Top 200 models weight markets equally. Each coefficient reports the change in percentage points per standard deviation of the focal predictor. Controls include log purchasing-power-adjusted income, internet access, rap and hip-hop share, the share without genre tags, and the share charting in at least five panel markets. Intervals use HC3 heteroskedasticity-consistent errors and a $t$ reference. Holm adjustment covers the three adjusted tests. Overlap in recordings leaves residual dependence between markets. Each pair uses the same number of markets before and after adjustment. These secondary estimates serve as sensitivity evidence. They do not enter the thematic calculations.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{4.7cm}lrrrrr}
+\toprule
+Theme / predictor & Specification & $n$ & $\beta$ & 95\% lower & 95\% upper & Holm $p$ \\ \toprule
+\endfirsthead
+\toprule
+Theme / predictor & Specification & $n$ & $\beta$ & 95\% lower & 95\% upper & Holm $p$ \\ \toprule
+\endhead
+materialism / gini & unadjusted & 40 & -2.90 & -4.51 & -1.30 & -- \\
+materialism / gini & adjusted & 40 & 0.43 & -1.40 & 2.26 & 0.743 \\
+misogyny / gender\_inequality\_index & unadjusted & 50 & -0.94 & -1.42 & -0.45 & -- \\
+misogyny / gender\_inequality\_index & adjusted & 50 & 0.47 & -0.58 & 1.51 & 0.743 \\
+violence / log\_homicide & unadjusted & 47 & -2.09 & -3.43 & -0.75 & -- \\
+violence / log\_homicide & adjusted & 47 & 1.19 & -0.66 & 3.04 & 0.603 \\
+\bottomrule
+\end{longtable}
+}
+
+
+
+The associations of materialism with income inequality, misogyny with gender inequality, and violence with logged homicide each change sign under adjustment. All adjusted intervals include zero. Samples differ across outcomes, and the adjusted materialism model has a condition number above 3,000, making scaling and collinearity important concerns. The pattern provides no stable support for using chart content as a direct index of social harm. A stronger test would separate within-market changes from between-market differences, harmonise indicator years and measure shared repertoire before relating any residual variation to social conditions.
+
+\section{Interpreting the labels through contrasting cases}
+For the first two cases we purposively selected recordings with repeated reviews of identical text hashes. We compared the rationales and scores of two reviewers per title who reported no prior consultation of the automated assessment. The readings below interpret their accounts in translation. They illustrate decisions in coding and carry no geographic attribution. Identical text hashes establish the common material seen by reviewers, while leaving open whether it covered every verse.
+
+\paragraph{Desire without explicit description.}
+In J Balvin's \emph{Rojo}, one reading centres on the uncertainty of a relationship in which affection is mutual. The other hears an expression of reciprocal sexual desire. Both rate romantic affection at two. Their desire scores diverge from zero to three, yet neither rates explicitness above one. The difference concerns what the speakers want, whereas their agreement concerns what the song actually describes. A measure that merged desire and explicitness would transform this interpretive disagreement into uncertainty over membership of the explicit repertoire.
+
+\paragraph{A scene or an organising principle?}
+In \emph{Solita} by Ozuna and collaborators, one account reads material goods and sexual pursuit as part of the same exercise of status. The second treats the changes between verses as evidence against a single dominant theme. Both accounts cross the explicitness threshold and both assign two to sexual agency. Their objectification scores are three and one, and their materialism scores are two and one. The first interpretation places the recording in the numerator of our conditional measure. The second leaves it only in the denominator. A further reviewer flagged a missing opening passage in the same text. Shared access to an incomplete edition can constrain all interpretations simultaneously.
+
+These cases distinguish two tasks for human annotation. Reviewers should first locate the relevant scene and identify who speaks, acts and is described. They should then decide whether the scene establishes a recurrent relation across the song. A single overall score obscures which judgment produced disagreement. Agency and objectification can also be assigned to different characters. In the broad band both labels reach two in 445 of 5,271 Northern memberships (8.44\%) and 3,562 of 25,087 elsewhere (14.20\%). Co-occurrence at recording level cannot establish that the same character experiences both.
+
+
+\paragraph{Three readings of loss.}
+The three unexposed reviews of \emph{Nostálgico} share a text hash. Their respective affection and heartbreak scores are $(1,3)$, $(3,3)$ and $(2,0)$. The same text thus supplies an example of each of the three emotional categories used in the stream analysis. One interpretation emphasises repeated separation, reconciliation and continued sexual contact. Another foregrounds suffering and awareness that returning could cause further harm. The first assigns casual sex three and the second zero. Continuing intimacy after a separation leaves the relationship's status open to interpretation. Coding the time of the narrated event separately from the speaker's present assessment could resolve part of this disagreement.
+
+\paragraph{Violence and the direction of a threat.}
+In \emph{Bandido}, an unexposed review describes a speaker who directs threats towards another man in the course of professing affection for a woman. This reading assigns two to affection, objectification and violence. A second review, exposed to the automated answer, also rates violence two but places objectification below threshold. Agreement on the presence of a threat leaves unanswered how the narrator positions the woman and whether the song endorses the threat. This case motivates a directed annotation with speaker, target, action and evaluation as separate fields. Neither case supplies a representative sample of Northern European lyrics.
+
+\section{How much confidence should the measurements carry?}
+\subsection{Human evidence}
+The historical instrument has 78 current reviews of 47 recordings by seven reviewers. Thirty reviews involved prior exposure to the automated answer. The local Qwen instrument has 17 reviews of distinct recordings, all reported as unexposed, with 16 supplied by one reviewer. Historical revisions were excluded. The two samples differ in repertoire and reviewer composition. We therefore use them to diagnose errors within each collection \cite{grimmer,gilardi,rathje}.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Instrument and topic & Reviews & Exact \% & Sensitivity \% & Specificity \%\\
+\midrule
+Vertex, explicitness &78&64.10&68.42&100.00\\
+Vertex, objectification &78&65.38&86.36&85.71\\
+Qwen, explicitness &17&35.29&100.00&58.33\\
+Qwen, objectification &17&17.65&66.67&42.86\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exact agreement requires the same ordinal score. Sensitivity and specificity use human presence and absence at threshold two as the respective reference sets. Across all 26 topics the mean absolute errors were 0.309 and 1.346 scale units. Qwen exceeded the human rating by 1.274 units on average. Eleven of its 17 reviewed vectors repeated one value across every topic, eight uniformly positive. These patterns can inflate apparent co-occurrence. They were present before tabular export. Their cause remains unresolved.
+
+On 97 identical recording--text editions shared by the instruments, binary agreement was 93.81\% for explicitness and 95.88\% for objectification. Agreement on a potentially negative-heavy overlap cannot establish validity among explicit songs. The critical unanswered question is whether error differs by reach and language within the explicit subset. Even with eligibility held fixed, reversing 74 positive or negative decisions in the appropriate direction among the 1,218 narrow Northern memberships would suffice to erase the negative gap. A small bootstrap interval cannot resolve that threat.
+
+\subsection{Selection and interpretation}
+Missing classifications affect 190,674 memberships. To illustrate the scale of uncertainty, assigning every missing membership first zero and then one for the joint outcome gives overall limits of $27,526/652,121$ and $218,200/652,121$, or 4.22\% to 33.46\%. These deliberately extreme bounds concern joint prevalence. Conditional prevalence requires assumptions about missing explicitness as well. Language-specific omissions, radio edits and incomplete verses may affect both scores together. Genre, release timing and market coverage may also affect reach. Conditioning on explicitness selects a particular subset of cultural production.
+
+\section{Discussion}
+The regional aggregate also masks divergent patterns across markets. Among explicit recordings charting in fewer than ten markets, objectification reached 74.50\% in Iceland and 47.34\% in Sweden. Among those charting more widely the figures were 64.44\% and 54.86\%. The gap between these two Nordic markets therefore contracted from 27.16 to 9.58 points as their rates moved in opposite directions. This narrowing is consistent with greater overlap in repertoire. Establishing how much overlap explains would require a pairwise decomposition.
+
+The most informative result concerns the 814 shared recordings. Even a complete list of their titles in each region would erase a measurable distinction in how the same narratives circulated. The contrast is recoverable from the number of markets each recording reached. This provides a direct way to separate differences in repertoire membership from differences in geographic distribution before invoking cultural explanations.
+
+Three interpretations now have distinct empirical tests. If international distribution drives the pattern, the gap should contract after matching on label, release week and promotion. If language-specific conventions drive it, bilingual adjudication and within-language contrasts should change the estimates. If repeated listening amplifies the pattern, weighting by observed streams should enlarge the gap relative to membership weighting. Chart positions alone cannot discriminate among these explanations. Social influence can shape cultural success \cite{salganik}, but these observations do not identify recommendations, preferences or effects on conduct.
+
+\paragraph{A prospective test.}
+Freeze a later complete calendar year and a common chart depth before observing outcomes. Draw an initial 600 distinct text editions across reach bands and regions, retaining predicted negatives to estimate missed explicit songs. Assign shared recordings once, preserve inclusion probabilities and oversample low-coverage languages separately. Verify the opening and closing passages against the correct recording. Two independent fluent readers should code scenes and whole songs without model output or market labels. A third reader should adjudicate after independent reliability has been estimated. Use pilot error rates and artist clustering to recalculate the sample required for a five-point contrast. Estimate the joint confusion matrix for the four combinations of explicitness and objectification within strata and propagate its uncertainty through the regional estimates.
+
+Preregister the membership contrast as primary, the equal-market contrast as secondary and the shared-recording calculation as a decomposition. If corrected contrasts cease to increase with reach, withdraw the substantive interpretation. If the contrast persists only under geographic weighting, limit the conclusion to circulation. A claim about listeners would require a separate exposure study.
+
+
+\paragraph{A second test of the emotional findings.}
+A replication should specify affection with heartbreak, desire with reciprocity, and crime with violence and weapons before inspecting another period. Estimate the market-level differences under identical source coverage, apply Holm correction across the three planned comparisons and report intervals clustered by recording and artist. Recalculate each contrast without the ten largest contributors, then with a common set of releases. Validate the joint outcomes directly. Good marginal sensitivity for each topic cannot establish sensitivity for their intersection.
+
+A qualitative extension should sample contrasting verses from each of the ten Northern markets, deliberately including songs with the same pair of ratings but different speakers. Distinguish remembered affection from present reconciliation, a threat from a report of victimisation, and volunteered desire from desire attributed to a partner by the narrator. A positive finding for weapons, crime and violence could describe resistance to violence. Coding the stance of the speaker is essential before drawing conclusions about endorsement.
+
+\paragraph{Conclusion.}
+Sexual explicitness and objectification have distinct geographies in the observed charts. The evidence is strongest for a change in the regional contrast with geographic reach. A general ranking of national attitudes would conceal that result. Across the full repertoire, identical titles account for 69.66\% of Northern market-weighted probability despite constituting only about one tenth of unique recordings across both groups. The same logic extends across time. A rise in mixed emotional narratives can come from repertoire replacement, and the prominence of violent imagery can reflect a handful of recordings. The transferable contribution is a comparison that holds the lyrical material fixed and measures how its distribution changes the cultural picture.
+
+\clearpage
+\appendix
+\section{Comparative market estimates}
+The index below answers a broader descriptive question about the salience of four narrative domains. It is independent of the conditional analysis above. For each market $c$, $p_{cd}$ is the percentage of classified recordings with score at least two for dimension $d$. For the four sets $D_b$ we compute
+\[
+ I_c=\frac14\sum_{b=1}^{4}\left(\frac1{|D_b|}\sum_{d\in D_b}p_{cd}\right).
+\]
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.1cm}p{10.0cm}r}
+\toprule
+Block & Dimensions & Weight \\ \toprule
+\endfirsthead
+\toprule
+Block & Dimensions & Weight \\ \toprule
+\endhead
+Sexual representation & explicitness, sexual desire, sexual innuendo, explicit sexual act, explicit sexual anatomy & 25\% \\
+Relational scripts & infidelity, transactional sex, casual sex, jealousy possession & 25\% \\
+Gender and status asymmetry & objectification, misogyny, status symbolization, commodification & 25\% \\
+Material status & money reference, materialism, conspicuous consumption, wealth as status & 25\% \\
+\bottomrule
+\end{longtable}
+}
+
+Changing the construct has substantive consequences. Brazil ranks 17th on the sexual block alone and 48th on the composite. Iceland moves from 24th to ninth. These comparisons explain why the main analysis separates the representation of desire from the treatment of persons.
+\subsection{What the three ranking columns mean}
+\begin{description}
+\item[V1:] Historical Vertex-associated country ranking using the frozen historical repertoire and the newly specified composite.
+\item[V2:] Exploratory local-Qwen ranking using the reconstructed V2 repertoire. Its countries, dates, source coverage, and recording composition differ from V1. Its rank positions are among all V2 observed markets, not only the V1 intersection.
+\item[Post-review:] The historical ranking after limited human-reference sensitivity adjustments. Only unexposed human judgments with explicitly confirmed recording identity are matched by native recording ID and exact text SHA-256 to V1. Reviews explicitly mentioning fragments, missing/cut verses, summarized text, or truncation are excluded from replacement through a documented conservative Portuguese keyword screen. For each recording/dimension a strict majority of available human threshold votes determines a replacement; ties and unmatched editions leave the historical value unchanged. These are provisional human-reference adjustments, not adjudicated ground truth. Corrections propagate to every historical market containing that same recording. Qwen labels are not pooled into the final column while their validity/provenance concerns remain unresolved.
+\end{description}
+
+Seven reviews supplied 182 exact-edition topic decisions. Corrections affected 269 market--dimension cells and left all historical composite ranks unchanged. Identity and absence of a warning do not certify completeness. Ranks descend with competition ties. Scores are rounded after ranking. The eight additional markets have no historical estimate.
+\begin{landscape}
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{3.0cm}lrrrrrrrr}
+\caption{All observed country and territorial markets. Rank 1 denotes the largest composite; $\star$ marks Northern Europe. V2 is exploratory; NE means no eligible historical estimate, not zero.}\\
+\toprule
+Country/market & ISO & V1 & V2$^e$ & Post-review & V1 $I$ & V2 $I^e$ & Final $I$ & $n_1$ & $n_2$ \\ \toprule
+\endfirsthead
+\toprule
+Country/market & ISO & V1 & V2$^e$ & Post-review & V1 $I$ & V2 $I^e$ & Final $I$ & $n_1$ & $n_2$ \\ \toprule
+\endhead
+Dominican Republic & DO & 1 & 5 & 1 & 13.58 & 26.43 & 13.58 & 5723 & 527 \\
+Romania & RO & 2 & 23 & 2 & 13.11 & 15.44 & 13.11 & 5867 & 597 \\
+United States & US & 3 & 28 & 3 & 12.64 & 15.01 & 12.64 & 11296 & 636 \\
+Canada & CA & 4 & 33 & 4 & 12.32 & 13.08 & 12.31 & 10296 & 603 \\
+Bulgaria & BG & 5 & 21 & 5 & 12.08 & 15.71 & 12.08 & 5078 & 615 \\
+Switzerland & CH & 6 & 42 & 6 & 11.81 & 11.64 & 11.81 & 13028 & 861 \\
+Panama & PA & 7 & 7 & 7 & 11.57 & 26.33 & 11.56 & 5159 & 540 \\
+Greece & GR & 8 & 30 & 8 & 11.40 & 14.30 & 11.40 & 6788 & 565 \\
+Iceland $\star$ & IS & 9 & 47 & 9 & 11.31 & 11.15 & 11.31 & 6123 & 465 \\
+South Africa & ZA & 10 & 54 & 10 & 11.28 & 10.00 & 11.28 & 6293 & 542 \\
+Germany & DE & 11 & 49 & 11 & 10.95 & 10.80 & 10.95 & 11907 & 912 \\
+Morocco & MA & 12 & 59 & 12 & 10.47 & 9.33 & 10.47 & 3433 & 508 \\
+Netherlands & NL & 13 & 48 & 13 & 10.40 & 10.86 & 10.40 & 10718 & 597 \\
+Luxembourg & LU & 14 & 38 & 14 & 10.30 & 12.38 & 10.30 & 5135 & 720 \\
+Austria & AT & 15 & 45 & 15 & 10.20 & 11.26 & 10.20 & 10850 & 772 \\
+Chile & CL & 16 & 1 & 16 & 10.14 & 29.97 & 10.14 & 6311 & 603 \\
+Honduras & HN & 17 & 16 & 17 & 10.05 & 21.31 & 10.05 & 4427 & 508 \\
+France & FR & 18 & 44 & 18 & 9.94 & 11.28 & 9.94 & 11579 & 711 \\
+Paraguay & PY & 19 & 6 & 19 & 9.92 & 26.35 & 9.92 & 4842 & 399 \\
+United Arab Emirates & AE & 20 & 31 & 20 & 9.66 & 13.22 & 9.66 & 3123 & 621 \\
+Belgium & BE & 21 & 50 & 21 & 9.41 & 10.65 & 9.41 & 10156 & 643 \\
+Costa Rica & CR & 22 & 10 & 22 & 9.30 & 24.65 & 9.30 & 5708 & 564 \\
+Latvia $\star$ & LV & 23 & 35 & 23 & 9.26 & 12.85 & 9.26 & 6303 & 663 \\
+Nicaragua & NI & 24 & 17 & 24 & 9.23 & 20.28 & 9.23 & 3345 & 512 \\
+Uruguay & UY & 25 & 8 & 25 & 9.20 & 25.76 & 9.20 & 5725 & 419 \\
+El Salvador & SV & 26 & 13 & 26 & 9.20 & 22.35 & 9.20 & 4421 & 515 \\
+Slovakia & SK & 27 & 26 & 27 & 9.13 & 15.12 & 9.13 & 7133 & 620 \\
+Ukraine & UA & 28 & 32 & 28 & 9.08 & 13.16 & 9.08 & 2707 & 544 \\
+United Kingdom $\star$ & GB & 29 & 41 & 29 & 9.00 & 11.65 & 9.00 & 10752 & 559 \\
+Guatemala & GT & 30 & 18 & 30 & 8.62 & 19.17 & 8.62 & 5282 & 463 \\
+Bolivia & BO & 31 & 15 & 31 & 8.58 & 21.76 & 8.58 & 4506 & 427 \\
+Ecuador & EC & 32 & 11 & 32 & 8.53 & 22.85 & 8.53 & 5057 & 501 \\
+Israel & IL & 33 & 60 & 33 & 8.50 & 9.05 & 8.50 & 4547 & 345 \\
+Denmark $\star$ & DK & 34 & 56 & 34 & 8.40 & 9.67 & 8.40 & 9255 & 586 \\
+Portugal & PT & 35 & 29 & 35 & 8.39 & 14.75 & 8.39 & 8065 & 628 \\
+Argentina & AR & 36 & 12 & 36 & 8.33 & 22.82 & 8.33 & 6525 & 498 \\
+Russia & RU & 37 & 25 & 37 & 8.20 & 15.27 & 8.20 & 3286 & 167 \\
+Colombia & CO & 38 & 4 & 38 & 8.02 & 27.41 & 8.02 & 6422 & 542 \\
+New Zealand & NZ & 39 & 51 & 39 & 7.96 & 10.52 & 7.96 & 7950 & 551 \\
+Peru & PE & 40 & 14 & 40 & 7.86 & 22.22 & 7.86 & 5202 & 478 \\
+Estonia $\star$ & EE & 41 & 40 & 41 & 7.80 & 12.12 & 7.80 & 5750 & 727 \\
+Saudi Arabia & SA & 42 & 43 & 42 & 7.69 & 11.41 & 7.69 & 2894 & 472 \\
+Australia & AU & 43 & 46 & 43 & 7.59 & 11.21 & 7.59 & 7991 & 525 \\
+Spain & ES & 44 & 2 & 44 & 7.52 & 28.91 & 7.52 & 8082 & 592 \\
+Lithuania $\star$ & LT & 45 & 53 & 45 & 7.46 & 10.43 & 7.46 & 6176 & 635 \\
+Czechia & CZ & 46 & 37 & 46 & 7.46 & 12.65 & 7.46 & 8589 & 595 \\
+Hungary & HU & 47 & 22 & 47 & 7.29 & 15.55 & 7.30 & 7943 & 579 \\
+Brazil & BR & 48 & 24 & 48 & 7.28 & 15.29 & 7.28 & 7186 & 707 \\
+Ireland $\star$ & IE & 49 & 61 & 49 & 7.07 & 9.00 & 7.07 & 9608 & 555 \\
+Italy & IT & 50 & 36 & 50 & 7.01 & 12.76 & 7.01 & 9394 & 837 \\
+Norway $\star$ & NO & 51 & 57 & 51 & 6.82 & 9.58 & 6.82 & 10109 & 631 \\
+Egypt & EG & 52 & 75 & 52 & 6.65 & 4.33 & 6.65 & 2334 & 371 \\
+Poland & PL & 53 & 34 & 53 & 6.42 & 12.99 & 6.42 & 8908 & 750 \\
+Mexico & MX & 54 & 19 & 54 & 6.31 & 18.76 & 6.31 & 5640 & 475 \\
+Sweden $\star$ & SE & 55 & 63 & 55 & 6.18 & 7.80 & 6.18 & 10844 & 713 \\
+Finland $\star$ & FI & 56 & 62 & 56 & 5.37 & 7.89 & 5.37 & 10913 & 749 \\
+Andorra & AD & 57 & 3 & 57 & 4.79 & 27.78 & 4.79 & 5235 & 54 \\
+India & IN & 58 & 73 & 58 & 4.74 & 5.23 & 4.74 & 3402 & 434 \\
+Singapore & SG & 59 & 58 & 59 & 4.37 & 9.55 & 4.37 & 6848 & 602 \\
+Türkiye & TR & 60 & 72 & 60 & 4.31 & 5.63 & 4.31 & 6350 & 461 \\
+Malaysia & MY & 61 & 65 & 61 & 4.24 & 7.51 & 4.24 & 6624 & 525 \\
+South Korea & KR & 62 & 71 & 62 & 4.03 & 5.76 & 4.03 & 1969 & 445 \\
+Philippines & PH & 63 & 55 & 63 & 3.49 & 9.69 & 3.49 & 6273 & 419 \\
+Viet Nam & VN & 64 & 68 & 64 & 3.43 & 6.73 & 3.43 & 4220 & 438 \\
+Thailand & TH & 65 & 70 & 65 & 3.42 & 6.53 & 3.42 & 4923 & 428 \\
+Taiwan & TW & 66 & 69 & 66 & 2.99 & 6.59 & 2.99 & 8887 & 479 \\
+Indonesia & ID & 67 & 74 & 67 & 2.95 & 4.63 & 2.95 & 5985 & 344 \\
+Japan & JP & 68 & 76 & 68 & 2.85 & 2.55 & 2.85 & 8047 & 353 \\
+Venezuela & VE & -- & 9 & NE & -- & 25.75 & -- & -- & 579 \\
+Belarus & BY & -- & 20 & NE & -- & 15.97 & -- & -- & 489 \\
+Nigeria & NG & -- & 27 & NE & -- & 15.01 & -- & -- & 634 \\
+Kazakhstan & KZ & -- & 39 & NE & -- & 12.17 & -- & -- & 395 \\
+Cyprus & CY & -- & 52 & NE & -- & 10.43 & -- & -- & 107 \\
+Malta & MT & -- & 64 & NE & -- & 7.66 & -- & -- & 208 \\
+Hong Kong SAR & HK & -- & 66 & NE & -- & 7.06 & -- & -- & 486 \\
+Pakistan & PK & -- & 67 & NE & -- & 7.05 & -- & -- & 451 \\
+\bottomrule
+\end{longtable}
+}
+
+\end{landscape}
+
+\section{Scope of the second evaluation}
+Local classification used quantised Qwen3.5-4B through \texttt{llama.cpp}. A change of model, chart source and observation period occurred together. Consequently a comparison of ranks cannot measure historical change.
+The V2 analytical export records the following source windows. The wide date range of a sparse provider does not imply uninterrupted coverage between its first and last observations.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{5.6cm}rrrr}
+\toprule
+Provider & Rows & First date & Last date & Markets \\ \toprule
+\endfirsthead
+\toprule
+Provider & Rows & First date & Last date & Markets \\ \toprule
+\endhead
+KWORB\_SPOTIFY\_WEEKLY\_WEB & 15258 & 2020-07-02 & 2026-12-10 & 77 \\
+KWORB\_SPOTIFY\_WEB & 14744 & 2017-08-05 & 2026-12-13 & 76 \\
+KAGGLE\_ASANICZKA\_WEB & 2110316 & 2023-10-18 & 2025-06-11 & 73 \\
+\bottomrule
+\end{longtable}
+}
+
+The reconstruction uses accepted positions, excludes GLOBAL, and counts each recording once per market across the observed window. It selects the 4B model only, requires a current text hash matching its scope, and accepts candidate-scope material only where automated source review passed and duration review was compatible. A unique catalogue checkpoint takes precedence over a candidate checkpoint; conflicting scores or hashes within that preferred scope are excluded rather than arbitrarily selected. This yields 17826 selected recordings, with 97 preferred-scope conflicts excluded. Automated source checks are technical eligibility filters, not human proof of textual fidelity. V2 remains exploratory.
+
+\paragraph{Research transparency.}
+A reproducible release should provide eligible identifiers, market memberships, text digests, scoring rules, exclusions, aggregate ratings and resampling specifications subject to applicable permissions. Keep identifiable reviewer material and restricted lyrics separate. Before submission, document consent, oversight, funding, author contributions and competing interests.
+
+
+\clearpage
+\section{All 325 within-recording pairs}\label{pairlist}
+Pairs follow the numbering of the 26 dimensions in the main analysis. Joint columns are percentages. Excess columns are percentage points above the within-market independence benchmark, averaged equally across markets. Gap is Northern minus other excess. Positive counts the Northern markets with strictly positive excess. Calculations precede rounding. Values rounded to zero may have either sign.
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrrrrrr}
+\caption{Joint prevalence and excess for every pair. N covers ten Northern European markets and O the remaining 58.}\\
+\toprule
+Pair & Joint N & Joint O & Excess N & Excess O & Gap & Positive \\
+\midrule\endfirsthead
+\toprule
+Pair & Joint N & Joint O & Excess N & Excess O & Gap & Positive \\
+\midrule\endhead
+1 + 2 & 5.96 & 7.88 & 4.93 & 6.02 & -1.09 & 10 \\
+1 + 3 & 2.90 & 4.45 & 2.29 & 3.32 & -1.03 & 10 \\
+1 + 4 & 6.10 & 6.46 & 5.49 & 5.65 & -0.16 & 10 \\
+1 + 5 & 2.94 & 3.01 & 2.65 & 2.63 & 0.01 & 10 \\
+1 + 6 & 1.30 & 1.87 & -1.92 & -2.34 & 0.42 & 0 \\
+1 + 7 & 0.52 & 0.87 & -1.38 & -1.64 & 0.26 & 0 \\
+1 + 8 & 1.20 & 1.68 & 0.92 & 1.18 & -0.26 & 10 \\
+1 + 9 & 1.00 & 0.96 & 0.87 & 0.81 & 0.07 & 10 \\
+1 + 10 & 7.13 & 8.31 & 6.18 & 6.85 & -0.67 & 10 \\
+1 + 11 & 0.38 & 0.78 & 0.10 & 0.36 & -0.26 & 10 \\
+1 + 12 & 1.72 & 3.66 & 0.34 & 1.48 & -1.14 & 9 \\
+1 + 13 & 5.78 & 6.00 & 5.04 & 5.07 & -0.03 & 10 \\
+1 + 14 & 3.07 & 2.66 & 2.65 & 2.23 & 0.42 & 10 \\
+1 + 15 & 2.75 & 4.52 & 2.10 & 3.32 & -1.22 & 10 \\
+1 + 16 & 3.60 & 3.35 & 3.11 & 2.81 & 0.30 & 10 \\
+1 + 17 & 1.03 & 0.98 & 0.89 & 0.82 & 0.07 & 10 \\
+1 + 18 & 5.47 & 5.03 & 3.74 & 3.16 & 0.58 & 10 \\
+1 + 19 & 5.46 & 5.10 & 3.92 & 3.43 & 0.49 & 10 \\
+1 + 20 & 5.44 & 5.11 & 3.95 & 3.49 & 0.46 & 10 \\
+1 + 21 & 5.46 & 4.93 & 3.88 & 3.25 & 0.63 & 10 \\
+1 + 22 & 3.93 & 4.39 & 2.69 & 2.89 & -0.20 & 10 \\
+1 + 23 & 3.42 & 2.70 & 2.31 & 1.63 & 0.68 & 10 \\
+1 + 24 & 2.88 & 2.21 & 1.85 & 1.27 & 0.58 & 10 \\
+1 + 25 & 2.84 & 2.13 & 2.02 & 1.40 & 0.62 & 10 \\
+1 + 26 & 1.51 & 1.55 & 0.79 & 0.69 & 0.11 & 10 \\
+2 + 3 & 4.79 & 7.61 & 4.13 & 5.92 & -1.79 & 10 \\
+2 + 4 & 3.68 & 4.48 & 3.03 & 3.41 & -0.38 & 10 \\
+2 + 5 & 2.04 & 2.26 & 1.73 & 1.78 & -0.05 & 10 \\
+2 + 6 & 3.68 & 5.52 & 0.12 & -0.47 & 0.59 & 8 \\
+2 + 7 & 0.63 & 1.40 & -1.47 & -2.13 & 0.66 & 0 \\
+2 + 8 & 0.98 & 1.85 & 0.67 & 1.12 & -0.45 & 10 \\
+2 + 9 & 0.74 & 0.73 & 0.61 & 0.54 & 0.06 & 10 \\
+2 + 10 & 5.99 & 8.63 & 4.98 & 6.58 & -1.61 & 10 \\
+2 + 11 & 0.45 & 1.01 & 0.15 & 0.41 & -0.27 & 10 \\
+2 + 12 & 3.93 & 7.26 & 2.41 & 4.06 & -1.65 & 10 \\
+2 + 13 & 3.75 & 4.42 & 2.97 & 3.22 & -0.25 & 10 \\
+2 + 14 & 1.35 & 1.14 & 0.91 & 0.67 & 0.24 & 10 \\
+2 + 15 & 5.06 & 7.78 & 4.35 & 5.99 & -1.64 & 10 \\
+2 + 16 & 2.25 & 2.32 & 1.75 & 1.65 & 0.09 & 10 \\
+2 + 17 & 0.77 & 0.76 & 0.63 & 0.56 & 0.07 & 10 \\
+2 + 18 & 3.30 & 3.45 & 1.45 & 1.20 & 0.24 & 10 \\
+2 + 19 & 3.33 & 3.59 & 1.69 & 1.56 & 0.12 & 10 \\
+2 + 20 & 3.48 & 3.77 & 1.89 & 1.78 & 0.11 & 10 \\
+2 + 21 & 3.29 & 3.36 & 1.60 & 1.33 & 0.27 & 10 \\
+2 + 22 & 2.36 & 3.41 & 1.03 & 1.50 & -0.47 & 10 \\
+2 + 23 & 1.26 & 1.05 & 0.07 & -0.18 & 0.24 & 8 \\
+2 + 24 & 0.96 & 0.77 & -0.14 & -0.32 & 0.17 & 1 \\
+2 + 25 & 1.05 & 0.88 & 0.18 & 0.03 & 0.15 & 9 \\
+2 + 26 & 0.79 & 0.98 & 0.01 & -0.09 & 0.11 & 7 \\
+3 + 4 & 1.40 & 1.95 & 1.01 & 1.30 & -0.29 & 10 \\
+3 + 5 & 0.72 & 0.91 & 0.53 & 0.61 & -0.08 & 10 \\
+3 + 6 & 1.67 & 2.44 & -0.46 & -1.24 & 0.78 & 0 \\
+3 + 7 & 0.20 & 0.47 & -1.06 & -1.70 & 0.65 & 0 \\
+3 + 8 & 0.46 & 1.07 & 0.28 & 0.62 & -0.34 & 10 \\
+3 + 9 & 0.36 & 0.40 & 0.28 & 0.29 & -0.01 & 10 \\
+3 + 10 & 3.18 & 5.35 & 2.57 & 4.09 & -1.52 & 10 \\
+3 + 11 & 0.21 & 0.51 & 0.02 & 0.14 & -0.11 & 8 \\
+3 + 12 & 2.32 & 4.56 & 1.41 & 2.59 & -1.19 & 10 \\
+3 + 13 & 2.02 & 2.66 & 1.55 & 1.92 & -0.37 & 10 \\
+3 + 14 & 0.60 & 0.52 & 0.34 & 0.23 & 0.10 & 10 \\
+3 + 15 & 3.08 & 5.14 & 2.65 & 4.04 & -1.38 & 10 \\
+3 + 16 & 1.17 & 1.33 & 0.87 & 0.92 & -0.05 & 10 \\
+3 + 17 & 0.35 & 0.38 & 0.27 & 0.26 & 0.00 & 10 \\
+3 + 18 & 2.12 & 2.23 & 1.02 & 0.87 & 0.15 & 10 \\
+3 + 19 & 2.15 & 2.34 & 1.18 & 1.11 & 0.07 & 10 \\
+3 + 20 & 2.19 & 2.44 & 1.25 & 1.23 & 0.01 & 10 \\
+3 + 21 & 2.14 & 2.22 & 1.13 & 0.98 & 0.14 & 10 \\
+3 + 22 & 1.33 & 2.08 & 0.54 & 0.92 & -0.39 & 10 \\
+3 + 23 & 0.66 & 0.57 & -0.05 & -0.17 & 0.12 & 5 \\
+3 + 24 & 0.59 & 0.45 & -0.06 & -0.20 & 0.14 & 3 \\
+3 + 25 & 0.61 & 0.52 & 0.08 & 0.00 & 0.08 & 8 \\
+3 + 26 & 0.43 & 0.57 & -0.04 & -0.08 & 0.04 & 3 \\
+4 + 5 & 2.25 & 2.37 & 2.06 & 2.14 & -0.08 & 10 \\
+4 + 6 & 0.63 & 0.88 & -1.41 & -1.59 & 0.18 & 0 \\
+4 + 7 & 0.28 & 0.46 & -0.92 & -1.01 & 0.09 & 0 \\
+4 + 8 & 0.88 & 1.17 & 0.70 & 0.87 & -0.17 & 10 \\
+4 + 9 & 0.79 & 0.72 & 0.71 & 0.63 & 0.08 & 10 \\
+4 + 10 & 5.00 & 5.33 & 4.39 & 4.47 & -0.08 & 10 \\
+4 + 11 & 0.21 & 0.47 & 0.04 & 0.22 & -0.19 & 9 \\
+4 + 12 & 0.92 & 2.00 & 0.04 & 0.74 & -0.70 & 8 \\
+4 + 13 & 4.25 & 4.26 & 3.77 & 3.70 & 0.07 & 10 \\
+4 + 14 & 2.33 & 2.02 & 2.06 & 1.75 & 0.31 & 10 \\
+4 + 15 & 1.51 & 2.47 & 1.10 & 1.78 & -0.68 & 10 \\
+4 + 16 & 2.67 & 2.44 & 2.35 & 2.11 & 0.25 & 10 \\
+4 + 17 & 0.78 & 0.72 & 0.69 & 0.62 & 0.07 & 10 \\
+4 + 18 & 3.78 & 3.40 & 2.67 & 2.25 & 0.42 & 10 \\
+4 + 19 & 3.77 & 3.46 & 2.78 & 2.43 & 0.35 & 10 \\
+4 + 20 & 3.74 & 3.44 & 2.78 & 2.45 & 0.33 & 10 \\
+4 + 21 & 3.79 & 3.37 & 2.77 & 2.33 & 0.44 & 10 \\
+4 + 22 & 2.68 & 2.82 & 1.88 & 1.91 & -0.03 & 10 \\
+4 + 23 & 2.50 & 1.93 & 1.79 & 1.27 & 0.52 & 10 \\
+4 + 24 & 2.03 & 1.54 & 1.37 & 0.96 & 0.41 & 10 \\
+4 + 25 & 2.05 & 1.51 & 1.52 & 1.06 & 0.47 & 10 \\
+4 + 26 & 1.11 & 1.07 & 0.65 & 0.55 & 0.10 & 10 \\
+5 + 6 & 0.29 & 0.32 & -0.70 & -0.83 & 0.13 & 0 \\
+5 + 7 & 0.08 & 0.10 & -0.50 & -0.59 & 0.09 & 0 \\
+5 + 8 & 0.36 & 0.50 & 0.27 & 0.37 & -0.09 & 10 \\
+5 + 9 & 0.45 & 0.42 & 0.41 & 0.38 & 0.03 & 10 \\
+5 + 10 & 2.17 & 2.34 & 1.88 & 1.95 & -0.07 & 10 \\
+5 + 11 & 0.09 & 0.22 & 0.01 & 0.11 & -0.10 & 7 \\
+5 + 12 & 0.47 & 0.86 & 0.05 & 0.28 & -0.23 & 9 \\
+5 + 13 & 2.06 & 2.14 & 1.83 & 1.88 & -0.05 & 10 \\
+5 + 14 & 1.10 & 0.96 & 0.97 & 0.83 & 0.13 & 10 \\
+5 + 15 & 0.97 & 1.26 & 0.77 & 0.95 & -0.17 & 10 \\
+5 + 16 & 1.27 & 1.22 & 1.12 & 1.07 & 0.05 & 10 \\
+5 + 17 & 0.49 & 0.45 & 0.45 & 0.40 & 0.04 & 10 \\
+5 + 18 & 1.59 & 1.57 & 1.06 & 1.03 & 0.03 & 10 \\
+5 + 19 & 1.57 & 1.56 & 1.09 & 1.08 & 0.01 & 10 \\
+5 + 20 & 1.59 & 1.57 & 1.13 & 1.11 & 0.02 & 10 \\
+5 + 21 & 1.58 & 1.52 & 1.09 & 1.03 & 0.06 & 10 \\
+5 + 22 & 1.00 & 1.21 & 0.62 & 0.79 & -0.17 & 10 \\
+5 + 23 & 0.95 & 0.80 & 0.60 & 0.49 & 0.12 & 10 \\
+5 + 24 & 0.85 & 0.72 & 0.53 & 0.45 & 0.08 & 10 \\
+5 + 25 & 0.85 & 0.72 & 0.59 & 0.51 & 0.09 & 10 \\
+5 + 26 & 0.41 & 0.46 & 0.19 & 0.21 & -0.03 & 10 \\
+6 + 7 & 12.03 & 15.23 & 5.21 & 5.55 & -0.34 & 10 \\
+6 + 8 & 0.91 & 1.51 & -0.06 & -0.13 & 0.07 & 2 \\
+6 + 9 & 0.03 & 0.04 & -0.39 & -0.41 & 0.02 & 0 \\
+6 + 10 & 0.77 & 1.32 & -2.44 & -3.24 & 0.81 & 0 \\
+6 + 11 & 1.81 & 2.25 & 0.84 & 0.81 & 0.03 & 10 \\
+6 + 12 & 12.45 & 15.19 & 7.52 & 7.02 & 0.50 & 10 \\
+6 + 13 & 0.33 & 0.41 & -2.13 & -2.41 & 0.28 & 0 \\
+6 + 14 & 0.17 & 0.11 & -1.21 & -1.16 & -0.06 & 0 \\
+6 + 15 & 2.62 & 3.39 & 0.33 & -0.61 & 0.94 & 10 \\
+6 + 16 & 0.21 & 0.26 & -1.37 & -1.39 & 0.02 & 0 \\
+6 + 17 & 0.03 & 0.04 & -0.43 & -0.45 & 0.02 & 0 \\
+6 + 18 & 1.34 & 1.42 & -4.48 & -4.42 & -0.06 & 0 \\
+6 + 19 & 1.09 & 1.21 & -4.07 & -4.00 & -0.07 & 0 \\
+6 + 20 & 1.24 & 1.32 & -3.74 & -3.76 & 0.02 & 0 \\
+6 + 21 & 1.08 & 1.08 & -4.23 & -4.19 & -0.04 & 0 \\
+6 + 22 & 1.23 & 1.49 & -3.00 & -3.14 & 0.13 & 0 \\
+6 + 23 & 0.41 & 0.37 & -3.36 & -2.86 & -0.51 & 0 \\
+6 + 24 & 0.35 & 0.30 & -3.15 & -2.58 & -0.56 & 0 \\
+6 + 25 & 0.21 & 0.19 & -2.56 & -2.04 & -0.52 & 0 \\
+6 + 26 & 0.48 & 0.60 & -2.01 & -2.11 & 0.10 & 0 \\
+7 + 8 & 1.28 & 1.66 & 0.71 & 0.70 & 0.01 & 10 \\
+7 + 9 & 0.05 & 0.06 & -0.20 & -0.21 & 0.01 & 0 \\
+7 + 10 & 0.53 & 0.88 & -1.36 & -1.82 & 0.46 & 0 \\
+7 + 11 & 1.68 & 1.81 & 1.10 & 0.95 & 0.15 & 10 \\
+7 + 12 & 1.92 & 2.42 & -0.98 & -2.31 & 1.33 & 0 \\
+7 + 13 & 0.19 & 0.28 & -1.26 & -1.41 & 0.15 & 0 \\
+7 + 14 & 0.23 & 0.20 & -0.59 & -0.56 & -0.02 & 0 \\
+7 + 15 & 0.59 & 0.92 & -0.76 & -1.44 & 0.68 & 0 \\
+7 + 16 & 0.05 & 0.09 & -0.89 & -0.89 & 0.00 & 0 \\
+7 + 17 & 0.03 & 0.04 & -0.24 & -0.25 & 0.01 & 0 \\
+7 + 18 & 0.70 & 0.76 & -2.72 & -2.72 & -0.01 & 0 \\
+7 + 19 & 0.54 & 0.60 & -2.50 & -2.50 & -0.01 & 0 \\
+7 + 20 & 0.57 & 0.65 & -2.36 & -2.37 & 0.00 & 0 \\
+7 + 21 & 0.50 & 0.54 & -2.62 & -2.60 & -0.02 & 0 \\
+7 + 22 & 0.96 & 1.34 & -1.53 & -1.42 & -0.10 & 0 \\
+7 + 23 & 0.34 & 0.26 & -1.88 & -1.66 & -0.21 & 0 \\
+7 + 24 & 0.44 & 0.33 & -1.61 & -1.39 & -0.22 & 0 \\
+7 + 25 & 0.30 & 0.22 & -1.32 & -1.11 & -0.21 & 0 \\
+7 + 26 & 0.18 & 0.19 & -1.28 & -1.43 & 0.14 & 0 \\
+8 + 9 & 0.14 & 0.16 & 0.10 & 0.11 & -0.00 & 10 \\
+8 + 10 & 1.36 & 2.03 & 1.09 & 1.47 & -0.39 & 10 \\
+8 + 11 & 0.72 & 1.02 & 0.64 & 0.85 & -0.21 & 10 \\
+8 + 12 & 0.34 & 1.25 & -0.08 & 0.39 & -0.46 & 0 \\
+8 + 13 & 0.96 & 1.15 & 0.74 & 0.82 & -0.08 & 10 \\
+8 + 14 & 0.70 & 0.56 & 0.58 & 0.43 & 0.15 & 10 \\
+8 + 15 & 0.47 & 1.22 & 0.28 & 0.74 & -0.46 & 10 \\
+8 + 16 & 0.80 & 0.79 & 0.66 & 0.61 & 0.05 & 10 \\
+8 + 17 & 0.18 & 0.17 & 0.14 & 0.12 & 0.02 & 10 \\
+8 + 18 & 1.02 & 0.99 & 0.51 & 0.37 & 0.15 & 10 \\
+8 + 19 & 0.94 & 0.96 & 0.49 & 0.40 & 0.09 & 10 \\
+8 + 20 & 0.97 & 1.01 & 0.54 & 0.45 & 0.08 & 10 \\
+8 + 21 & 0.96 & 0.94 & 0.49 & 0.37 & 0.12 & 10 \\
+8 + 22 & 0.59 & 0.92 & 0.23 & 0.40 & -0.17 & 10 \\
+8 + 23 & 0.59 & 0.50 & 0.27 & 0.16 & 0.11 & 10 \\
+8 + 24 & 0.51 & 0.42 & 0.21 & 0.12 & 0.09 & 10 \\
+8 + 25 & 0.49 & 0.39 & 0.25 & 0.16 & 0.10 & 10 \\
+8 + 26 & 0.19 & 0.22 & -0.02 & -0.07 & 0.05 & 2 \\
+9 + 10 & 1.00 & 0.97 & 0.88 & 0.82 & 0.06 & 10 \\
+9 + 11 & 0.03 & 0.06 & -0.00 & 0.01 & -0.02 & 3 \\
+9 + 12 & 0.03 & 0.08 & -0.15 & -0.14 & -0.02 & 0 \\
+9 + 13 & 0.97 & 0.95 & 0.87 & 0.84 & 0.03 & 10 \\
+9 + 14 & 0.55 & 0.52 & 0.50 & 0.46 & 0.04 & 10 \\
+9 + 15 & 0.38 & 0.40 & 0.30 & 0.28 & 0.01 & 10 \\
+9 + 16 & 0.85 & 0.83 & 0.79 & 0.76 & 0.02 & 10 \\
+9 + 17 & 1.05 & 1.02 & 1.03 & 1.00 & 0.02 & 10 \\
+9 + 18 & 1.14 & 1.14 & 0.91 & 0.89 & 0.01 & 10 \\
+9 + 19 & 1.06 & 1.05 & 0.86 & 0.83 & 0.03 & 10 \\
+9 + 20 & 1.02 & 0.98 & 0.82 & 0.78 & 0.04 & 10 \\
+9 + 21 & 1.03 & 1.00 & 0.82 & 0.78 & 0.03 & 10 \\
+9 + 22 & 0.59 & 0.62 & 0.42 & 0.43 & -0.01 & 10 \\
+9 + 23 & 0.48 & 0.41 & 0.33 & 0.27 & 0.06 & 10 \\
+9 + 24 & 0.41 & 0.33 & 0.28 & 0.20 & 0.07 & 10 \\
+9 + 25 & 0.46 & 0.36 & 0.35 & 0.26 & 0.09 & 10 \\
+9 + 26 & 0.17 & 0.15 & 0.07 & 0.05 & 0.03 & 10 \\
+10 + 11 & 0.25 & 0.64 & -0.03 & 0.18 & -0.21 & 2 \\
+10 + 12 & 1.62 & 4.01 & 0.25 & 1.62 & -1.37 & 8 \\
+10 + 13 & 5.74 & 5.97 & 5.00 & 4.99 & 0.01 & 10 \\
+10 + 14 & 2.90 & 2.45 & 2.48 & 2.02 & 0.47 & 10 \\
+10 + 15 & 2.75 & 5.06 & 2.10 & 3.73 & -1.63 & 10 \\
+10 + 16 & 3.71 & 3.47 & 3.24 & 2.90 & 0.33 & 10 \\
+10 + 17 & 1.06 & 1.02 & 0.92 & 0.85 & 0.07 & 10 \\
+10 + 18 & 5.33 & 4.84 & 3.62 & 2.93 & 0.69 & 10 \\
+10 + 19 & 5.37 & 5.00 & 3.85 & 3.28 & 0.57 & 10 \\
+10 + 20 & 5.36 & 5.02 & 3.89 & 3.35 & 0.54 & 10 \\
+10 + 21 & 5.38 & 4.84 & 3.81 & 3.10 & 0.71 & 10 \\
+10 + 22 & 3.96 & 4.46 & 2.73 & 2.90 & -0.16 & 10 \\
+10 + 23 & 3.09 & 2.38 & 1.98 & 1.30 & 0.69 & 10 \\
+10 + 24 & 2.45 & 1.82 & 1.43 & 0.87 & 0.55 & 10 \\
+10 + 25 & 2.54 & 1.88 & 1.73 & 1.14 & 0.60 & 10 \\
+10 + 26 & 1.40 & 1.44 & 0.69 & 0.55 & 0.14 & 10 \\
+11 + 12 & 0.51 & 0.93 & 0.10 & 0.19 & -0.09 & 9 \\
+11 + 13 & 0.22 & 0.43 & 0.01 & 0.15 & -0.14 & 7 \\
+11 + 14 & 0.22 & 0.23 & 0.10 & 0.11 & -0.01 & 10 \\
+11 + 15 & 0.32 & 0.67 & 0.12 & 0.28 & -0.15 & 10 \\
+11 + 16 & 0.21 & 0.30 & 0.07 & 0.14 & -0.08 & 10 \\
+11 + 17 & 0.07 & 0.08 & 0.03 & 0.03 & -0.01 & 9 \\
+11 + 18 & 0.32 & 0.43 & -0.18 & -0.12 & -0.06 & 0 \\
+11 + 19 & 0.29 & 0.43 & -0.15 & -0.06 & -0.09 & 0 \\
+11 + 20 & 0.29 & 0.44 & -0.14 & -0.04 & -0.09 & 0 \\
+11 + 21 & 0.28 & 0.42 & -0.17 & -0.08 & -0.09 & 0 \\
+11 + 22 & 0.19 & 0.39 & -0.17 & -0.06 & -0.12 & 0 \\
+11 + 23 & 0.37 & 0.31 & 0.05 & 0.00 & 0.05 & 7 \\
+11 + 24 & 0.38 & 0.30 & 0.08 & 0.03 & 0.05 & 9 \\
+11 + 25 & 0.18 & 0.17 & -0.06 & -0.04 & -0.02 & 1 \\
+11 + 26 & 0.05 & 0.09 & -0.16 & -0.17 & 0.00 & 0 \\
+12 + 13 & 0.38 & 1.25 & -0.67 & -0.17 & -0.51 & 0 \\
+12 + 14 & 0.05 & 0.06 & -0.53 & -0.53 & -0.01 & 0 \\
+12 + 15 & 3.32 & 5.91 & 2.34 & 3.79 & -1.44 & 10 \\
+12 + 16 & 0.18 & 0.48 & -0.50 & -0.33 & -0.17 & 0 \\
+12 + 17 & 0.04 & 0.11 & -0.15 & -0.13 & -0.02 & 0 \\
+12 + 18 & 0.81 & 1.19 & -1.68 & -1.60 & -0.07 & 0 \\
+12 + 19 & 0.68 & 1.15 & -1.52 & -1.36 & -0.17 & 0 \\
+12 + 20 & 0.84 & 1.36 & -1.29 & -1.11 & -0.18 & 0 \\
+12 + 21 & 0.69 & 1.03 & -1.58 & -1.50 & -0.07 & 0 \\
+12 + 22 & 0.72 & 1.53 & -1.09 & -0.76 & -0.34 & 0 \\
+12 + 23 & 0.15 & 0.18 & -1.47 & -1.34 & -0.13 & 0 \\
+12 + 24 & 0.10 & 0.12 & -1.39 & -1.23 & -0.16 & 0 \\
+12 + 25 & 0.07 & 0.12 & -1.11 & -0.93 & -0.18 & 0 \\
+12 + 26 & 0.29 & 0.53 & -0.77 & -0.79 & 0.02 & 0 \\
+13 + 14 & 3.61 & 3.12 & 3.27 & 2.79 & 0.48 & 10 \\
+13 + 15 & 0.83 & 1.58 & 0.34 & 0.81 & -0.47 & 10 \\
+13 + 16 & 4.11 & 3.85 & 3.73 & 3.45 & 0.28 & 10 \\
+13 + 17 & 1.14 & 1.11 & 1.03 & 0.99 & 0.04 & 10 \\
+13 + 18 & 5.38 & 4.96 & 4.04 & 3.56 & 0.48 & 10 \\
+13 + 19 & 5.36 & 5.00 & 4.16 & 3.76 & 0.39 & 10 \\
+13 + 20 & 5.23 & 4.88 & 4.07 & 3.68 & 0.39 & 10 \\
+13 + 21 & 5.41 & 4.94 & 4.17 & 3.69 & 0.48 & 10 \\
+13 + 22 & 3.66 & 3.87 & 2.70 & 2.78 & -0.09 & 10 \\
+13 + 23 & 3.39 & 2.82 & 2.53 & 2.00 & 0.53 & 10 \\
+13 + 24 & 2.80 & 2.20 & 2.00 & 1.49 & 0.51 & 10 \\
+13 + 25 & 2.79 & 2.18 & 2.16 & 1.63 & 0.53 & 10 \\
+13 + 26 & 1.48 & 1.52 & 0.93 & 0.89 & 0.04 & 10 \\
+14 + 15 & 0.25 & 0.23 & -0.03 & -0.07 & 0.04 & 2 \\
+14 + 16 & 2.36 & 2.01 & 2.14 & 1.81 & 0.34 & 10 \\
+14 + 17 & 0.67 & 0.62 & 0.61 & 0.56 & 0.05 & 10 \\
+14 + 18 & 3.13 & 2.80 & 2.37 & 2.03 & 0.35 & 10 \\
+14 + 19 & 3.02 & 2.69 & 2.34 & 2.02 & 0.33 & 10 \\
+14 + 20 & 2.92 & 2.54 & 2.26 & 1.90 & 0.36 & 10 \\
+14 + 21 & 3.04 & 2.69 & 2.34 & 2.01 & 0.34 & 10 \\
+14 + 22 & 2.26 & 2.08 & 1.72 & 1.52 & 0.20 & 10 \\
+14 + 23 & 2.56 & 2.18 & 2.07 & 1.71 & 0.36 & 10 \\
+14 + 24 & 2.18 & 1.78 & 1.73 & 1.38 & 0.35 & 10 \\
+14 + 25 & 2.04 & 1.60 & 1.68 & 1.29 & 0.39 & 10 \\
+14 + 26 & 0.95 & 0.94 & 0.64 & 0.61 & 0.04 & 10 \\
+15 + 16 & 0.66 & 0.89 & 0.34 & 0.46 & -0.12 & 10 \\
+15 + 17 & 0.36 & 0.39 & 0.26 & 0.27 & -0.00 & 10 \\
+15 + 18 & 1.29 & 1.58 & 0.12 & 0.15 & -0.03 & 7 \\
+15 + 19 & 1.22 & 1.60 & 0.19 & 0.31 & -0.12 & 9 \\
+15 + 20 & 1.25 & 1.68 & 0.25 & 0.40 & -0.15 & 10 \\
+15 + 21 & 1.19 & 1.47 & 0.12 & 0.17 & -0.05 & 8 \\
+15 + 22 & 0.81 & 1.69 & -0.03 & 0.47 & -0.51 & 5 \\
+15 + 23 & 0.19 & 0.22 & -0.56 & -0.56 & -0.01 & 0 \\
+15 + 24 & 0.15 & 0.15 & -0.55 & -0.54 & -0.01 & 0 \\
+15 + 25 & 0.20 & 0.24 & -0.36 & -0.30 & -0.05 & 0 \\
+15 + 26 & 0.23 & 0.34 & -0.26 & -0.35 & 0.09 & 0 \\
+16 + 17 & 1.05 & 1.01 & 0.97 & 0.94 & 0.04 & 10 \\
+16 + 18 & 4.27 & 3.91 & 3.40 & 3.07 & 0.33 & 10 \\
+16 + 19 & 4.36 & 4.06 & 3.58 & 3.31 & 0.28 & 10 \\
+16 + 20 & 4.30 & 4.00 & 3.55 & 3.27 & 0.28 & 10 \\
+16 + 21 & 4.41 & 4.08 & 3.61 & 3.32 & 0.29 & 10 \\
+16 + 22 & 2.42 & 2.36 & 1.80 & 1.72 & 0.07 & 10 \\
+16 + 23 & 2.18 & 1.82 & 1.62 & 1.32 & 0.30 & 10 \\
+16 + 24 & 1.75 & 1.42 & 1.24 & 0.99 & 0.25 & 10 \\
+16 + 25 & 1.89 & 1.50 & 1.48 & 1.16 & 0.32 & 10 \\
+16 + 26 & 0.94 & 0.93 & 0.58 & 0.56 & 0.02 & 10 \\
+17 + 18 & 1.26 & 1.25 & 1.00 & 0.99 & 0.02 & 10 \\
+17 + 19 & 1.21 & 1.18 & 0.98 & 0.95 & 0.03 & 10 \\
+17 + 20 & 1.18 & 1.13 & 0.96 & 0.91 & 0.05 & 10 \\
+17 + 21 & 1.17 & 1.14 & 0.94 & 0.90 & 0.04 & 10 \\
+17 + 22 & 0.67 & 0.69 & 0.49 & 0.49 & -0.01 & 10 \\
+17 + 23 & 0.53 & 0.47 & 0.37 & 0.31 & 0.06 & 10 \\
+17 + 24 & 0.44 & 0.37 & 0.29 & 0.23 & 0.06 & 10 \\
+17 + 25 & 0.50 & 0.40 & 0.38 & 0.30 & 0.08 & 10 \\
+17 + 26 & 0.23 & 0.22 & 0.13 & 0.11 & 0.02 & 10 \\
+18 + 19 & 14.12 & 13.05 & 11.32 & 10.22 & 1.10 & 10 \\
+18 + 20 & 13.22 & 12.15 & 10.52 & 9.45 & 1.07 & 10 \\
+18 + 21 & 14.59 & 13.29 & 11.71 & 10.42 & 1.29 & 10 \\
+18 + 22 & 6.99 & 6.76 & 4.74 & 4.34 & 0.40 & 10 \\
+18 + 23 & 7.45 & 6.37 & 5.41 & 4.42 & 1.00 & 10 \\
+18 + 24 & 5.91 & 4.80 & 4.05 & 3.14 & 0.91 & 10 \\
+18 + 25 & 5.40 & 4.27 & 3.91 & 2.97 & 0.94 & 10 \\
+18 + 26 & 3.87 & 3.93 & 2.56 & 2.47 & 0.09 & 10 \\
+19 + 20 & 14.11 & 13.11 & 11.70 & 10.72 & 0.98 & 10 \\
+19 + 21 & 14.66 & 13.42 & 12.09 & 10.90 & 1.19 & 10 \\
+19 + 22 & 6.42 & 6.31 & 4.42 & 4.18 & 0.24 & 10 \\
+19 + 23 & 6.42 & 5.49 & 4.61 & 3.79 & 0.82 & 10 \\
+19 + 24 & 5.04 & 4.08 & 3.39 & 2.63 & 0.75 & 10 \\
+19 + 25 & 4.89 & 3.89 & 3.57 & 2.75 & 0.82 & 10 \\
+19 + 26 & 3.30 & 3.34 & 2.14 & 2.08 & 0.06 & 10 \\
+20 + 21 & 13.95 & 12.78 & 11.47 & 10.36 & 1.11 & 10 \\
+20 + 22 & 6.39 & 6.21 & 4.46 & 4.18 & 0.28 & 10 \\
+20 + 23 & 6.07 & 5.09 & 4.33 & 3.48 & 0.85 & 10 \\
+20 + 24 & 4.75 & 3.81 & 3.15 & 2.43 & 0.72 & 10 \\
+20 + 25 & 4.58 & 3.64 & 3.30 & 2.56 & 0.74 & 10 \\
+20 + 26 & 3.19 & 3.18 & 2.07 & 1.98 & 0.09 & 10 \\
+21 + 22 & 6.49 & 6.23 & 4.43 & 4.09 & 0.34 & 10 \\
+21 + 23 & 6.62 & 5.60 & 4.76 & 3.89 & 0.87 & 10 \\
+21 + 24 & 5.29 & 4.26 & 3.58 & 2.79 & 0.79 & 10 \\
+21 + 25 & 5.01 & 3.96 & 3.65 & 2.81 & 0.84 & 10 \\
+21 + 26 & 3.51 & 3.47 & 2.32 & 2.20 & 0.12 & 10 \\
+22 + 23 & 5.82 & 5.07 & 4.37 & 3.62 & 0.75 & 10 \\
+22 + 24 & 4.01 & 3.26 & 2.67 & 2.03 & 0.64 & 10 \\
+22 + 25 & 3.73 & 2.99 & 2.67 & 2.03 & 0.64 & 10 \\
+22 + 26 & 2.76 & 2.92 & 1.82 & 1.80 & 0.01 & 10 \\
+23 + 24 & 8.39 & 6.48 & 7.17 & 5.46 & 1.71 & 10 \\
+23 + 25 & 6.97 & 5.30 & 6.00 & 4.50 & 1.49 & 10 \\
+23 + 26 & 3.91 & 3.58 & 3.05 & 2.69 & 0.36 & 10 \\
+24 + 25 & 7.21 & 5.44 & 6.32 & 4.76 & 1.56 & 10 \\
+24 + 26 & 3.48 & 2.98 & 2.70 & 2.23 & 0.47 & 10 \\
+25 + 26 & 3.01 & 2.46 & 2.38 & 1.87 & 0.51 & 10 \\
+\bottomrule\end{longtable}
+\endgroup
+\section{Human-reference threshold diagnostics}\label{app:threshold}
+V denotes Vertex and Q denotes Qwen. Sensitivity and specificity are percentages; $F_1$ is on 0--1. Unavailable denominators are shown as dashes. Human ratings remain provisional references from nonrepresentative samples.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrr}
+\toprule
+Dimension & V sensitivity & V specificity & V $F_1$ & Q sensitivity & Q specificity & Q $F_1$ \\ \toprule
+\endfirsthead
+\toprule
+Dimension & V sensitivity & V specificity & V $F_1$ & Q sensitivity & Q specificity & Q $F_1$ \\ \toprule
+\endhead
+Explicitness & 68.42 & 100.00 & 0.81 & 100.00 & 58.33 & 0.67 \\
+Sexual desire & 95.74 & 90.32 & 0.95 & 100.00 & 53.85 & 0.57 \\
+Sexual innuendo & 71.43 & 97.22 & 0.82 & 100.00 & 63.64 & 0.75 \\
+Explicit sexual act & 82.14 & 94.00 & 0.85 & 100.00 & 53.85 & 0.57 \\
+Explicit sexual anatomy & 50.00 & 96.55 & 0.62 & 100.00 & 53.85 & 0.57 \\
+Romantic affection & 72.41 & 95.92 & 0.81 & 75.00 & 46.15 & 0.43 \\
+Heartbreak & 100.00 & 95.45 & 0.89 & 100.00 & 64.29 & 0.55 \\
+Infidelity & 81.82 & 94.03 & 0.75 & 100.00 & 43.75 & 0.18 \\
+Transactional sex & 37.50 & 100.00 & 0.55 & 0.00 & 73.33 & 0.00 \\
+Casual sex & 87.50 & 86.96 & 0.85 & 75.00 & 53.85 & 0.46 \\
+Jealousy possession & 40.00 & 95.24 & 0.50 & -- & 64.71 & 0.00 \\
+Reciprocity & 96.43 & 70.00 & 0.77 & 100.00 & 68.75 & 0.29 \\
+Objectification & 86.36 & 85.71 & 0.78 & 66.67 & 42.86 & 0.31 \\
+Misogyny & 0.00 & 100.00 & 0.00 & 50.00 & 46.67 & 0.18 \\
+Sexual agency & 77.42 & 87.23 & 0.79 & 100.00 & 58.33 & 0.67 \\
+Status symbolization & 52.63 & 94.92 & 0.62 & 100.00 & 46.67 & 0.33 \\
+Commodification & 28.57 & 98.59 & 0.40 & 100.00 & 50.00 & 0.20 \\
+Money reference & 92.86 & 90.62 & 0.79 & 100.00 & 50.00 & 0.46 \\
+Materialism & 87.50 & 93.55 & 0.82 & 100.00 & 50.00 & 0.46 \\
+Conspicuous consumption & 93.33 & 88.89 & 0.78 & 100.00 & 50.00 & 0.46 \\
+Wealth as status & 81.25 & 91.94 & 0.76 & 100.00 & 50.00 & 0.46 \\
+Drugs alcohol & 72.22 & 96.67 & 0.79 & -- & 41.18 & 0.00 \\
+Crime & 100.00 & 97.30 & 0.80 & -- & 41.18 & 0.00 \\
+Violence & 100.00 & 97.30 & 0.80 & -- & 41.18 & 0.00 \\
+Weapons & 100.00 & 97.37 & 0.67 & 50.00 & 40.00 & 0.17 \\
+Territorial identity & 60.00 & 97.26 & 0.60 & -- & 41.18 & 0.00 \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Publication pathway}
+The strongest fit is \emph{EPJ Data Science} \cite{epjscope,epjguide} if independent validation supports the circulation result. The submission should lead with the shared-recording comparison, report the failed equal-market reversal prominently and supply code for the weighting and balanced-market tests. A second route is \emph{Humanities and Social Sciences Communications} \cite{hssscope,hssguide} after expanding the comparative interpretation with language-specific readings. The central contribution is testable without claiming priority for automated lyric classification.
+\begin{thebibliography}{99}
+\bibitem{status} Carbone, L., Alvarez-Cueva, P., and Vandenbosch, L. Status markers in popular music across six countries. \url{https://lirias.kuleuven.be/retrieve/dbdcc044-3c0c-4c08-867e-b9b9ba874025}.
+\bibitem{primack} Primack, B. A., Gold, M. A., Schwarz, E. B., and Dalton, M. A. (2008). Degrading and non-degrading sex in popular music: a content analysis. \emph{Public Health Reports}, 123, 593--600. \url{https://doi.org/10.1177/003335490812300509}. Primary full text: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC2496932/}.
+\bibitem{christenson} Christenson, P. G., de Haan-Rietdijk, S., Roberts, D. F., and ter Bogt, T. F. M. (2019). What has America been singing about? Trends in themes in the U.S. top-40 songs: 1960--2010. \emph{Psychology of Music}, 47(2), 194--212. \url{https://doi.org/10.1177/0305735617748205}.
+\bibitem{parada} Parada-Cabaleiro, E., Mayerl, M., Brandl, S., Skowron, M., Schedl, M., Lex, E., and Zangerle, E. (2024). Song lyrics have become simpler and more repetitive over the last five decades. \emph{Scientific Reports}. \url{https://doi.org/10.1038/s41598-024-55742-x}.
+\bibitem{paradacorrection} Author correction to: Song lyrics have become simpler and more repetitive over the last five decades (2024). \emph{Scientific Reports}. \url{https://doi.org/10.1038/s41598-024-62519-9}.
+\bibitem{grimmer} Grimmer, J., and Stewart, B. M. (2013). Text as data: the promise and pitfalls of automatic content analysis methods for political texts. \emph{Political Analysis}, 21(3), 267--297. \url{https://doi.org/10.1093/pan/mps028}.
+\bibitem{gilardi} Gilardi, F., Alizadeh, M., and Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. \emph{Proceedings of the National Academy of Sciences}, 120(30), e2305016120. \url{https://doi.org/10.1073/pnas.2305016120}.
+\bibitem{rathje} Rathje, S., Mirea, D.-M., Sucholutsky, I., Marjieh, R., Robertson, C. E., and Van Bavel, J. J. (2024). GPT is an effective tool for multilingual psychological text analysis. \emph{Proceedings of the National Academy of Sciences}, 121(34), e2308950121. \url{https://doi.org/10.1073/pnas.2308950121}.
+\bibitem{bello} Bello, P., and Garcia, D. (2021). Cultural divergence in popular music: the increasing diversity of music consumption on Spotify across countries. \emph{Humanities and Social Sciences Communications}, 8, 182. \url{https://doi.org/10.1057/s41599-021-00855-1}.
+\bibitem{salganik} Salganik, M. J., Dodds, P. S., and Watts, D. J. (2006). Experimental study of inequality and unpredictability in an artificial cultural market. \emph{Science}, 311(5762), 854--856. \url{https://doi.org/10.1126/science.1121066}.
+\bibitem{m49} United Nations Statistics Division. Standard country or area codes for statistical use (M49). \url{https://unstats.un.org/unsd/methodology/m49/}. 
+\bibitem{epjscope} \emph{EPJ Data Science}. Aims and scope. \url{https://link.springer.com/journal/13688/aims-and-scope}. 
+\bibitem{epjguide} \emph{EPJ Data Science}. Submission guidelines. \url{https://link.springer.com/journal/13688/submission-guidelines}.
+\bibitem{hssscope} \emph{Humanities and Social Sciences Communications}. Aims and scope. \url{https://www.nature.com/palcomms/journal-information/aims-and-scope}.
+\bibitem{hssguide} \emph{Humanities and Social Sciences Communications}. Submission instructions. \url{https://www.nature.com/palcomms/author-instructions/submission-instructions}; submission checklists: \url{https://www.nature.com/palcomms/author-instructions/checklists}.
+
+\end{thebibliography}
+\end{document}
