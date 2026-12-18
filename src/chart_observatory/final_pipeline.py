@@ -572,6 +572,7 @@ def import_staging(db, path, run_id, project):
                         }.intersection(native_flags)
                     )
                     if native_identity_compatible:
+                        payload_changed = payload_changed or proof_payload != merged_payload
                         merged_payload = proof_payload
                     result = dict(
                         text_sha256=sha,
@@ -712,7 +713,10 @@ def population_order(selection):
 
 
 def acquire_lyrics(db, root, project, *, limit, retry=False, selection=None):
-    from chart_observatory.lyrics.quota_acquisition import PacedHTTP
+    from chart_observatory.lyrics.quota_acquisition import (
+        PacedHTTP,
+        shared_provider_scheduler_path,
+    )
     from chart_observatory.lyrics.quota_discovery import recover_with_fallback
 
     if not 0 <= limit <= MAX_SONGS:
@@ -732,7 +736,11 @@ def acquire_lyrics(db, root, project, *, limit, retry=False, selection=None):
             (retry,),
         ).fetchall()
     with httpx.Client(timeout=25, follow_redirects=True) as client:
-        http = PacedHTTP(root / "http-cache", client)
+        http = PacedHTTP(
+            root / "http-cache",
+            client,
+            cooldown_path=shared_provider_scheduler_path(),
+        )
         for row in rows:
             if completed >= limit:
                 break
@@ -806,8 +814,14 @@ def prepare_vertex(db, root, project, *, audit=None, prepared=None):
         paid_calls=0,
         uploads=0,
         ready=False,
+        local_preparation_complete=False,
+        dispatch_allowed=False,
+        canonical_uuid_reservation_verified=False,
         output=str(output),
-        reason="approved research audit and prepared requests required",
+        reason=(
+            "approved research audit and prepared requests required; this offline package is "
+            "not dispatchable without shared canonical UUID reservations"
+        ),
     )
     if audit is not None and prepared is not None:
         from uuid import UUID
@@ -880,8 +894,14 @@ def prepare_vertex(db, root, project, *, audit=None, prepared=None):
         )
         report.update(
             prepared_songs=len(staged),
-            ready=bool(staged),
-            reason="prepared locally; dispatch must recheck gates and campaign budget",
+            ready=False,
+            local_preparation_complete=bool(staged),
+            dispatch_allowed=False,
+            canonical_uuid_reservation_verified=False,
+            reason=(
+                "prepared locally; shared canonical UUID reservations and dispatch gates "
+                "have not been checked"
+            ),
         )
     save(output / "report.json", report)
     return report

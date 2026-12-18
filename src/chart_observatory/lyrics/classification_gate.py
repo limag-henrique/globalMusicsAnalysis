@@ -25,8 +25,10 @@ from pydantic import (
 from chart_observatory.db.models.corpus import LyricDocument
 from chart_observatory.lyrics import review_evidence
 from chart_observatory.lyrics.identity_quarantine import (
+    EXCLUDED_DECISIONS,
     excluded_document_ids,
     load_quarantine_entries,
+    load_quarantined_source_signatures,
     load_suspended_sources,
 )
 from chart_observatory.lyrics.repository import AUTHORIZED_RIGHTS
@@ -70,29 +72,68 @@ class ClassificationGate:
     excluded_ids: frozenset[UUID]
     suspended_sources: frozenset[str]
     pending_documents: frozenset[tuple[str, str]]
+    quarantined_source_signatures: frozenset[tuple[str, str]] = frozenset()
+    quarantined_hashes: frozenset[str] = frozenset()
 
     @classmethod
     def load(cls, quarantine_path: Path | None = None) -> ClassificationGate:
         # Missing/malformed policy files raise before any provider interaction.
         reports = review_evidence.load_review_evidence()
+        entries = load_quarantine_entries(quarantine_path)
+        signatures = frozenset(
+            (source.strip().upper(), digest.strip().lower())
+            for source, digest in load_quarantined_source_signatures(quarantine_path)
+        )
+        excluded_hashes = frozenset(
+            entry.lyrics_hash.strip().lower()
+            for entry in entries
+            if entry.decision in EXCLUDED_DECISIONS
+        ) | frozenset(digest for _, digest in signatures)
         return cls(
-            excluded_document_ids(load_quarantine_entries(quarantine_path)),
+            excluded_document_ids(entries),
             load_suspended_sources(quarantine_path),
             frozenset(
-                (row["document_id"], row["lyrics_hash"])
+                (str(row["document_id"]).strip().lower(), str(row["lyrics_hash"]).strip().lower())
                 for row in reports
                 if row["status"] == "pending_adjudication"
             ),
+            signatures,
+            excluded_hashes,
         )
 
     def assess(self, document: LyricDocument) -> GateDecision:
         if document.rights_status not in AUTHORIZED_RIGHTS:
             return GateDecision(False, "rights_unauthorized")
-        if document.id in self.excluded_ids:
+        source_normalized = (document.source or "").strip().upper()
+        content_hash = (document.content_sha256 or "").strip().lower()
+        text_hash = (
+            hashlib.sha256(document.text.encode("utf-8")).hexdigest()
+            if isinstance(document.text, str)
+            else None
+        )
+        if (
+            document.id in self.excluded_ids
+            or (source_normalized, content_hash) in self.quarantined_source_signatures
+            or content_hash in self.quarantined_hashes
+            or (
+                text_hash is not None
+                and (
+                    (source_normalized, text_hash) in self.quarantined_source_signatures
+                    or text_hash in self.quarantined_hashes
+                )
+            )
+        ):
             return GateDecision(False, "identity_quarantined")
-        if document.source.upper() in self.suspended_sources:
+        if source_normalized in self.suspended_sources:
             return GateDecision(False, "source_suspended")
-        if (str(document.id), document.content_sha256) in self.pending_documents:
+        doc_id_normalized = str(document.id).strip().lower()
+        pending_normalized = {
+            (str(doc_id).strip().lower(), str(digest).strip().lower())
+            for doc_id, digest in self.pending_documents
+        }
+        if (doc_id_normalized, content_hash) in pending_normalized or (
+            text_hash is not None and (doc_id_normalized, text_hash) in pending_normalized
+        ):
             return GateDecision(False, "pending_adjudication")
         if not isinstance(document.text, str):
             return GateDecision(False, "text_unavailable")

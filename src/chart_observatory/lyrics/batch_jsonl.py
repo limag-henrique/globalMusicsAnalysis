@@ -10,11 +10,10 @@ from decimal import ROUND_CEILING, Decimal
 from pathlib import Path
 from uuid import UUID
 
-from google.genai import types
-
 from chart_observatory.db.models.lyrics_batch import LyricClassificationBatchItem
 from chart_observatory.lyrics.classification import CostRateCard
 from chart_observatory.lyrics.classification_queue import ClassificationCandidate
+from chart_observatory.lyrics.evaluation_cap import MAX_UNIQUE_VERTEX_EVALUATIONS
 from chart_observatory.lyrics.gemini_pipeline import build_lyrics_prompt
 
 
@@ -40,7 +39,7 @@ class BatchJsonlArtifact:
 class BatchExportItem:
     item: LyricClassificationBatchItem
     candidate: ClassificationCandidate
-    config: types.GenerateContentConfig
+    config: Mapping[str, object]
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,7 +69,7 @@ def _canonical_json_bytes(value: object) -> bytes:
 def build_batch_request(
     item: LyricClassificationBatchItem,
     candidate: ClassificationCandidate,
-    config: types.GenerateContentConfig,
+    config: Mapping[str, object],
 ) -> dict[str, object]:
     """Build an envelope whose opaque key is outside model-visible request content."""
 
@@ -78,7 +77,24 @@ def build_batch_request(
         raise BatchJsonlError("blank lyrics cannot be exported")
     if item.lyric_document_id != candidate.lyric_document_id:
         raise BatchJsonlError("batch item and candidate document do not match")
-    generation_config = config.model_dump(mode="json", by_alias=True, exclude_none=True)
+    if item.canonical_track_id != candidate.canonical_track_id:
+        raise BatchJsonlError("batch item and candidate track do not match")
+    if item.lyrics_hash != candidate.lyrics_hash:
+        raise BatchJsonlError("batch item and candidate lyric text hash do not match")
+    generation_config = dict(config)
+    deprecated_fields = {"responseJsonSchema", "responseSchema", "responseMimeType"}
+    formats = generation_config.get("responseFormat")
+    valid_response_format = (
+        isinstance(formats, list)
+        and len(formats) == 1
+        and isinstance(formats[0], dict)
+        and isinstance(formats[0].get("text"), dict)
+        and formats[0]["text"].get("mimeType") == "application/json"
+        and isinstance(formats[0]["text"].get("schema"), dict)
+        and bool(formats[0]["text"]["schema"])
+    )
+    if not valid_response_format or deprecated_fields & generation_config.keys():
+        raise BatchJsonlError("batch generationConfig must use a valid modern responseFormat")
     return {
         "key": str(item.opaque_key),
         "request": {
@@ -104,7 +120,7 @@ def write_batch_jsonl(
     items: Iterable[BatchExportItem],
     directory: Path,
     *,
-    max_requests: int = 190_000,
+    max_requests: int = MAX_UNIQUE_VERTEX_EVALUATIONS,
     max_bytes: int = 900 * 1024 * 1024,
 ) -> list[BatchJsonlArtifact]:
     """Stream canonical rows into safety-limited files and verify every artifact."""
@@ -114,6 +130,7 @@ def write_batch_jsonl(
     directory.mkdir(parents=True, exist_ok=True)
     artifacts: list[BatchJsonlArtifact] = []
     expected: dict[UUID, str] = {}
+    seen_tracks: set[UUID] = set()
     part = 0
     handle = None
     temporary_path: Path | None = None
@@ -162,6 +179,13 @@ def write_batch_jsonl(
 
     try:
         for export_item in items:
+            track_id = export_item.candidate.canonical_track_id
+            if track_id in seen_tracks:
+                raise BatchJsonlError("duplicate canonical track id")
+            if len(seen_tracks) >= MAX_UNIQUE_VERTEX_EVALUATIONS:
+                raise BatchJsonlError(
+                    "batch exceeds the global unique-recording evaluation cap"
+                )
             payload = build_batch_request(
                 export_item.item, export_item.candidate, export_item.config
             )
@@ -181,6 +205,7 @@ def write_batch_jsonl(
                 raise BatchJsonlError("duplicate opaque key")
             request_hash = canonical_request_sha256(payload)
             expected[key] = request_hash
+            seen_tracks.add(track_id)
             handle.write(row)
             digest.update(row)
             byte_count += len(row)
@@ -193,6 +218,8 @@ def write_batch_jsonl(
             handle.close()
         if temporary_path is not None:
             temporary_path.unlink(missing_ok=True)
+        for artifact in artifacts:
+            artifact.path.unlink(missing_ok=True)
         raise
     if not artifacts:
         raise BatchJsonlError("no requests were exported")

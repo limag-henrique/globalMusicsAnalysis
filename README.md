@@ -2,6 +2,23 @@
 
 Research observatory and analytical platform for global music charts, popularity dynamics, and automated lyrical classification.
 
+## Estrutura do Repositório
+
+| Diretório / Arquivo | Conteúdo |
+|---|---|
+| [`publication/github/`](publication/github/README.md) | **Pacote público curado e reproduzível** (artigo congelado, atlas de 68 mercados, figuras, tabelas analíticas verificadas, notebook e scripts de reprodução offline). |
+| [`artigo/`](artigo/research.pdf) | Versões do manuscrito científico (`research.tex`, `research.pdf`, `research v1.pdf`). |
+| [`src/chart_observatory/`](src/chart_observatory/) | Código-fonte principal (ingestão, catálogo canônico, pipeline de classificação de letras, CLI e interface). |
+| [`scripts/`](scripts/) | Scripts operacionais, pipelines de preparação, coleta, auditoria e classificação. |
+| [`migrations/`](migrations/) | Migrações Alembic do esquema de banco de dados (PostgreSQL / SQLite). |
+| [`config/`](config/) | Configurações de pipeline, taxonomia e quarentena de identidade. |
+| [`docs/`](docs/) | Documentação técnica, relatórios de auditoria, guias operacionais e especificações. |
+| [`research/`](research/) | Notas metodológicas, revisões de fontes por país/ano e protocolos da pesquisa. |
+| [`CONTEXT.md`](CONTEXT.md) · [`report.md`](report.md) | Glossário conceitual da pesquisa e relatório de estado da remediação. |
+
+> [!NOTE]
+> Por questões de tamanho, direitos autorais e privacidade, testes locais (`tests/`, `pytest-*`), bancos locais, dumps brutos (`data/derived/`, `mgd/`), saídas de execução (`outputs/`), pacotes Kaggle e arquivos temporários são mantidos fora do GitHub via `.gitignore`. Para validação externa offline, utilize [`publication/github/`](publication/github/README.md).
+
 ## Entrada consolidada — 16/11/2026
 
 As três operações agora têm uma entrada única, com retomada e catálogo compartilhado:

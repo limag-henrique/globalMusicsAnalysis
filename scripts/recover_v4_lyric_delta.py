@@ -25,7 +25,12 @@ from chart_observatory.config import Settings
 from chart_observatory.ingestion.import_quotas import recovery_targets
 from chart_observatory.lyrics.global_import import seed_exact_native_results
 from chart_observatory.lyrics.identity_collisions import flag_shared_text_identities
-from chart_observatory.lyrics.quota_acquisition import AcquisitionStore, PacedHTTP, identity
+from chart_observatory.lyrics.quota_acquisition import (
+    AcquisitionStore,
+    PacedHTTP,
+    identity,
+    shared_provider_scheduler_path,
+)
 from chart_observatory.lyrics.quota_discovery import audit_saved_result, recover_with_fallback
 from chart_observatory.lyrics.quota_staging import persist_lyric_staging
 from chart_observatory.research_flow import load_selection
@@ -238,8 +243,7 @@ def main():
                 client,
                 interval=1.5,
                 cache_sources=[ROOT / "data/derived/lyrics/global-20261108/http-cache"],
-                cooldown_path=ROOT
-                / "data/derived/lyrics/quota-20261030/http-cache/provider-cooldowns.sqlite",
+                cooldown_path=shared_provider_scheduler_path(),
             )
 
             def acquire(payload):

@@ -28,6 +28,11 @@ from chart_observatory.lyrics.classification_queue import (
     iter_remaining_candidates,
     local_classification_status,
 )
+from chart_observatory.lyrics.evaluation_cap import (
+    MAX_UNIQUE_VERTEX_EVALUATIONS,
+    EvaluationCapExceeded,
+    reserve_evaluation_candidates,
+)
 from chart_observatory.lyrics.identity_quarantine import (
     excluded_document_ids,
     load_quarantine_entries,
@@ -43,12 +48,30 @@ from chart_observatory.lyrics.repository import (
 class BatchRepository:
     """Own atomic reservation and explicit run-state transitions."""
 
-    def __init__(self, session: Session) -> None:
+    def __init__(
+        self,
+        session: Session,
+        *,
+        max_unique_evaluations: int = MAX_UNIQUE_VERTEX_EVALUATIONS,
+    ) -> None:
+        if (
+            type(max_unique_evaluations) is not int
+            or not 1 <= max_unique_evaluations <= MAX_UNIQUE_VERTEX_EVALUATIONS
+        ):
+            raise ValueError(
+                f"max_unique_evaluations must be between 1 and {MAX_UNIQUE_VERTEX_EVALUATIONS}"
+            )
         self._session = session
+        self._max_unique_evaluations = max_unique_evaluations
 
     def prepare_run(self, request: BatchPreparationRequest) -> LyricClassificationBatchRun:
         if not request.project_id.strip() or not request.bucket_name.strip():
             raise ValueError("project and bucket are required")
+        if request.limit is not None and request.limit > self._max_unique_evaluations:
+            raise ValueError(
+                "requested limit cannot exceed "
+                f"{self._max_unique_evaluations} unique Vertex evaluations"
+            )
         try:
             with classification_queue_lock(self._session):
                 run = LyricClassificationBatchRun(
@@ -65,40 +88,52 @@ class BatchRepository:
                 )
                 self._session.add(run)
                 self._session.flush()
-                provider_count = 0
-                for candidate in iter_remaining_candidates(
-                    self._session,
-                    request.signature,
-                    include_identity_holds=request.include_identity_holds,
-                ):
-                    local_status = local_classification_status(candidate)
-                    if local_status is not None:
-                        append_classification_snapshot(
-                            self._session,
-                            ClassificationSnapshotInput(
-                                lyric_document_id=candidate.lyric_document_id,
-                                canonical_track_id=candidate.canonical_track_id,
-                                lyrics_hash=candidate.lyrics_hash,
-                                model_id=request.signature.model_id,
-                                taxonomy_version=request.signature.taxonomy_version,
-                                prompt_version=request.signature.prompt_version,
-                                classification_status=local_status,
-                                execution_mode="local",
-                                usage=UsageTelemetry(
-                                    input_tokens=0,
-                                    output_tokens=0,
-                                    thought_tokens=0,
-                                    total_tokens=0,
+
+                def provider_candidates():
+                    for candidate in iter_remaining_candidates(
+                        self._session,
+                        request.signature,
+                        include_identity_holds=request.include_identity_holds,
+                    ):
+                        local_status = local_classification_status(candidate)
+                        if local_status is not None:
+                            append_classification_snapshot(
+                                self._session,
+                                ClassificationSnapshotInput(
+                                    lyric_document_id=candidate.lyric_document_id,
+                                    canonical_track_id=candidate.canonical_track_id,
+                                    lyrics_hash=candidate.lyrics_hash,
+                                    model_id=request.signature.model_id,
+                                    taxonomy_version=request.signature.taxonomy_version,
+                                    prompt_version=request.signature.prompt_version,
+                                    classification_status=local_status,
+                                    execution_mode="local",
+                                    usage=UsageTelemetry(
+                                        input_tokens=0,
+                                        output_tokens=0,
+                                        thought_tokens=0,
+                                        total_tokens=0,
+                                    ),
                                 ),
-                            ),
-                        )
-                        continue
-                    provider_count += 1
+                            )
+                            continue
+                        yield candidate
+
+                selection = reserve_evaluation_candidates(
+                    self._session,
+                    provider_candidates(),
+                    recording_id=lambda candidate: candidate.canonical_track_id,
+                    requested_limit=request.limit,
+                    source_kind="batch",
+                    max_evaluations=self._max_unique_evaluations,
+                )
+                provider_count = len(selection.candidates)
+                for line_number, candidate in enumerate(selection.candidates, start=1):
                     self._session.add(
                         LyricClassificationBatchItem(
                             opaque_key=uuid4(),
                             batch_run_id=run.id,
-                            line_number=provider_count,
+                            line_number=line_number,
                             lyric_document_id=candidate.lyric_document_id,
                             canonical_track_id=candidate.canonical_track_id,
                             lyrics_hash=candidate.lyrics_hash,
@@ -108,13 +143,16 @@ class BatchRepository:
                             state="reserved",
                         )
                     )
-                    if provider_count % 1_000 == 0:
+                    if line_number % 1_000 == 0:
                         self._session.flush()
-                    if request.limit is not None and provider_count >= request.limit:
-                        break
                 if not provider_count:
                     self._session.delete(run)
                     self._session.commit()
+                    if selection.cap_reached:
+                        raise EvaluationCapExceeded(
+                            reserved_count=selection.reserved_count,
+                            maximum=self._max_unique_evaluations,
+                        )
                     raise ValueError("no provider-eligible lyrics remain")
                 run.request_count = provider_count
                 self._session.commit()
@@ -331,14 +369,35 @@ class BatchRepository:
             require_missing_usage=require_missing_usage,
             include_identity_holds=request.include_identity_holds,
         )
-        if limit is not None:
-            if limit < 1:
-                raise ValueError("retry limit must be positive")
-            candidates = candidates[:limit]
-        if not candidates:
-            raise ValueError("the prior run has no error snapshots to retry")
+        if limit is not None and not 1 <= limit <= self._max_unique_evaluations:
+            raise ValueError(
+                "retry limit must be between 1 and "
+                f"{self._max_unique_evaluations} unique Vertex evaluations"
+            )
         try:
             with classification_queue_lock(self._session):
+                def retry_candidates():
+                    for candidate in candidates:
+                        document = self._session.get(LyricDocument, candidate.lyric_document_id)
+                        if document is None:
+                            raise ValueError("retry lyric document no longer exists")
+                        yield candidate, document
+
+                selection = reserve_evaluation_candidates(
+                    self._session,
+                    retry_candidates(),
+                    recording_id=lambda pair: pair[1].canonical_track_id,
+                    requested_limit=limit or self._max_unique_evaluations,
+                    source_kind="batch",
+                    max_evaluations=self._max_unique_evaluations,
+                )
+                if not selection.candidates:
+                    if selection.cap_reached:
+                        raise EvaluationCapExceeded(
+                            reserved_count=selection.reserved_count,
+                            maximum=self._max_unique_evaluations,
+                        )
+                    raise ValueError("the prior run has no error snapshots to retry")
                 run = LyricClassificationBatchRun(
                     kind=request.kind.value,
                     state=BatchRunState.PREPARED.value,
@@ -349,14 +408,11 @@ class BatchRepository:
                     project_id=request.project_id,
                     location=request.location,
                     bucket_name=request.bucket_name,
-                    request_count=len(candidates),
+                    request_count=len(selection.candidates),
                 )
                 self._session.add(run)
                 self._session.flush()
-                for line_number, candidate in enumerate(candidates, start=1):
-                    document = self._session.get(LyricDocument, candidate.lyric_document_id)
-                    if document is None:
-                        raise ValueError("retry lyric document no longer exists")
+                for line_number, (candidate, document) in enumerate(selection.candidates, start=1):
                     ClassificationGate.load().require(document)
                     self._session.add(
                         LyricClassificationBatchItem(

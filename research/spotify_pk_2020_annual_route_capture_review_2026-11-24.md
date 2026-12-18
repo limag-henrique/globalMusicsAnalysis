@@ -1,0 +1,3 @@
+# Spotify Pakistan 2020 annual-route capture review
+
+One bounded request to the official Spotify Charts route returned only a generic client shell, so the cell remains unresolved. See the [capture packet](../data/runtime/core-annual-source-research-PK-2020-spotify-20261124-01/report.md) for exact hashes, request trace, offline replay, and rank/denominator disposition. The cell has 338 pending positions; no provider or core data was changed.

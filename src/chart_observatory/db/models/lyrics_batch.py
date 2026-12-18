@@ -12,6 +12,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Index,
+    Integer,
     Numeric,
     String,
     Text,
@@ -114,3 +115,46 @@ class LyricClassificationBatchItem(CreatedAtMixin, Base):
     error_code: Mapped[str | None] = mapped_column(String(100))
     processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     imported_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class LyricVertexEvaluationReservation(CreatedAtMixin, Base):
+    """Durable, idempotent cap reservation for one canonical recording."""
+
+    __tablename__ = "lyric_vertex_evaluation_reservations"
+
+    canonical_track_id: Mapped[UUID] = mapped_column(
+        ForeignKey("canonical_tracks.id"), primary_key=True
+    )
+    source_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+
+
+class LyricVertexEvaluationReceipt(UuidPrimaryKeyMixin, CreatedAtMixin, Base):
+    """Durable proof of one exact Vertex dispatch payload and its run identity."""
+
+    __tablename__ = "lyric_vertex_evaluation_receipts"
+
+    source_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    subject_id: Mapped[str] = mapped_column(Text, nullable=False)
+    ledger_dialect: Mapped[str] = mapped_column(String(32), nullable=False)
+    reserved_count_at_selection: Mapped[int] = mapped_column(Integer, nullable=False)
+    artifact_uri: Mapped[str | None] = mapped_column(Text)
+    artifact_sha256: Mapped[str | None] = mapped_column(String(64))
+    receipt_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
+class LyricVertexEvaluationReceiptBinding(Base):
+    """Exact canonical recording and lyric-text hash contained by a receipt."""
+
+    __tablename__ = "lyric_vertex_evaluation_receipt_bindings"
+
+    receipt_id: Mapped[UUID] = mapped_column(
+        ForeignKey("lyric_vertex_evaluation_receipts.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    canonical_track_id: Mapped[UUID] = mapped_column(
+        ForeignKey("lyric_vertex_evaluation_reservations.canonical_track_id"),
+        primary_key=True,
+    )
+    text_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+
+    __table_args__ = (Index("ix_vertex_receipt_binding_track", "canonical_track_id"),)

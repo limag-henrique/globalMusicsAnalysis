@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from bs4 import BeautifulSoup, Tag
 
-TEXT_QUALITY_VERSION = "lyrics-text-quality-v5"
+TEXT_QUALITY_VERSION = "lyrics-text-quality-v6"
 _LETRAS_FOOTER = re.compile(
     r"(?:^|\n[ \t]*|(?<=\s))Adicionar aos favoritos\s+Adicionar à playlist\s+"
     r"Tamanho do texto\s+Cifra\s+(?:Imprimir\s+)?Corrigir\s+"
@@ -34,6 +34,15 @@ _PARTIAL_TEXT = re.compile(
     r"(?:ver|veja|ler) (?:a )?letra completa|"
     r"(?:ver|leer) (?:la )?letra completa",
     re.IGNORECASE,
+)
+
+# A deliberately small set of visually confusable Cyrillic/Greek letters.
+# These are review signals, not evidence that the source text is incorrect.
+_LATIN_LOOKALIKE_NON_LATIN = frozenset(
+    "\u0391\u0392\u0395\u0396\u0397\u0399\u039a\u039c\u039d\u039f\u03a1\u03a4\u03a5\u03a7"
+    "\u03b9\u03bf\u03c1\u03c4\u03c5\u03c7"
+    "\u0405\u0406\u0408\u0410\u0412\u0415\u041d\u041a\u041c\u041e\u0420\u0421\u0422\u0425"
+    "\u0430\u0432\u0435\u043a\u043c\u043e\u0440\u0441\u0442\u0443\u0445\u0455\u0456\u0458\u04bb\u04cf"
 )
 
 
@@ -62,6 +71,42 @@ def recording_duration_mismatch(native_ms, provider_seconds):
 def has_partial_lyrics_notice(text: str) -> bool:
     """Detect explicit preview notices, without inferring missing verses."""
     return bool(_PARTIAL_TEXT.search(text))
+
+
+def mixed_script_lookalike_findings(text: str) -> tuple[dict[str, object], ...]:
+    """Return codepoint locations for rare Greek/Cyrillic lookalikes in Latin text."""
+    letters = [character for character in text if character.isalpha()]
+    if len(letters) < 20:
+        return ()
+    latin_count = sum(
+        unicodedata.name(character, "").startswith("LATIN") for character in letters
+    )
+    if latin_count / len(letters) < 0.9:
+        return ()
+    occurrences: dict[str, list[int]] = {}
+    for line_number, line in enumerate(text.splitlines(), 1):
+        for character in line:
+            name = unicodedata.name(character, "")
+            if character in _LATIN_LOOKALIKE_NON_LATIN and name.startswith(
+                ("CYRILLIC", "GREEK")
+            ):
+                occurrences.setdefault(character, []).append(line_number)
+    return tuple(
+        {
+            "codepoint": f"U+{ord(character):04X}",
+            "unicode_name": unicodedata.name(character, ""),
+            "count": len(line_numbers),
+            "line_numbers": line_numbers,
+        }
+        for character, line_numbers in sorted(
+            occurrences.items(), key=lambda item: ord(item[0])
+        )
+    )
+
+
+def has_possible_mixed_script_lookalikes(text: str) -> bool:
+    """Flag rare Greek/Cyrillic lookalikes in mostly Latin text for manual review."""
+    return bool(mixed_script_lookalike_findings(text))
 
 
 def _normalized_lyric_line(line: str) -> str:
@@ -144,6 +189,8 @@ def prepare_lyric_derivative(text: str, source: str) -> LyricTextDerivative:
         flags.append("remaining_encoded_entity")
     if has_partial_lyrics_notice(cleaned):
         flags.append("explicit_partial_lyrics_notice")
+    if has_possible_mixed_script_lookalikes(cleaned):
+        flags.append("possible_mixed_script_lookalikes")
     if _starts_at_non_initial_section(cleaned.splitlines()):
         flags.append("possible_missing_initial_section")
     if re.search(r"\bYou might also like\b", cleaned, re.IGNORECASE):

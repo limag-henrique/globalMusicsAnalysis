@@ -1,13 +1,10 @@
-"""Cheap HTML-only supplement for article markets without YouTube charts.
-
-This collects the explicitly dated current daily chart, not an annual ranking.
-"""
+"""Collect the latest dated daily or weekly Spotify charts linked by Kworb."""
 
 import argparse
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -20,8 +17,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--countries", default="AD,BG,GR,LT,LV,MA,SK")
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--frequency", choices=("daily", "weekly"), default="daily")
     args = parser.parse_args()
-    wanted = set(args.countries.split(","))
+    frequency = args.frequency
+    weekly = frequency == "weekly"
+    provider = "KWORB_SPOTIFY_WEEKLY_WEB" if weekly else "KWORB_SPOTIFY_WEB"
+    wanted = None if args.countries == "all" else set(args.countries.split(","))
     args.output.mkdir(parents=True, exist_ok=True)
     with httpx.Client(
         trust_env=False, timeout=20, follow_redirects=True, limits=httpx.Limits(max_connections=2)
@@ -32,8 +33,10 @@ def main():
         urls = {}
         for a in links.select("a[href]"):
             url = urljoin(str(index.url), a["href"])
-            match = re.fullmatch(r"https://kworb.net/spotify/country/([a-z]{2})_daily.html", url)
-            if match and match[1].upper() in wanted:
+            match = re.fullmatch(
+                rf"https://kworb\.net/spotify/country/([a-z]{{2}}|global)_{frequency}\.html", url
+            )
+            if match and (wanted is None or match[1].upper() in wanted):
                 urls[match[1].upper()] = url
 
         def collect(pair):
@@ -42,41 +45,54 @@ def main():
             if response.status_code == 404:
                 return {"country": country, "status": "NO_CURRENT_CHART", "url": url}
             response.raise_for_status()
-            period = re.search(r"Spotify Daily Chart[^\n]*?(\d{4}/\d{2}/\d{2})", response.text)
+            period = re.search(
+                rf"Spotify {frequency.title()} Chart[^\n]*?(\d{{4}}/\d{{2}}/\d{{2}})",
+                response.text,
+            )
             if not period:
                 raise ValueError(f"missing source date for {country}")
-            day = datetime.strptime(period[1], "%Y/%m/%d").date().isoformat()
+            end = datetime.strptime(period[1], "%Y/%m/%d").date()
+            start = end - timedelta(days=6) if weekly else end
             table = BeautifulSoup(
-                response.text, "html.parser", parse_only=SoupStrainer("table", id="spotifydaily")
+                response.text, "html.parser",
+                parse_only=SoupStrainer("table", id=f"spotify{frequency}"),
             )
             rows = []
+            missing = []
             for tr in table.select("tr"):
-                title = tr.select_one('a[href*="/track/"]')
                 cells = tr.find_all("td", recursive=False)
-                if title is None or not cells:
+                if not cells:
+                    continue
+                rank = int(cells[0].get_text(strip=True))
+                track = tr.select_one('a[href*="/track/"]')
+                title = track.get_text(" ", strip=True) if track else ""
+                if not title:
+                    missing.append(rank)
                     continue
                 artists = [a.get_text(" ", strip=True) for a in tr.select('a[href*="/artist/"]')]
-                native = str(title.get("href")).rsplit("/", 1)[-1].removesuffix(".html")
+                native = str(track.get("href")).rsplit("/", 1)[-1].removesuffix(".html")
                 rows.append(
                     {
-                        "rank": int(cells[0].get_text(strip=True)),
-                        "title": title.get_text(" ", strip=True),
+                        "rank": rank,
+                        "title": title,
                         "artist": ", ".join(artists),
                         "native_id": native,
                     }
                 )
             _, count = save_capture(
                 {
-                    "provider": "KWORB_SPOTIFY_WEB",
+                    "provider": provider,
                     "country_code": country,
                     "source_url": url,
-                    "period_start": day,
-                    "period_end": day,
+                    "period_start": start.isoformat(),
+                    "period_end": end.isoformat(),
                     "rows": rows,
+                    "missing_title_positions": missing,
                 },
                 args.output,
+                historical_window=False,
             )
-            return {"country": country, "date": day, "titles": count}
+            return {"country": country, "date": end.isoformat(), "titles": count}
 
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(collect, sorted(urls.items())))
@@ -84,7 +100,7 @@ def main():
         json.dumps(
             {
                 "snapshots": results,
-                "unavailable": sorted(wanted - urls.keys()),
+                "unavailable": sorted(wanted - urls.keys()) if wanted is not None else [],
                 "coverage_type": "DATED_CURRENT_SNAPSHOT_NOT_ANNUAL",
             }
         ),

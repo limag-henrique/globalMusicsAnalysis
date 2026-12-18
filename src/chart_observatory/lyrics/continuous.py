@@ -9,11 +9,16 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from chart_observatory.lyrics.batch_service import CostBudgetExceeded
+from chart_observatory.lyrics.evaluation_cap import (
+    MAX_UNIQUE_VERTEX_EVALUATIONS,
+    EvaluationCapExceeded,
+)
 
 # Individual response failures; job/authentication/integrity failures still stop coordination.
 TECHNICAL_RESPONSE_ERRORS = frozenset(
     {
         "batch_malformed_response",
+        "batch_request_echo_only",
         "batch_missing_output",
         "batch_incomplete_response",
         "batch_missing_usage",
@@ -142,7 +147,11 @@ class ContinuousBatchController:
                 state.update(status="running" if pending else "completed")
                 self.save(state)
                 return bool(pending)
-            limit = min(190_000, candidate_count, max(1, int(remaining / unit_cost)))
+            limit = min(
+                MAX_UNIQUE_VERTEX_EVALUATIONS,
+                candidate_count,
+                max(1, int(remaining / unit_cost)),
+            )
             while True:
                 state["preparation_in_progress"] = {"baseline": baseline, "limit": limit}
                 self.save(state)
@@ -153,6 +162,14 @@ class ContinuousBatchController:
                     return False
                 try:
                     prepared = self.backend.prepare(baseline, limit)
+                except EvaluationCapExceeded:
+                    state.pop("preparation_in_progress")
+                    state.update(
+                        status="running" if pending else "completed",
+                        stop_reason="unique_evaluation_cap_reached",
+                    )
+                    self.save(state)
+                    return bool(pending)
                 except CostBudgetExceeded:
                     state.pop("preparation_in_progress")
                     self.save(state)

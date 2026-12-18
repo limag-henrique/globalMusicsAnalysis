@@ -1,0 +1,36 @@
+{
+  "schema_version": "billboard-ph-annual-source-plan-v1",
+  "source_scope": "Billboard Philippines year-end pages; publisher-labeled annual series with calendar coverage treated as unproven unless the source establishes it",
+  "series": [
+    {
+      "series_id": "BILLBOARD_PH_HOT_100_2024",
+      "publisher": "Billboard Philippines",
+      "chart_name": "Philippines Hot 100",
+      "market_code": "PH",
+      "period_year": 2024,
+      "expected_depth": 100,
+      "url": "https://billboardphilippines.com/chart/year-end/philippines-hot-100/year-2024/",
+      "coverage_note": "Publisher year-end label; Billboard Philippines launched in 2023, and available reporting says its chart began July 3, 2024. January–June coverage is not established."
+    },
+    {
+      "series_id": "BILLBOARD_PH_HOT_100_2025",
+      "publisher": "Billboard Philippines",
+      "chart_name": "Philippines Hot 100",
+      "market_code": "PH",
+      "period_year": 2025,
+      "expected_depth": 100,
+      "url": "https://billboardphilippines.com/chart/year-end/philippines-hot-100/year-2025/",
+      "coverage_note": "Publisher year-end label; retain as a separate provider series."
+    },
+    {
+      "series_id": "BILLBOARD_PH_TOP_PHILIPPINE_SONGS_2024",
+      "publisher": "Billboard Philippines",
+      "chart_name": "Top Philippine Songs",
+      "market_code": "PH",
+      "period_year": 2024,
+      "expected_depth": 25,
+      "url": "https://billboardphilippines.com/chart/year-end/top-philippine-songs/year-2024/",
+      "coverage_note": "Separate publisher year-end series from the Philippines Hot 100; full-year chart coverage is not established."
+    }
+  ]
+}

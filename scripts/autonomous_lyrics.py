@@ -39,6 +39,7 @@ from chart_observatory.lyrics.quota_acquisition import (
     reconcile_reindexed_task,
     reconcile_task_metadata,
     recovery_cache_sources,
+    shared_provider_scheduler_path,
 )
 from chart_observatory.lyrics.quota_acquisition import candidate as lyric_candidate
 from chart_observatory.lyrics.quota_acquisition import identity as identity_key
@@ -441,8 +442,7 @@ def main(
                         if search_cache_max_age_hours is not None
                         else None
                     ),
-                    cooldown_path=ROOT
-                    / "data/derived/lyrics/quota-20261030/http-cache/provider-cooldowns.sqlite",
+                    cooldown_path=shared_provider_scheduler_path(),
                 )
                 native_signature = None
                 for round_number in range(1, rounds + 1):

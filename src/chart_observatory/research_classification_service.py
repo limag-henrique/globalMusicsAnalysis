@@ -14,9 +14,17 @@ from decimal import Decimal
 from pathlib import Path
 from uuid import UUID, uuid4
 
+from sqlalchemy.orm import Session
+
 from chart_observatory import research_flow as flow
 from chart_observatory.lyrics.campaign_budget import DEFAULT_BUDGET_PATH, money
 from chart_observatory.lyrics.classification_gate import ClassificationGate
+from chart_observatory.lyrics.evaluation_cap import (
+    EvaluationCapExceeded,
+    EvaluationReservationReceipt,
+    issue_evaluation_reservation_receipt,
+    reserve_evaluation_candidates,
+)
 from chart_observatory.lyrics.research_contract import (
     complete_reserved_result,
     validate_result,
@@ -52,8 +60,10 @@ class ResearchClassificationService:
         shared_registry_path=None,
         vertex_region: str | None = None,
         vertex_retention_days: int | None = None,
+        evaluation_session: Session | None = None,
     ):
         self.registry, self.budget, self.transport = registry, budget, transport
+        self.evaluation_session = evaluation_session
         self.audit, self.project = Path(audit).resolve(), Path(project).resolve()
         registry_path = (
             Path(shared_registry_path)
@@ -247,6 +257,51 @@ class ResearchClassificationService:
     def _unknown(self, request, owner):
         self.registry.mark_outcome_unknown(self._key(request), owner)
 
+    def _reserve_canonical_recordings(
+        self,
+        context,
+        requests: list[dict],
+        *,
+        source_kind: str,
+        subject_id: str,
+    ) -> EvaluationReservationReceipt:
+        if self.evaluation_session is None:
+            raise ValueError(
+                "Vertex dispatch is disabled without the shared PostgreSQL evaluation ledger"
+            )
+        dialect = self.evaluation_session.get_bind().dialect.name
+        if dialect != "postgresql":
+            raise ValueError("Vertex dispatch requires the shared PostgreSQL evaluation ledger")
+
+        documents = []
+        recording_text_hashes = {}
+        for request in requests:
+            document = context["documents"].get(request["edition_id"])
+            if document is None or not isinstance(document.canonical_track_id, UUID):
+                raise ValueError("Vertex request lacks a canonical recording UUID binding")
+            if document.canonical_track_id in recording_text_hashes:
+                raise ValueError("Vertex request set contains a duplicate canonical recording")
+            recording_text_hashes[document.canonical_track_id] = request["text_sha256"]
+            documents.append(document)
+
+        selection = reserve_evaluation_candidates(
+            self.evaluation_session,
+            documents,
+            recording_id=lambda document: document.canonical_track_id,
+            requested_limit=len(documents),
+            source_kind=source_kind,
+            commit=True,
+        )
+        if selection.skipped_due_to_cap or len(selection.candidates) != len(documents):
+            raise EvaluationCapExceeded(reserved_count=selection.reserved_count)
+        return issue_evaluation_reservation_receipt(
+            self.evaluation_session,
+            recording_text_hashes=recording_text_hashes,
+            source_kind=source_kind,
+            subject_id=subject_id,
+            reservation_selection=selection,
+        )
+
     def classify_online(self, request: dict, *, max_cost_usd, phase="production") -> dict:
         context = self._context([request], phase)
         document = self._preflight(request, phase, context=context)
@@ -257,6 +312,12 @@ class ResearchClassificationService:
             raise ValueError("paid transport is not explicitly authorized")
         target = self._dispatch_target(request, required=True)
         flow.require_vertex_rights(context["report"], request, target)
+        reservation_receipt = self._reserve_canonical_recordings(
+            context,
+            [request],
+            source_kind="synchronous",
+            subject_id=request["request_id"],
+        )
         category = "pilot" if phase == "pilot" else "main"
         amount = self._spending(category, max_cost_usd)
         self._register(request, document)
@@ -277,9 +338,17 @@ class ResearchClassificationService:
                     "existing financial reservation does not grant transport ownership"
                 )
             self._preflight(request, phase)
-            pending = {"request": request, "owner": owner, "budget_key": budget_key}
+            pending = {
+                "request": request,
+                "owner": owner,
+                "budget_key": budget_key,
+                "canonical_track_id": str(document.canonical_track_id),
+                "reservation_receipt_sha256": reservation_receipt.receipt_sha256,
+            }
             self._journal(request["request_id"], "submitting_online", pending)
-            outcome = self.transport.classify(request, target=target)
+            outcome = self.transport.classify(
+                request, target=target, reservation_receipt=reservation_receipt
+            )
             if outcome.get("dispatch_target") != target:
                 raise ValueError("provider did not confirm the authorized Vertex target")
             self._journal(
@@ -328,6 +397,8 @@ class ResearchClassificationService:
             "requests": requests,
             "dispatch_target": dispatch_target,
             "status": "prepared_not_submitted",
+            "dispatch_allowed": False,
+            "dispatch_blocker": "shared_canonical_uuid_reservation_required",
             "paid_calls": 0,
             "uploads": 0,
         }
@@ -373,6 +444,8 @@ class ResearchClassificationService:
                 {
                     "version": SERVICE_VERSION,
                     "private": True,
+                    "dispatch_allowed": False,
+                    "dispatch_blocker": "shared_canonical_uuid_reservation_required",
                     "paid_calls": 0,
                     "uploads": 0,
                     "artifacts": {
@@ -411,6 +484,12 @@ class ResearchClassificationService:
             raise ValueError("batch has no explicit Vertex model, region and retention target")
         for request in manifest["requests"]:
             flow.require_vertex_rights(context["report"], request, target)
+        reservation_receipt = self._reserve_canonical_recordings(
+            context,
+            manifest["requests"],
+            source_kind="batch_submit",
+            subject_id=manifest["manifest_id"],
+        )
         phase = manifest["phase"]
         category = "pilot" if phase == "pilot" else "main"
         amount = self._spending(category, max_cost_usd)
@@ -436,9 +515,19 @@ class ResearchClassificationService:
                     "existing financial reservation does not grant submission ownership"
                 )
             self._batch(manifest)
-            pending = {"manifest": manifest, "owners": owners, "budget_key": budget_key}
+            pending = {
+                "manifest": manifest,
+                "owners": owners,
+                "budget_key": budget_key,
+                "canonical_track_ids": [
+                    str(recording_id) for recording_id in reservation_receipt.canonical_track_ids
+                ],
+                "reservation_receipt_sha256": reservation_receipt.receipt_sha256,
+            }
             self._journal(manifest["manifest_id"], "submitting_batch", pending)
-            outcome = self.transport.submit_batch(manifest)
+            outcome = self.transport.submit_batch(
+                manifest, reservation_receipt=reservation_receipt
+            )
             if (
                 not isinstance(outcome.get("provider_job_id"), str)
                 or not outcome["provider_job_id"].strip()
@@ -452,6 +541,10 @@ class ResearchClassificationService:
                 "budget_key": budget_key,
                 "provider_job_id": outcome["provider_job_id"],
                 "dispatch_target": target,
+                "canonical_track_ids": [
+                    str(recording_id) for recording_id in reservation_receipt.canonical_track_ids
+                ],
+                "reservation_receipt_sha256": reservation_receipt.receipt_sha256,
             }
             submission["submission_id"] = flow.object_hash(submission)
             self._journal(manifest["manifest_id"], "batch_submitted", submission)

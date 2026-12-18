@@ -1,5 +1,6 @@
 """Wait for annual import, reuse local lyrics, then acquire unique selected candidates."""
 
+import argparse
 import json
 import msvcrt
 import os
@@ -19,6 +20,7 @@ from chart_observatory.lyrics.quota_acquisition import (
     candidate,
     fetch_candidate,
     identity,
+    shared_provider_scheduler_path,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -236,7 +238,11 @@ def main():
                 follow_redirects=True,
                 headers={"User-Agent": "ChartObservatory/0.1 lyrics research"},
             ) as client:
-                http = PacedHTTP(OUTPUT / "http-cache", client)
+                http = PacedHTTP(
+                    OUTPUT / "http-cache",
+                    client,
+                    cooldown_path=shared_provider_scheduler_path(),
+                )
 
                 def acquire(row):
                     try:
@@ -281,4 +287,5 @@ def main():
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     main()

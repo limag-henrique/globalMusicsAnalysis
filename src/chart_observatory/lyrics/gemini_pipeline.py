@@ -11,9 +11,11 @@ from copy import deepcopy
 from dataclasses import dataclass
 from enum import StrEnum
 from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 from google import genai
@@ -27,6 +29,11 @@ from chart_observatory.lyrics.classification import (
     LyricsClassification,
     ThinkingLevel,
     UsageTelemetry,
+)
+from chart_observatory.lyrics.evaluation_cap import (
+    EvaluationReservationReceipt,
+    InvalidEvaluationReservationReceipt,
+    require_evaluation_reservation_receipt,
 )
 
 
@@ -318,12 +325,14 @@ def build_lyrics_generation_config(
     thinking_level: ThinkingLevel | str,
     max_output_tokens: int | None,
 ) -> types.GenerateContentConfig:
-    """Build the shared provider wire config for one model family."""
+    """Build the SDK config for a single synchronous generation request."""
 
     if max_output_tokens is not None and max_output_tokens < 1:
         raise ValueError("Gemini max output tokens must be positive")
     policy = GenerationPolicy.for_model(model_id, thinking_level)
     config: dict[str, Any] = {
+        # GenerateContentConfig in google-genai 3.6.1 has not exposed
+        # GenerationConfig.response_format yet. Keep this SDK-only path typed.
         "response_mime_type": "application/json",
         "response_json_schema": lyrics_response_json_schema(),
     }
@@ -336,6 +345,45 @@ def build_lyrics_generation_config(
             thinking_level=types.ThinkingLevel(policy.thinking_level.value)
         )
     return types.GenerateContentConfig(**config)
+
+
+def build_lyrics_batch_generation_config(
+    model_id: str,
+    thinking_level: ThinkingLevel | str,
+    max_output_tokens: int | None,
+) -> dict[str, object]:
+    """Build the modern REST generationConfig used in Vertex batch JSONL."""
+
+    if max_output_tokens is not None and max_output_tokens < 1:
+        raise ValueError("Gemini max output tokens must be positive")
+    policy = GenerationPolicy.for_model(model_id, thinking_level)
+    config: dict[str, Any] = {
+        "response_format": [
+            {
+                "text": {
+                    "mime_type": "application/json",
+                    "schema": lyrics_response_json_schema(),
+                }
+            }
+        ],
+    }
+    if max_output_tokens is not None:
+        config["max_output_tokens"] = max_output_tokens
+    if policy.temperature is not None:
+        config["temperature"] = policy.temperature
+    if policy.thinking_level is not None:
+        config["thinking_config"] = types.ThinkingConfig(
+            thinking_level=types.ThinkingLevel(policy.thinking_level.value)
+        )
+    generation_config = types.GenerationConfig(**config)
+    return generation_config.model_dump(mode="json", by_alias=True, exclude_none=True)
+
+
+def _create_vertex_client(**_kwargs: Any) -> genai.Client:
+    raise RuntimeError(
+        "Vertex AI is retired. Run scripts/classify_imported_lyrics_local.py "
+        "to classify the imported catalog with local Qwen."
+    )
 
 
 class GeminiLyricsClassifier:
@@ -380,7 +428,7 @@ class GeminiLyricsClassifier:
     def _client(self) -> genai.Client:
         client = getattr(self._local, "client", None)
         if client is None:
-            client = genai.Client(
+            client = _create_vertex_client(
                 vertexai=True,
                 project=self._project_id,
                 location=self._location,
@@ -406,7 +454,26 @@ class GeminiLyricsClassifier:
             reraise=True,
         )
 
-    def classify(self, lyrics: str, language: str | None = None) -> GeminiClassificationResponse:
+    def classify(
+        self,
+        lyrics: str,
+        language: str | None = None,
+        *,
+        canonical_track_id: UUID | None = None,
+        reservation_receipt: EvaluationReservationReceipt | None = None,
+    ) -> GeminiClassificationResponse:
+        if canonical_track_id is None or reservation_receipt is None:
+            raise InvalidEvaluationReservationReceipt(
+                "synchronous Gemini dispatch requires a canonical-ID reservation receipt"
+            )
+        require_evaluation_reservation_receipt(
+            reservation_receipt,
+            source_kind="synchronous",
+            subject_id=reservation_receipt.subject_id,
+            canonical_track_id=canonical_track_id,
+            text_sha256=sha256(lyrics.encode("utf-8")).hexdigest(),
+            require_postgresql=True,
+        )
         prompt = build_lyrics_prompt(lyrics, language)
 
         def generate() -> types.GenerateContentResponse:

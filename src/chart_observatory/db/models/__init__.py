@@ -19,6 +19,9 @@ from chart_observatory.db.models.corpus import (
 from chart_observatory.db.models.lyrics_batch import (
     LyricClassificationBatchItem,
     LyricClassificationBatchRun,
+    LyricVertexEvaluationReceipt,
+    LyricVertexEvaluationReceiptBinding,
+    LyricVertexEvaluationReservation,
 )
 from chart_observatory.db.models.provenance import SourceArtifact
 from chart_observatory.db.models.reference import Country, DataSource, Platform
@@ -55,6 +58,9 @@ __all__ = [
     "LyricClassificationSnapshot",
     "LyricClassificationBatchItem",
     "LyricClassificationBatchRun",
+    "LyricVertexEvaluationReceipt",
+    "LyricVertexEvaluationReceiptBinding",
+    "LyricVertexEvaluationReservation",
     "LyricDocument",
     "MarketGeography",
     "Platform",

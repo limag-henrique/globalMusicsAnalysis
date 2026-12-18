@@ -7,8 +7,23 @@ from pathlib import Path
 
 from chart_observatory.final_pipeline import MAX_SONGS, digest, encode
 from chart_observatory.lyrics.research_contract import contract, segments
+from chart_observatory.lyrics.vertex_request_mapping import validate_vertex_memberships
 
 POLICY = "automated-native-full-source-v1"
+
+
+def project_vertex_memberships(rows):
+    projected = [
+        {
+            "country_code": row.get("country_code"),
+            "platform": row.get("platform"),
+            "position": row.get("position"),
+            "selection_status": row.get("selection_status"),
+            "year": row.get("year"),
+        }
+        for row in rows
+    ]
+    return validate_vertex_memberships(projected)
 
 
 def assess(decision):
@@ -91,8 +106,14 @@ def request_body(job, text, definition=None):
             )
         ],
         generationConfig=dict(
-            responseMimeType="application/json",
-            responseJsonSchema=definition["response_schema"],
+            responseFormat=[
+                dict(
+                    text=dict(
+                        mimeType="application/json",
+                        schema=definition["response_schema"],
+                    )
+                )
+            ],
             maxOutputTokens=8192,
         ),
     )

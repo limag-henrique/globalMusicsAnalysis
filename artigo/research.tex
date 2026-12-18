@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array,graphicx,pdflscape}
+\usepackage{xcolor,hyperref,xurl,enumitem,caption,pgfplots}
+\pgfplotsset{compat=1.18}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*}
+
+\title{\textbf{Where the Same Songs Travel}\\[4pt]\large Sexual explicitness, objectification and the geography of chart repertoires across 68 markets}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How does the geographic reach of a recording change what we infer about the portrayal of sexuality in popular music? We link 153,501 classified recordings to 461,447 distinct chart memberships and examine objectification conditional on sexual explicitness. Among explicit recordings observed in one market, the Northern European share coded for objectification was 55.17\%, compared with 61.23\% elsewhere. Among recordings observed in ten or more markets, the corresponding shares were 59.25\% and 53.31\%. The resulting contrast was 11.99 percentage points. Restriction to the same 814 widely circulating recordings preserved a 3.53-point regional gap because different songs reached different numbers of markets in each region. Equal weighting of markets removed the sign reversal. Human interpretations of identical texts reveal a parallel distinction between the presence of a sexual scene and its narrative importance. Together these findings identify a specific source of disagreement in comparative cultural research: the distribution of songs across charts can alter the apparent geography of their meanings even when the words and their assigned scores remain fixed.
+\end{abstract}
+
+\section{What travels with a song?}
+A single recording can appear on a dozen charts without changing a word. For a study of writing, it supplies one text. For a study of circulation, its twelve appearances represent twelve distinct entries into national repertoires. For a study of audiences, neither count establishes how often anyone heard it. Choosing among these quantities determines which cultural claim the evidence can support.
+
+This distinction matters particularly for sexuality. A narrator may describe desire in detail while attending to a partner's wishes. Another may mention sex only obliquely while presenting a partner as evidence of rank. A national ordering based on explicitness cannot tell these narratives apart. We ask whether the association between explicit language and the representation of persons as objects differs between narrowly and widely charting repertoire, and whether this contrast survives changes in the unit of comparison.
+
+Earlier work distinguishes degrading from other sexual content \cite{primack}, tracks thematic change within a national chart \cite{christenson}, and measures stylistic change across decades \cite{parada,paradacorrection}. A particularly close precedent examines status markers in 4,117 lyrics across six markets \cite{status}. Research on international listening documents the divergence of chart repertoires \cite{bello}. These approaches leave an empirical question open. How much of a regional contrast survives when both sides contain exactly the same set of recordings? We connect content analysis to the geographic distribution of each recording and answer this question directly.
+
+\section{Design and measurement}
+\subsection{From chart positions to repertoires}
+The historical observation window runs from 1 January 2017 to 13 March 2022. The principal Spotify Top 200 series contains 21,257,472 observations. Overlapping chart collections cannot be added as independent listening events. We retain each native recording identifier once per market across the historical frame, collapsing repeated dates, years and sources. This yields 652,121 distinct recording--market pairs, of which 461,447 (70.8\%) have linked classifications. The 153,501 linked recordings include different editions when their identifiers differ. Covers, remixes and reissues can therefore retain statistical dependence.
+
+We chose breadth over a small annual selection because an annual top 80 captured a median of only 41.7\% of observed streams in the earlier coverage analysis. Even the annual top 200 captured 68.7\%. A short list would preferentially remove the less widely distributed repertoire needed for comparison. Our measure still excludes music outside the observed charts and gives a one-day entry the same membership as a persistent hit.
+
+Northern Europe follows the sovereign-country entries in the UN M49 regional classification available in the chart frame: Denmark, Estonia, Finland, Iceland, Ireland, Latvia, Lithuania, Norway, Sweden, and the United Kingdom \cite{m49}. The Nordic subset is Denmark, Finland, Iceland, Norway, and Sweden. The two labels are not interchangeable. Other Northern European territories without an observed analytical estimate are not silently represented by a neighbouring country.
+
+The comparison comprises the other 58 observed markets. Both groups contain multilingual repertoires. A recording found in just one market may be foreign to that market. Reach measures observed dispersion, independently of the nationality of the artist.
+
+\subsection{Two decisions about a lyric}
+The historical Vertex-based ratings assign ordinal intensities from 0 to 3 across 26 dimensions. We define $E_i$ as explicitness of at least two and $O_i$ as objectification of at least two. The former concerns how directly sexuality is expressed. The latter captures representations that reduce a person to use, display or bodily attributes. These are operational readings of the ratings. They cannot determine authorial intent. Sexual agency is coded separately, so it can coexist with objectification across speakers or verses.
+
+Let $M_{ic}$ indicate chart membership, $b_i=\sum_c M_{ic}$ denote reach, and $w_{ig}=\sum_{c\in g}M_{ic}$ count markets reached in group $g$. For reach band $B$ we estimate
+\[
+ q_{gB}=100\frac{\sum_{i:b_i\in B} w_{ig}E_iO_i}
+ {\sum_{i:b_i\in B} w_{ig}E_i},\qquad
+ D_B=q_{\mathrm{North},B}-q_{\mathrm{Other},B}.
+\]
+The focal contrast is $D_{\geq10}-D_1$. We chose one market as the boundary of observed exclusivity and ten as a round threshold for broad reach. We retained the intermediate group to expose departures from a smooth trend. All choices were exploratory. We used the original historical labels throughout this analysis to keep the measurement rule constant. The separate country index in the appendix includes a human-review sensitivity calculation.
+
+\section{Results}
+\subsection{Less explicit repertoire, yet more objectification conditional on explicitness}
+Of 85,833 Northern European memberships, 7,966 (9.28\%) met the explicitness threshold. Elsewhere 40,413 of 375,614 (10.76\%) did so. Restricting attention to those explicit memberships changes the direction of the comparison. Objectification appeared in 59.43\% versus 56.40\%, respectively. The joint prevalence in \emph{all} memberships was nevertheless lower in the North (5.52\% versus 6.07\%). Readers asking how common the combination is and those asking how explicit songs depict their subjects thus obtain different answers.
+
+\begin{table}[ht]
+\centering
+\caption{Objectification among sexually explicit memberships. Each fraction gives the number meeting both thresholds over the number meeting the explicitness threshold. Differences are in percentage points.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Markets reached & Northern Europe & \% & Other markets & \% & Difference\\
+\midrule
+1 & 672/1,218 &55.17&3,160/5,161&61.23&$-6.06$\\
+2--9 &939/1,477&63.57&6,258/10,165&61.56&$+2.01$\\
+10 or more &3,123/5,271&59.25&13,374/25,087&53.31&$+5.94$\\
+\midrule
+All &4,734/7,966&59.43&22,792/40,413&56.40&$+3.03$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 48,379 explicit memberships represent 11,037 recordings. Just 1,226 of these recordings account for 30,358 memberships. Consequently, the broadest group comprises 11.1\% of the explicit recordings and 62.8\% of their geographic appearances. Its contribution to the aggregate is disproportionate by construction. The Northern European rate peaks in the intermediate group. The largest fall elsewhere occurs between intermediate and broad reach. A simple claim that objectification increases with international success would miss both patterns.
+
+\subsection{Holding the words constant}
+Of the 1,226 widely distributed explicit recordings, 814 appeared in both regions. The remaining 412 appeared only in the comparison group. Restriction to these 814 leaves the Northern numerator and denominator unchanged. In the comparison group, 10,346 of 18,567 memberships now meet the objectification threshold (55.72\%). The excluded recordings contributed 3,028 of 6,520 (46.44\%). Removing them narrows the broad-reach gap from 5.94 to 3.53 points.
+
+This comparison admits an exact interpretation. Within the shared set $S$, let $\pi_{ig}=w_{ig}/\sum_{j\in S}w_{jg}$. Then
+\[
+D_S=100\sum_{i\in S}(\pi_{i,\mathrm{North}}-\pi_{i,\mathrm{Other}})O_i.
+\]
+Every common recording has the same score in both groups. The remaining difference arises entirely from the distribution of market memberships over these recordings. Counting each common recording once per group forces this difference to zero. In this specific restriction, roughly three fifths of the original gap survives identical repertoire membership. This fraction describes a particular sequence of exclusions and reweighting. It does not identify a causal mechanism.
+
+There is a structural asymmetry. Northern Europe contains exactly ten markets here. A recording confined to this group must chart in every one of them to enter the broad band. A recording confined to the other group need reach only ten of 58. Restricting to shared songs addresses the resulting difference in available titles, while unequal opportunities for circulation remain. 
+\subsection{What changes when the comparison is balanced?}
+We drew ten of the other 58 markets without replacement within each of 1,000 draws, retained the ten Northern markets and recalculated reach across the resulting twenty markets. The median narrow gap was $-3.85$ points and the median broad gap $+3.90$. The sign reversal appeared in 788 draws. The broad gap exceeded the narrow gap in 956 draws, with a median contrast of 7.62 points and a central 95\% range from $-0.78$ to $13.92$. These overlapping comparisons describe sensitivity to the choice of countries. They are not independent replications.
+
+\begin{table}[ht]
+\centering
+\caption{Which comparison survives a change of unit? Northern minus comparison group, in percentage points. The narrow band always contains recordings charting in one market.}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Weight and broad reach threshold & Narrow & Broad & Broad minus narrow\\
+\midrule
+Membership, 5 markets & $-6.06$ & 6.25 &12.31\\
+Membership, 10 markets & $-6.06$ &5.94 &11.99\\
+Membership, 20 markets & $-6.06$ &4.52 &10.58\\
+Membership, 30 markets & $-6.06$ &4.22 &10.27\\
+One vote per recording per region, 10 & $-6.06$ &4.03 &10.08\\
+One vote per recording per region, 30 & $-6.06$ &0.03 &6.08\\
+One vote per market, 10 &0.99 &6.16 &5.17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+When each market contributes its own conditional percentage with equal weight, the single-market rate becomes 57.42\% versus 56.43\%. A market with a single eligible observation now counts as much as Brazil with 460. This is the decisive counterexample to interpreting the reversal as a feature of the average country. Conversely, deleting any one market from the aggregation while holding the original reach bands fixed preserves both signs. Sensitivity to weighting is distributed across the sample.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.86\linewidth,height=6.1cm,xmin=-10,xmax=10,ymin=.55,ymax=4.55,
+ytick={1,2,3,4},yticklabels={Equal markets,Shared titles only,All memberships,All memberships},
+ylabel={},xlabel={Northern Europe minus other markets (percentage points)},
+xtick={-10,-5,0,5,10},axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick style={draw=none},
+yticklabel style={font=\small},xticklabel style={font=\small},xmajorgrids,grid style={gray!18}]
+\addplot[gray,thin] coordinates {(0,.55)(0,4.55)};
+\addplot[very thick,blue!65!black,mark=*] coordinates {(-6.06,4)(-6.06,4)};
+\addplot[very thick,blue!65!black] coordinates {(-9.09,4)(-2.91,4)};
+\addplot[very thick,teal!75!black] coordinates {(3.88,3)(7.99,3)};
+\addplot[only marks,mark=square*,teal!75!black,mark size=3pt] coordinates {(5.94,3)(3.53,2)(6.16,1)};
+\addplot[only marks,mark=*,blue!65!black,mark size=3pt] coordinates {(0.99,1)(-6.06,4)};
+\end{axis}
+\end{tikzpicture}
+\caption{Regional differences in objectification among explicit recordings. Circles denote one market and squares at least ten. Lines show recording bootstrap intervals for the two principal estimates. Shared titles necessarily reach more than one market. Equal weighting of markets places both estimates above zero.}
+\end{figure}
+\paragraph{Uncertainty and thresholds.}
+We assigned independent Poisson(1) weights to the 11,037 explicit recording identifiers, preserving all memberships of each recording together. Across 2,000 replicates, the central 95\% interval for the contrast was 8.37 to 15.70 points. The corresponding intervals were $[-9.09,-2.91]$ and $[3.88,7.99]$ for the narrow and broad gaps. Both resampling procedures used separate NumPy default generators seeded with 20261218, sorting recording identifiers and comparison market codes lexicographically. These intervals condition on observed markets, labels and reach. They omit dependence between songs by one artist and uncertainty in text recovery.
+
+Lowering both thresholds to one gives narrow rates of 72.53\% versus 73.71\% and broad rates of 77.39\% versus 75.68\%. Raising both to three gives 26.96\% versus 31.52\% and 33.10\% versus 22.47\%. Direction persists while magnitude depends strongly on what counts as thematic presence. These analyses change the eligible songs and the outcome jointly.
+
+\section{Interpreting the labels through contrasting cases}
+We purposively selected two recordings with repeated reviews of identical text hashes. We compared the rationales and scores of two reviewers per title who reported no prior consultation of the automated assessment. The readings below interpret their accounts in translation. They illustrate decisions in coding and carry no geographic attribution. Identical text hashes establish the common material seen by reviewers, while leaving open whether it covered every verse.
+
+\paragraph{Desire without explicit description.}
+In J Balvin's \emph{Rojo}, one reading centres on the uncertainty of a relationship in which affection is mutual. The other hears an expression of reciprocal sexual desire. Both rate romantic affection at two. Their desire scores diverge from zero to three, yet neither rates explicitness above one. The difference concerns what the speakers want, whereas their agreement concerns what the song actually describes. A measure that merged desire and explicitness would transform this interpretive disagreement into uncertainty over membership of the explicit repertoire.
+
+\paragraph{A scene or an organising principle?}
+In \emph{Solita} by Ozuna and collaborators, one account reads material goods and sexual pursuit as part of the same exercise of status. The second treats the changes between verses as evidence against a single dominant theme. Both accounts cross the explicitness threshold and both assign two to sexual agency. Their objectification scores are three and one, and their materialism scores are two and one. The first interpretation places the recording in the numerator of our conditional measure. The second leaves it only in the denominator. A further reviewer flagged a missing opening passage in the same text. Shared access to an incomplete edition can constrain all interpretations simultaneously.
+
+These cases distinguish two tasks for human annotation. Reviewers should first locate the relevant scene and identify who speaks, acts and is described. They should then decide whether the scene establishes a recurrent relation across the song. A single overall score obscures which judgment produced disagreement. Agency and objectification can also be assigned to different characters. In the broad band both labels reach two in 445 of 5,271 Northern memberships (8.44\%) and 3,562 of 25,087 elsewhere (14.20\%). Co-occurrence at recording level cannot establish that the same character experiences both.
+
+\section{How much confidence should the measurements carry?}
+\subsection{Human evidence}
+The historical instrument has 78 current reviews of 47 recordings by seven reviewers. Thirty reviews involved prior exposure to the automated answer. The local Qwen instrument has 17 reviews of distinct recordings, all reported as unexposed, with 16 supplied by one reviewer. Historical revisions were excluded. The two samples differ in repertoire and reviewer composition. We therefore use them to diagnose errors within each collection \cite{grimmer,gilardi,rathje}.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Instrument and topic & Reviews & Exact \% & Sensitivity \% & Specificity \%\\
+\midrule
+Vertex, explicitness &78&64.10&68.42&100.00\\
+Vertex, objectification &78&65.38&86.36&85.71\\
+Qwen, explicitness &17&35.29&100.00&58.33\\
+Qwen, objectification &17&17.65&66.67&42.86\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exact agreement requires the same ordinal score. Sensitivity and specificity use human presence and absence at threshold two as the respective reference sets. Across all 26 topics the mean absolute errors were 0.309 and 1.346 scale units. Qwen exceeded the human rating by 1.274 units on average. Eleven of its 17 reviewed vectors repeated one value across every topic, eight uniformly positive. These patterns can inflate apparent co-occurrence. They were present before tabular export. Their cause remains unresolved.
+
+On 97 identical recording--text editions shared by the instruments, binary agreement was 93.81\% for explicitness and 95.88\% for objectification. Agreement on a potentially negative-heavy overlap cannot establish validity among explicit songs. The critical unanswered question is whether error differs by reach and language within the explicit subset. Even with eligibility held fixed, reversing 74 positive or negative decisions in the appropriate direction among the 1,218 narrow Northern memberships would suffice to erase the negative gap. A small bootstrap interval cannot resolve that threat.
+
+\subsection{Selection and interpretation}
+Missing classifications affect 190,674 memberships. To illustrate the scale of uncertainty, assigning every missing membership first zero and then one for the joint outcome gives overall limits of $27,526/652,121$ and $218,200/652,121$, or 4.22\% to 33.46\%. These deliberately extreme bounds concern joint prevalence. Conditional prevalence requires assumptions about missing explicitness as well. Language-specific omissions, radio edits and incomplete verses may affect both scores together. Genre, release timing and market coverage may also affect reach. Conditioning on explicitness selects a particular subset of cultural production.
+
+\section{Discussion}
+The regional aggregate also masks divergent patterns across markets. Among explicit recordings charting in fewer than ten markets, objectification reached 74.50\% in Iceland and 47.34\% in Sweden. Among those charting more widely the figures were 64.44\% and 54.86\%. The gap between these two Nordic markets therefore contracted from 27.16 to 9.58 points as their rates moved in opposite directions. This narrowing is consistent with greater overlap in repertoire. Establishing how much overlap explains would require a pairwise decomposition.
+
+The most informative result concerns the 814 shared recordings. Even a complete list of their titles in each region would erase a measurable distinction in how the same narratives circulated. The contrast is recoverable from the number of markets each recording reached. This provides a direct way to separate differences in repertoire membership from differences in geographic distribution before invoking cultural explanations.
+
+Three interpretations now have distinct empirical tests. If international distribution drives the pattern, the gap should contract after matching on label, release week and promotion. If language-specific conventions drive it, bilingual adjudication and within-language contrasts should change the estimates. If repeated listening amplifies the pattern, weighting by observed streams should enlarge the gap relative to membership weighting. Chart positions alone cannot discriminate among these explanations. Social influence can shape cultural success \cite{salganik}, but these observations do not identify recommendations, preferences or effects on conduct.
+
+\paragraph{A prospective test.}
+Freeze a later complete calendar year and a common chart depth before observing outcomes. Draw an initial 600 distinct text editions across reach bands and regions, retaining predicted negatives to estimate missed explicit songs. Assign shared recordings once, preserve inclusion probabilities and oversample low-coverage languages separately. Verify the opening and closing passages against the correct recording. Two independent fluent readers should code scenes and whole songs without model output or market labels. A third reader should adjudicate after independent reliability has been estimated. Use pilot error rates and artist clustering to recalculate the sample required for a five-point contrast. Estimate the joint confusion matrix for the four combinations of explicitness and objectification within strata and propagate its uncertainty through the regional estimates.
+
+Preregister the membership contrast as primary, the equal-market contrast as secondary and the shared-recording calculation as a decomposition. If corrected contrasts cease to increase with reach, withdraw the substantive interpretation. If the contrast persists only under geographic weighting, limit the conclusion to circulation. A claim about listeners would require a separate exposure study.
+
+\paragraph{Conclusion.}
+Sexual explicitness and objectification have distinct geographies in the observed charts. The evidence is strongest for a change in the regional contrast with geographic reach. A general ranking of national attitudes would conceal that result. The transferable contribution is a comparison that holds the lyrical material fixed and measures how its distribution changes the cultural picture.
+
+\clearpage
+\appendix
+\section{Comparative market estimates}
+The index below answers a broader descriptive question about the salience of four narrative domains. It is independent of the conditional analysis above. For each market $c$, $p_{cd}$ is the percentage of classified recordings with score at least two for dimension $d$. For the four sets $D_b$ we compute
+\[
+ I_c=\frac14\sum_{b=1}^{4}\left(\frac1{|D_b|}\sum_{d\in D_b}p_{cd}\right).
+\]
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.1cm}p{10.0cm}r}
+\toprule
+Block & Dimensions & Weight \\ \toprule
+\endfirsthead
+\toprule
+Block & Dimensions & Weight \\ \toprule
+\endhead
+Sexual representation & explicitness, sexual desire, sexual innuendo, explicit sexual act, explicit sexual anatomy & 25\% \\
+Relational scripts & infidelity, transactional sex, casual sex, jealousy possession & 25\% \\
+Gender and status asymmetry & objectification, misogyny, status symbolization, commodification & 25\% \\
+Material status & money reference, materialism, conspicuous consumption, wealth as status & 25\% \\
+\bottomrule
+\end{longtable}
+}
+
+Changing the construct has substantive consequences. Brazil ranks 17th on the sexual block alone and 48th on the composite. Iceland moves from 24th to ninth. These comparisons explain why the main analysis separates the representation of desire from the treatment of persons.
+\subsection{What the three ranking columns mean}
+\begin{description}
+\item[V1:] Historical Vertex-associated country ranking using the frozen historical repertoire and the newly specified composite.
+\item[V2:] Exploratory local-Qwen ranking using the reconstructed V2 repertoire. Its countries, dates, source coverage, and recording composition differ from V1. Its rank positions are among all V2 observed markets, not only the V1 intersection.
+\item[Post-review:] The historical ranking after limited human-reference sensitivity adjustments. Only unexposed human judgments with explicitly confirmed recording identity are matched by native recording ID and exact text SHA-256 to V1. Reviews explicitly mentioning fragments, missing/cut verses, summarized text, or truncation are excluded from replacement through a documented conservative Portuguese keyword screen. For each recording/dimension a strict majority of available human threshold votes determines a replacement; ties and unmatched editions leave the historical value unchanged. These are provisional human-reference adjustments, not adjudicated ground truth. Corrections propagate to every historical market containing that same recording. Qwen labels are not pooled into the final column while their validity/provenance concerns remain unresolved.
+\end{description}
+
+Seven reviews supplied 182 exact-edition topic decisions. Corrections affected 269 market--dimension cells and left all historical composite ranks unchanged. Identity and absence of a warning do not certify completeness. Ranks descend with competition ties. Scores are rounded after ranking. The eight additional markets have no historical estimate.
+\begin{landscape}
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{3.0cm}lrrrrrrrr}
+\caption{All observed country and territorial markets. Rank 1 denotes the largest composite; $\star$ marks Northern Europe. V2 is exploratory; NE means no eligible historical estimate, not zero.}\\
+\toprule
+Country/market & ISO & V1 & V2$^e$ & Post-review & V1 $I$ & V2 $I^e$ & Final $I$ & $n_1$ & $n_2$ \\ \toprule
+\endfirsthead
+\toprule
+Country/market & ISO & V1 & V2$^e$ & Post-review & V1 $I$ & V2 $I^e$ & Final $I$ & $n_1$ & $n_2$ \\ \toprule
+\endhead
+Dominican Republic & DO & 1 & 5 & 1 & 13.58 & 26.43 & 13.58 & 5723 & 527 \\
+Romania & RO & 2 & 23 & 2 & 13.11 & 15.44 & 13.11 & 5867 & 597 \\
+United States & US & 3 & 28 & 3 & 12.64 & 15.01 & 12.64 & 11296 & 636 \\
+Canada & CA & 4 & 33 & 4 & 12.32 & 13.08 & 12.31 & 10296 & 603 \\
+Bulgaria & BG & 5 & 21 & 5 & 12.08 & 15.71 & 12.08 & 5078 & 615 \\
+Switzerland & CH & 6 & 42 & 6 & 11.81 & 11.64 & 11.81 & 13028 & 861 \\
+Panama & PA & 7 & 7 & 7 & 11.57 & 26.33 & 11.56 & 5159 & 540 \\
+Greece & GR & 8 & 30 & 8 & 11.40 & 14.30 & 11.40 & 6788 & 565 \\
+Iceland $\star$ & IS & 9 & 47 & 9 & 11.31 & 11.15 & 11.31 & 6123 & 465 \\
+South Africa & ZA & 10 & 54 & 10 & 11.28 & 10.00 & 11.28 & 6293 & 542 \\
+Germany & DE & 11 & 49 & 11 & 10.95 & 10.80 & 10.95 & 11907 & 912 \\
+Morocco & MA & 12 & 59 & 12 & 10.47 & 9.33 & 10.47 & 3433 & 508 \\
+Netherlands & NL & 13 & 48 & 13 & 10.40 & 10.86 & 10.40 & 10718 & 597 \\
+Luxembourg & LU & 14 & 38 & 14 & 10.30 & 12.38 & 10.30 & 5135 & 720 \\
+Austria & AT & 15 & 45 & 15 & 10.20 & 11.26 & 10.20 & 10850 & 772 \\
+Chile & CL & 16 & 1 & 16 & 10.14 & 29.97 & 10.14 & 6311 & 603 \\
+Honduras & HN & 17 & 16 & 17 & 10.05 & 21.31 & 10.05 & 4427 & 508 \\
+France & FR & 18 & 44 & 18 & 9.94 & 11.28 & 9.94 & 11579 & 711 \\
+Paraguay & PY & 19 & 6 & 19 & 9.92 & 26.35 & 9.92 & 4842 & 399 \\
+United Arab Emirates & AE & 20 & 31 & 20 & 9.66 & 13.22 & 9.66 & 3123 & 621 \\
+Belgium & BE & 21 & 50 & 21 & 9.41 & 10.65 & 9.41 & 10156 & 643 \\
+Costa Rica & CR & 22 & 10 & 22 & 9.30 & 24.65 & 9.30 & 5708 & 564 \\
+Latvia $\star$ & LV & 23 & 35 & 23 & 9.26 & 12.85 & 9.26 & 6303 & 663 \\
+Nicaragua & NI & 24 & 17 & 24 & 9.23 & 20.28 & 9.23 & 3345 & 512 \\
+Uruguay & UY & 25 & 8 & 25 & 9.20 & 25.76 & 9.20 & 5725 & 419 \\
+El Salvador & SV & 26 & 13 & 26 & 9.20 & 22.35 & 9.20 & 4421 & 515 \\
+Slovakia & SK & 27 & 26 & 27 & 9.13 & 15.12 & 9.13 & 7133 & 620 \\
+Ukraine & UA & 28 & 32 & 28 & 9.08 & 13.16 & 9.08 & 2707 & 544 \\
+United Kingdom $\star$ & GB & 29 & 41 & 29 & 9.00 & 11.65 & 9.00 & 10752 & 559 \\
+Guatemala & GT & 30 & 18 & 30 & 8.62 & 19.17 & 8.62 & 5282 & 463 \\
+Bolivia & BO & 31 & 15 & 31 & 8.58 & 21.76 & 8.58 & 4506 & 427 \\
+Ecuador & EC & 32 & 11 & 32 & 8.53 & 22.85 & 8.53 & 5057 & 501 \\
+Israel & IL & 33 & 60 & 33 & 8.50 & 9.05 & 8.50 & 4547 & 345 \\
+Denmark $\star$ & DK & 34 & 56 & 34 & 8.40 & 9.67 & 8.40 & 9255 & 586 \\
+Portugal & PT & 35 & 29 & 35 & 8.39 & 14.75 & 8.39 & 8065 & 628 \\
+Argentina & AR & 36 & 12 & 36 & 8.33 & 22.82 & 8.33 & 6525 & 498 \\
+Russia & RU & 37 & 25 & 37 & 8.20 & 15.27 & 8.20 & 3286 & 167 \\
+Colombia & CO & 38 & 4 & 38 & 8.02 & 27.41 & 8.02 & 6422 & 542 \\
+New Zealand & NZ & 39 & 51 & 39 & 7.96 & 10.52 & 7.96 & 7950 & 551 \\
+Peru & PE & 40 & 14 & 40 & 7.86 & 22.22 & 7.86 & 5202 & 478 \\
+Estonia $\star$ & EE & 41 & 40 & 41 & 7.80 & 12.12 & 7.80 & 5750 & 727 \\
+Saudi Arabia & SA & 42 & 43 & 42 & 7.69 & 11.41 & 7.69 & 2894 & 472 \\
+Australia & AU & 43 & 46 & 43 & 7.59 & 11.21 & 7.59 & 7991 & 525 \\
+Spain & ES & 44 & 2 & 44 & 7.52 & 28.91 & 7.52 & 8082 & 592 \\
+Lithuania $\star$ & LT & 45 & 53 & 45 & 7.46 & 10.43 & 7.46 & 6176 & 635 \\
+Czechia & CZ & 46 & 37 & 46 & 7.46 & 12.65 & 7.46 & 8589 & 595 \\
+Hungary & HU & 47 & 22 & 47 & 7.29 & 15.55 & 7.30 & 7943 & 579 \\
+Brazil & BR & 48 & 24 & 48 & 7.28 & 15.29 & 7.28 & 7186 & 707 \\
+Ireland $\star$ & IE & 49 & 61 & 49 & 7.07 & 9.00 & 7.07 & 9608 & 555 \\
+Italy & IT & 50 & 36 & 50 & 7.01 & 12.76 & 7.01 & 9394 & 837 \\
+Norway $\star$ & NO & 51 & 57 & 51 & 6.82 & 9.58 & 6.82 & 10109 & 631 \\
+Egypt & EG & 52 & 75 & 52 & 6.65 & 4.33 & 6.65 & 2334 & 371 \\
+Poland & PL & 53 & 34 & 53 & 6.42 & 12.99 & 6.42 & 8908 & 750 \\
+Mexico & MX & 54 & 19 & 54 & 6.31 & 18.76 & 6.31 & 5640 & 475 \\
+Sweden $\star$ & SE & 55 & 63 & 55 & 6.18 & 7.80 & 6.18 & 10844 & 713 \\
+Finland $\star$ & FI & 56 & 62 & 56 & 5.37 & 7.89 & 5.37 & 10913 & 749 \\
+Andorra & AD & 57 & 3 & 57 & 4.79 & 27.78 & 4.79 & 5235 & 54 \\
+India & IN & 58 & 73 & 58 & 4.74 & 5.23 & 4.74 & 3402 & 434 \\
+Singapore & SG & 59 & 58 & 59 & 4.37 & 9.55 & 4.37 & 6848 & 602 \\
+Türkiye & TR & 60 & 72 & 60 & 4.31 & 5.63 & 4.31 & 6350 & 461 \\
+Malaysia & MY & 61 & 65 & 61 & 4.24 & 7.51 & 4.24 & 6624 & 525 \\
+South Korea & KR & 62 & 71 & 62 & 4.03 & 5.76 & 4.03 & 1969 & 445 \\
+Philippines & PH & 63 & 55 & 63 & 3.49 & 9.69 & 3.49 & 6273 & 419 \\
+Viet Nam & VN & 64 & 68 & 64 & 3.43 & 6.73 & 3.43 & 4220 & 438 \\
+Thailand & TH & 65 & 70 & 65 & 3.42 & 6.53 & 3.42 & 4923 & 428 \\
+Taiwan & TW & 66 & 69 & 66 & 2.99 & 6.59 & 2.99 & 8887 & 479 \\
+Indonesia & ID & 67 & 74 & 67 & 2.95 & 4.63 & 2.95 & 5985 & 344 \\
+Japan & JP & 68 & 76 & 68 & 2.85 & 2.55 & 2.85 & 8047 & 353 \\
+Venezuela & VE & -- & 9 & NE & -- & 25.75 & -- & -- & 579 \\
+Belarus & BY & -- & 20 & NE & -- & 15.97 & -- & -- & 489 \\
+Nigeria & NG & -- & 27 & NE & -- & 15.01 & -- & -- & 634 \\
+Kazakhstan & KZ & -- & 39 & NE & -- & 12.17 & -- & -- & 395 \\
+Cyprus & CY & -- & 52 & NE & -- & 10.43 & -- & -- & 107 \\
+Malta & MT & -- & 64 & NE & -- & 7.66 & -- & -- & 208 \\
+Hong Kong SAR & HK & -- & 66 & NE & -- & 7.06 & -- & -- & 486 \\
+Pakistan & PK & -- & 67 & NE & -- & 7.05 & -- & -- & 451 \\
+\bottomrule
+\end{longtable}
+}
+
+\end{landscape}
+
+\section{Scope of the second evaluation}
+Local classification used quantised Qwen3.5-4B through \texttt{llama.cpp}. A change of model, chart source and observation period occurred together. Consequently a comparison of ranks cannot measure historical change.
+The V2 analytical export records the following source windows. The wide date range of a sparse provider does not imply uninterrupted coverage between its first and last observations.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{5.6cm}rrrr}
+\toprule
+Provider & Rows & First date & Last date & Markets \\ \toprule
+\endfirsthead
+\toprule
+Provider & Rows & First date & Last date & Markets \\ \toprule
+\endhead
+KWORB\_SPOTIFY\_WEEKLY\_WEB & 15258 & 2020-07-02 & 2026-12-10 & 77 \\
+KWORB\_SPOTIFY\_WEB & 14744 & 2017-08-05 & 2026-12-13 & 76 \\
+KAGGLE\_ASANICZKA\_WEB & 2110316 & 2023-10-18 & 2025-06-11 & 73 \\
+\bottomrule
+\end{longtable}
+}
+
+The reconstruction uses accepted positions, excludes GLOBAL, and counts each recording once per market across the observed window. It selects the 4B model only, requires a current text hash matching its scope, and accepts candidate-scope material only where automated source review passed and duration review was compatible. A unique catalogue checkpoint takes precedence over a candidate checkpoint; conflicting scores or hashes within that preferred scope are excluded rather than arbitrarily selected. This yields 17826 selected recordings, with 97 preferred-scope conflicts excluded. Automated source checks are technical eligibility filters, not human proof of textual fidelity. V2 remains exploratory.
+
+\paragraph{Research transparency.}
+A reproducible release should provide eligible identifiers, market memberships, text digests, scoring rules, exclusions, aggregate ratings and resampling specifications subject to applicable permissions. Keep identifiable reviewer material and restricted lyrics separate. Before submission, document consent, oversight, funding, author contributions and competing interests.
+
+\section{Publication pathway}
+The strongest fit is \emph{EPJ Data Science} \cite{epjscope,epjguide} if independent validation supports the circulation result. The submission should lead with the shared-recording comparison, report the failed equal-market reversal prominently and supply code for the weighting and balanced-market tests. A second route is \emph{Humanities and Social Sciences Communications} \cite{hssscope,hssguide} after expanding the comparative interpretation with language-specific readings. The central contribution is testable without claiming priority for automated lyric classification.
+\begin{thebibliography}{99}
+\bibitem{status} Carbone, L., Alvarez-Cueva, P., and Vandenbosch, L. Status markers in popular music across six countries. \url{https://lirias.kuleuven.be/retrieve/dbdcc044-3c0c-4c08-867e-b9b9ba874025}.
+\bibitem{primack} Primack, B. A., Gold, M. A., Schwarz, E. B., and Dalton, M. A. (2008). Degrading and non-degrading sex in popular music: a content analysis. \emph{Public Health Reports}, 123, 593--600. \url{https://doi.org/10.1177/003335490812300509}. Primary full text: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC2496932/}.
+\bibitem{christenson} Christenson, P. G., de Haan-Rietdijk, S., Roberts, D. F., and ter Bogt, T. F. M. (2019). What has America been singing about? Trends in themes in the U.S. top-40 songs: 1960--2010. \emph{Psychology of Music}, 47(2), 194--212. \url{https://doi.org/10.1177/0305735617748205}.
+\bibitem{parada} Parada-Cabaleiro, E., Mayerl, M., Brandl, S., Skowron, M., Schedl, M., Lex, E., and Zangerle, E. (2024). Song lyrics have become simpler and more repetitive over the last five decades. \emph{Scientific Reports}. \url{https://doi.org/10.1038/s41598-024-55742-x}.
+\bibitem{paradacorrection} Author correction to: Song lyrics have become simpler and more repetitive over the last five decades (2024). \emph{Scientific Reports}. \url{https://doi.org/10.1038/s41598-024-62519-9}.
+\bibitem{grimmer} Grimmer, J., and Stewart, B. M. (2013). Text as data: the promise and pitfalls of automatic content analysis methods for political texts. \emph{Political Analysis}, 21(3), 267--297. \url{https://doi.org/10.1093/pan/mps028}.
+\bibitem{gilardi} Gilardi, F., Alizadeh, M., and Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. \emph{Proceedings of the National Academy of Sciences}, 120(30), e2305016120. \url{https://doi.org/10.1073/pnas.2305016120}.
+\bibitem{rathje} Rathje, S., Mirea, D.-M., Sucholutsky, I., Marjieh, R., Robertson, C. E., and Van Bavel, J. J. (2024). GPT is an effective tool for multilingual psychological text analysis. \emph{Proceedings of the National Academy of Sciences}, 121(34), e2308950121. \url{https://doi.org/10.1073/pnas.2308950121}.
+\bibitem{bello} Bello, P., and Garcia, D. (2021). Cultural divergence in popular music: the increasing diversity of music consumption on Spotify across countries. \emph{Humanities and Social Sciences Communications}, 8, 182. \url{https://doi.org/10.1057/s41599-021-00855-1}.
+\bibitem{salganik} Salganik, M. J., Dodds, P. S., and Watts, D. J. (2006). Experimental study of inequality and unpredictability in an artificial cultural market. \emph{Science}, 311(5762), 854--856. \url{https://doi.org/10.1126/science.1121066}.
+\bibitem{m49} United Nations Statistics Division. Standard country or area codes for statistical use (M49). \url{https://unstats.un.org/unsd/methodology/m49/}. 
+\bibitem{epjscope} \emph{EPJ Data Science}. Aims and scope. \url{https://link.springer.com/journal/13688/aims-and-scope}. 
+\bibitem{epjguide} \emph{EPJ Data Science}. Submission guidelines. \url{https://link.springer.com/journal/13688/submission-guidelines}.
+\bibitem{hssscope} \emph{Humanities and Social Sciences Communications}. Aims and scope. \url{https://www.nature.com/palcomms/journal-information/aims-and-scope}.
+\bibitem{hssguide} \emph{Humanities and Social Sciences Communications}. Submission instructions. \url{https://www.nature.com/palcomms/author-instructions/submission-instructions}; submission checklists: \url{https://www.nature.com/palcomms/author-instructions/checklists}.
+
+\end{thebibliography}
+\end{document}

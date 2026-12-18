@@ -86,6 +86,77 @@ def file_sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+class IncompleteFrozenBatchError(RuntimeError):
+    """A published batch is inspectable, but cannot release the next batch."""
+
+
+def verify_frozen_batch(manifest_path: Path, *, require_complete: bool = True) -> dict:
+    """Verify a published batch and, by default, require all referenced evidence.
+
+    An incomplete batch remains immutable for audit. Callers that schedule more
+    acquisition must require completeness before advancing their freeze cursor.
+    """
+    manifest_path = manifest_path.resolve()
+    directory = manifest_path.parent.resolve()
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or payload.get("schema_version") != "supplemental-frozen-batch-v1":
+        raise ValueError("published batch manifest schema is invalid")
+    sidecar = directory / "manifest.sha256"
+    if not sidecar.is_file() or sidecar.read_text(encoding="ascii").strip() != file_sha256(manifest_path):
+        raise ValueError("published batch manifest checksum is missing or invalid")
+
+    files = payload.get("files")
+    if not isinstance(files, list) or not files:
+        raise ValueError("published batch manifest file list is empty or invalid")
+    seen_paths: set[str] = set()
+    for item in files:
+        if not isinstance(item, dict):
+            raise ValueError("published batch manifest file entry is invalid")
+        relative_path = item.get("path")
+        expected_hash = item.get("sha256")
+        expected_size = item.get("size_bytes")
+        if (
+            not isinstance(relative_path, str)
+            or not relative_path
+            or not isinstance(expected_hash, str)
+            or len(expected_hash) != 64
+            or any(char not in "0123456789abcdef" for char in expected_hash)
+            or isinstance(expected_size, bool)
+            or not isinstance(expected_size, int)
+            or expected_size < 0
+        ):
+            raise ValueError("published batch manifest file metadata is invalid")
+        path = (directory / relative_path).resolve()
+        if not path.is_relative_to(directory) or not path.is_file():
+            raise ValueError("published batch file is missing or escapes its directory")
+        normalized_path = path.relative_to(directory).as_posix()
+        if normalized_path in seen_paths:
+            raise ValueError("published batch manifest repeats a file path")
+        seen_paths.add(normalized_path)
+        if file_sha256(path) != expected_hash:
+            raise ValueError("published batch file checksum mismatch")
+        if path.stat().st_size != expected_size:
+            raise ValueError("published batch file size mismatch")
+
+    if not {"attempts.jsonl", "candidates.jsonl", "source-map.json"}.issubset(seen_paths):
+        raise ValueError("published batch manifest omits a required file")
+
+    missing = payload.get("missing_evidence")
+    complete = payload.get("referenced_evidence_complete")
+    if not isinstance(missing, list) or not isinstance(complete, bool):
+        raise ValueError("published batch completeness metadata is invalid")
+    if complete != (not missing):
+        raise ValueError("published batch completeness metadata is inconsistent")
+
+    if require_complete and not complete:
+        missing_count = len(missing)
+        raise IncompleteFrozenBatchError(
+            f"published batch has {missing_count} missing evidence item(s); "
+            "the next batch is blocked"
+        )
+    return payload
+
+
 def freeze_batch(
     db: sqlite3.Connection, root: Path, first_id: int, last_id: int, *, project: Path,
 ) -> Path:
@@ -97,11 +168,7 @@ def freeze_batch(
     directory = root / "batches" / f"ledger-{first_id:09d}-{last_id:09d}"
     manifest = directory / "manifest.json"
     if manifest.exists():
-        saved = json.loads(manifest.read_text(encoding="utf-8"))
-        for item in saved["files"]:
-            path = (directory / item["path"]).resolve()
-            if not path.is_relative_to(directory.resolve()) or file_sha256(path) != item["sha256"]:
-                raise ValueError("published batch was modified")
+        verify_frozen_batch(manifest, require_complete=False)
         return manifest
     if first_id < 1 or last_id < first_id:
         raise ValueError("invalid ledger range")

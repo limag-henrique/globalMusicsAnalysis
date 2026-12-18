@@ -232,7 +232,16 @@ def role_bound_lrclib_candidate(title, artist, rows, proofs, *, expected_duratio
     ), False
 
 
-def discover_candidate(title, artist, http, browser=None, *, expected_duration_ms=None):
+def discover_candidate(
+    title, artist, http, browser=None, *, expected_duration_ms=None, excluded_text_sha256=None,
+    require_timed_source=False,
+):
+    def is_alternative(result):
+        return bool(result and (
+            excluded_text_sha256 is None
+            or hashlib.sha256(result["text"].encode()).hexdigest() != excluded_text_sha256
+        ))
+
     http.start_trace()
     errors, urls, seen = [], [], set()
     lyric_rows = []
@@ -286,7 +295,7 @@ def discover_candidate(title, artist, http, browser=None, *, expected_duration_m
                     comparison_normalization_version=NORMALIZATION_VERSION,
                     equivalent_provider_records=[row.get("id") for row in exact],
                 )
-                if result:
+                if is_alternative(result):
                     return {**result, "http_evidence": list(http.trace)}
             if len(texts) > 1:
                 errors.append("divergent_exact_lrclib_editions")
@@ -405,7 +414,8 @@ def discover_candidate(title, artist, http, browser=None, *, expected_duration_m
                         urls.append((url, primary.get("name"), result.get("title"), credits))
             if len(urls) > before_urls or not saw_translation_noise:
                 break
-    for url, credited, observed_title, credits in urls[:3]:
+    # Genius credits can resolve LRCLIB performer roles even when its pages lack timing.
+    for url, credited, observed_title, credits in ([] if require_timed_source else urls[:3]):
         allowed_artists = [credits["primary_artist"].get("name")]
         for field in ("primary_artists", "featured_artists"):
             allowed_artists.extend(person.get("name") for person in credits[field])
@@ -421,7 +431,8 @@ def discover_candidate(title, artist, http, browser=None, *, expected_duration_m
             allowed_artists,
             provider_song_id=credits["song_id"],
         )
-        if not value and browser is not None:
+        same_text = value and hashlib.sha256(value.encode()).hexdigest() == excluded_text_sha256
+        if (not value or same_text) and browser is not None:
             rendered = browser.fetch(url)
             if rendered:
                 value = extract_html(
@@ -444,7 +455,7 @@ def discover_candidate(title, artist, http, browser=None, *, expected_duration_m
             provider_credit_evidence=credits,
             page_identity_scope="main_entity_only",
         )
-        if result:
+        if is_alternative(result):
             return {**result, "http_evidence": list(http.trace)}
         errors.append("GENIUS_PAGE:identity_or_container_unverified")
     role_proofs = [
@@ -455,7 +466,7 @@ def discover_candidate(title, artist, http, browser=None, *, expected_duration_m
     bound, conflicting = role_bound_lrclib_candidate(
         title, artist, lyric_rows, role_proofs, expected_duration_ms=expected_duration_ms
     )
-    if bound:
+    if is_alternative(bound):
         return {**bound, "http_evidence": list(http.trace)}
     if role_proofs and not conflicting:
         queries = list(
@@ -488,7 +499,7 @@ def discover_candidate(title, artist, http, browser=None, *, expected_duration_m
         bound, conflicting = role_bound_lrclib_candidate(
             title, artist, lyric_rows, role_proofs, expected_duration_ms=expected_duration_ms
         )
-        if bound:
+        if is_alternative(bound):
             return {**bound, "http_evidence": list(http.trace)}
     if conflicting:
         errors.append("divergent_role_bound_lrclib_editions")
@@ -524,7 +535,7 @@ class PublicBrowser:
                     browser = playwright.chromium.launch(headless=True)
                     page = browser.new_page()
                     response = page.goto(url, wait_until="domcontentloaded", timeout=20000)
-                    if not response or response.status != 200:
+                    if not response or response.status != 200 or urlparse(page.url).hostname != "genius.com":
                         browser.close()
                         return None
                     with suppress(Error):

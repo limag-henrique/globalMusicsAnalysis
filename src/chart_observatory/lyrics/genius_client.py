@@ -8,7 +8,7 @@ from typing import Any
 from urllib.parse import quote, urlparse
 
 import httpx
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 from chart_observatory.lyrics.text_quality import html_lyric_text, outer_lyric_containers
 
@@ -30,6 +30,16 @@ def _slugify(text: str) -> str:
     text = re.sub(r"[^\w\s-]", "", text, flags=re.UNICODE)
     text = re.sub(r"[-\s]+", "-", text).strip("-")
     return text.title()
+
+
+def genius_lyric_container_text(container: Tag) -> str:
+    """Drop the provider's non-lyric header without trimming unlabelled verses."""
+    for child in container.find_all("div", recursive=False):
+        if child.get("data-exclude-from-selection") == "true" and any(
+            name.startswith("LyricsHeader__Container-") for name in child.get("class", [])
+        ):
+            child.decompose()
+    return html_lyric_text(container)
 
 
 class GeniusClient:
@@ -226,7 +236,7 @@ class GeniusClient:
 
         lines: list[str] = []
         for container in outer_lyric_containers(list(containers)):
-            text = html_lyric_text(container)
+            text = genius_lyric_container_text(container)
             if text:
                 lines.append(text)
 

@@ -134,9 +134,13 @@ def _init_db(conn: sqlite3.Connection) -> None:
     )
 
 
-def _normalize_row(row: dict[str, Any], packet_name: str) -> dict[str, Any]:
-    """Normalize CAVCA, TME UNI, and Circle Chart row schemas into a common membership record."""
-    if "artist_credit" in row:
+def _normalize_row(
+    row: dict[str, Any],
+    packet_name: str,
+    manifest: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Normalize supported provider row schemas without altering their raw evidence."""
+    if "artist_credit" in row and "series_id" in row:
         title = row["title"]
         artist = row["artist_credit"]
         provider_code = row["provider_code"]
@@ -152,6 +156,65 @@ def _normalize_row(row: dict[str, Any], packet_name: str) -> dict[str, Any]:
         metric = row.get("native_metric")
         src_url = row.get("source_url")
         src_sha = row.get("source_sha256")
+    elif (
+        "artist_credit" in row
+        and "provider_code" in row
+        and "reporting_year" in row
+        and "position" in row
+    ):
+        # Some primary-source annual packets declare one series ID in their
+        # manifest while each raw ranked row carries only its position and
+        # provider metadata. Use that exact manifest ID; retain the untouched
+        # row below as raw_json.
+        manifest_series = (manifest or {}).get("series")
+        if (
+            not isinstance(manifest_series, list)
+            or len(manifest_series) != 1
+            or not isinstance(manifest_series[0], dict)
+            or not isinstance(manifest_series[0].get("series_id"), str)
+        ):
+            raise ValueError(
+                f"row has no series_id and packet {packet_name} does not declare "
+                "exactly one manifest series"
+            )
+        metadata = manifest_series[0]
+        series_id = metadata["series_id"]
+        title = row["title"]
+        artist = row["artist_credit"]
+        provider_code = row["provider_code"]
+        chart_family = row.get("chart_family") or provider_code
+        year = int(row["reporting_year"])
+        pos = int(row["position"])
+        pub_rank = str(row.get("published_rank") or row.get("rank") or pos)
+        native_id = row.get("native_song_id") or None
+        pub_country = row["publisher_country_code"]
+        mkt_country = row.get("chart_market_code")
+        score = str(row["score"]) if row.get("score") is not None else None
+        metric = row.get("native_metric")
+        src_url = row.get("source_url") or row.get("source_asset_url")
+        src_sha = row.get("source_sha256")
+        if row.get("rank") is not None and int(row["rank"]) != pos:
+            raise ValueError(
+                f"published rank and normalized position disagree in {packet_name}/{series_id}"
+            )
+        expected_values = {
+            "provider_code": manifest.get("provider_code"),
+            "reporting_year": manifest.get("reporting_year"),
+            "publisher_country_code": manifest.get("publisher_country_code"),
+            "chart_market_code": manifest.get("chart_market_code"),
+            "chart_family": manifest.get("chart_family"),
+        }
+        for field, expected in expected_values.items():
+            if expected is not None and row.get(field) != expected:
+                raise ValueError(
+                    f"row {field} differs from packet manifest in {packet_name}/{series_id}"
+                )
+        if metadata.get("reporting_year") is not None and year != int(
+            metadata["reporting_year"]
+        ):
+            raise ValueError(
+                f"row year differs from series manifest in {packet_name}/{series_id}"
+            )
     else:
         title = row["title_original"]
         if row.get("artists_original"):
@@ -263,7 +326,7 @@ def import_verified_provider_series(
                 continue
 
             rows = [
-                _normalize_row(json.loads(line), p.name)
+                _normalize_row(json.loads(line), p.name, manifest)
                 for line in rankings_path.read_text(encoding="utf-8").splitlines()
                 if line.strip()
             ]

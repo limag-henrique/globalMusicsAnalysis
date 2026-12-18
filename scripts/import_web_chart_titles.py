@@ -28,11 +28,14 @@ CUTOFF = date(2026, 10, 21)
 SOURCES = {
     "YOUTUBE_CHARTS_WEB": ("charts.youtube.com", "YOUTUBE_MUSIC", "WEEKLY_TOP_SONGS"),
     "KWORB_SPOTIFY_WEB": ("kworb.net", "SPOTIFY", "DAILY_TOP_200"),
+    "KWORB_SPOTIFY_WEEKLY_WEB": ("kworb.net", "SPOTIFY", "WEEKLY_TOP_200"),
     "KAGGLE_ASANICZKA_WEB": ("www.kaggle.com", "SPOTIFY", "DAILY_TOP_50"),
 }
+WEEKLY_PROVIDERS = {"YOUTUBE_CHARTS_WEB", "KWORB_SPOTIFY_WEEKLY_WEB"}
+KWORB_FREQUENCIES = {"KWORB_SPOTIFY_WEB": "daily", "KWORB_SPOTIFY_WEEKLY_WEB": "weekly"}
 
 
-def validate_snapshot(raw):
+def validate_snapshot(raw, *, historical_window=True):
     if not isinstance(raw, dict):
         raise ValueError("snapshot must be an object")
     provider = raw["provider"]
@@ -55,18 +58,22 @@ def validate_snapshot(raw):
     observed_country = raw.get("observed_country_code")
     if observed_country is not None and observed_country != country:
         raise ValueError("rendered market differs from requested market")
-    if not date(2024, 12, 27) <= start <= end <= CUTOFF or end.year not in (2025, 2026):
+    if start > end or end > datetime.now(UTC).date():
+        raise ValueError("invalid chart period")
+    if historical_window and (
+        not date(2024, 12, 27) <= start <= end <= CUTOFF or end.year not in (2025, 2026)
+    ):
         raise ValueError("period outside requested window")
-    if provider == "YOUTUBE_CHARTS_WEB" and (end - start).days != 6:
+    if provider in WEEKLY_PROVIDERS and (end - start).days != 6:
         raise ValueError("weekly chart must cover seven days")
+    if provider not in WEEKLY_PROVIDERS and start != end:
+        raise ValueError("daily chart must have a single reference date")
     if provider == "YOUTUBE_CHARTS_WEB":
         expected = f"/charts/TopSongs/{country.lower()}/weekly/{end:%Y%m%d}"
         if parsed.path != expected:
             raise ValueError("source URL does not match country and period")
-    elif start != end:
-        raise ValueError("daily chart must have a single reference date")
-    if provider == "KWORB_SPOTIFY_WEB" and parsed.path != (
-        f"/spotify/country/{country.lower()}_daily.html"
+    if provider in KWORB_FREQUENCIES and parsed.path != (
+        f"/spotify/country/{country.lower()}_{KWORB_FREQUENCIES[provider]}.html"
     ):
         raise ValueError("source URL does not match country")
     if not isinstance(raw["rows"], list) or not 1 <= len(raw["rows"]) <= 200:
@@ -131,9 +138,9 @@ def validate_snapshot(raw):
     }
 
 
-def import_snapshot(session, raw, source_file):
+def import_snapshot(session, raw, source_file, *, historical_window=True, supersedes_snapshot_id=None):
     """Persist one chart in the caller's transaction, without per-song lookups."""
-    doc = validate_snapshot(raw)
+    doc = validate_snapshot(raw, historical_window=historical_window)
     content = {k: v for k, v in doc.items() if k != "observed_country_code"}
     encoded = json.dumps(content, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     checksum = hashlib.sha256(encoded.encode()).hexdigest()
@@ -169,7 +176,7 @@ def import_snapshot(session, raw, source_file):
                 source_code=doc["provider"],
                 country_code=doc["country_code"],
                 chart_name=doc["chart_name"],
-                native_frequency="WEEKLY" if doc["provider"] == "YOUTUBE_CHARTS_WEB" else "DAILY",
+                native_frequency="WEEKLY" if doc["provider"] in WEEKLY_PROVIDERS else "DAILY",
                 nominal_depth=max(row["rank"] for row in doc["rows"]),
                 methodology_version="web-titles-v1",
             )
@@ -185,6 +192,14 @@ def import_snapshot(session, raw, source_file):
             )
         )
     definition_id = definitions[definition_key]
+    if supersedes_snapshot_id is not None:
+        previous = session.get(ChartSnapshot, supersedes_snapshot_id)
+        if previous is None or (
+            previous.chart_definition_id,
+            previous.period_start.isoformat(),
+            previous.period_end.isoformat(),
+        ) != (definition_id, doc["period_start"], doc["period_end"]):
+            raise ValueError("superseded snapshot must match the chart and period")
     items = {}
     for row in doc["rows"]:
         native = row["native_id"]
@@ -222,6 +237,7 @@ def import_snapshot(session, raw, source_file):
             checksum=checksum,
             schema_version="web-titles-v1",
             collector_version="web-dom-v1",
+            supersedes_snapshot_id=supersedes_snapshot_id,
             entry_count=len(doc["rows"]),
             provider_metadata={
                 "source_url": doc["source_url"],
@@ -259,7 +275,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--allow-outside-historical-window", action="store_true")
     args = parser.parse_args()
+    historical_window = not args.allow_outside_historical_window
+
+    def read_document(path):
+        return validate_snapshot(
+            json.loads(path.read_text(encoding="utf-8")), historical_window=historical_window
+        )
     started = time.monotonic()
     files = sorted(args.path.rglob("*.json")) if args.path.is_dir() else [args.path]
     files = [path for path in files if not path.name.endswith("manifest.json")]
@@ -271,18 +294,20 @@ def main():
             for paths in batched(files, 100):
                 # At most 100 charts in memory; one durable commit per batch.
                 documents = [
-                    (path, validate_snapshot(json.loads(path.read_text(encoding="utf-8"))))
+                    (path, read_document(path))
                     for path in paths
                 ]
                 with session.begin():
                     for path, document in documents:
-                        result["inserted_rows"] += import_snapshot(session, document, path)
+                        result["inserted_rows"] += import_snapshot(
+                            session, document, path, historical_window=historical_window
+                        )
                         result["snapshots"] += 1
                         result["rows"] += len(document["rows"])
         engine.dispose()
     else:
         for path in files:
-            document = validate_snapshot(json.loads(path.read_text(encoding="utf-8")))
+            document = read_document(path)
             result["snapshots"] += 1
             result["rows"] += len(document["rows"])
     result["elapsed_seconds"] = round(time.monotonic() - started, 3)

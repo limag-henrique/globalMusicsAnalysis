@@ -7,7 +7,7 @@ import hashlib
 from chart_observatory.lyrics.quota_discovery import audit_saved_result
 from chart_observatory.lyrics.text_quality import prepare_lyric_derivative
 
-QUALITY_AUDIT_VERSION = "quota-corpus-quality-v2"
+QUALITY_AUDIT_VERSION = "quota-corpus-quality-v3"
 
 
 def assess_acquired_lyric(payload, source_result, text, expected_hash):

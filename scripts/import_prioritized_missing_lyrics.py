@@ -12,7 +12,11 @@ import httpx
 from verify_prioritized_corpus import initialize, load_inputs, priorities, verify
 
 from chart_observatory.final_pipeline import catalog, encode, save
-from chart_observatory.lyrics.quota_acquisition import AcquisitionStore, PacedHTTP
+from chart_observatory.lyrics.quota_acquisition import (
+    AcquisitionStore,
+    PacedHTTP,
+    shared_provider_scheduler_path,
+)
 from chart_observatory.lyrics.quota_discovery import recover_with_fallback
 from chart_observatory.lyrics.recovery_pipeline import (
     apply_native_proof_to_record,
@@ -104,7 +108,13 @@ def main():
             store.conn.execute("UPDATE tasks SET status='pending' WHERE status='running'")
         completed = 0
         with httpx.Client(timeout=15, follow_redirects=True) as client:
-            http = PacedHTTP(out / "http-cache", client, cache_sources=cache_sources, interval=1.0)
+            http = PacedHTTP(
+                out / "http-cache",
+                client,
+                cache_sources=cache_sources,
+                cooldown_path=shared_provider_scheduler_path(),
+                interval=1.0,
+            )
 
             def acquire(cid):
                 payload = jobs[cid][1]

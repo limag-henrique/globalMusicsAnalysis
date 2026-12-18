@@ -8,7 +8,7 @@ from contextlib import suppress
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Protocol
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from sqlalchemy.orm import Session
 
@@ -29,6 +29,12 @@ from chart_observatory.lyrics.classification_queue import (
     iter_remaining_candidates,
     require_candidate_eligibility,
 )
+from chart_observatory.lyrics.evaluation_cap import (
+    MAX_UNIQUE_VERTEX_EVALUATIONS,
+    EvaluationReservationReceipt,
+    issue_evaluation_reservation_receipt,
+    reserve_evaluation_candidates,
+)
 from chart_observatory.lyrics.gemini_pipeline import (
     GeminiClassificationResponse,
     GeminiOutcomeStatus,
@@ -43,7 +49,12 @@ from chart_observatory.lyrics.revision_budget import REVISION_PROMPT_VERSIONS
 
 class LyricsClassifier(Protocol):
     def classify(
-        self, lyrics: str, language: str | None = None
+        self,
+        lyrics: str,
+        language: str | None = None,
+        *,
+        canonical_track_id: UUID,
+        reservation_receipt: EvaluationReservationReceipt,
     ) -> GeminiClassificationResponse: ...
 
     def estimate_input_tokens(self, lyrics: str, language: str | None = None) -> int | None: ...
@@ -83,6 +94,8 @@ class ClassificationRequest:
 class ClassificationRunSummary:
     selected: int = 0
     skipped_idempotent: int = 0
+    skipped_due_to_evaluation_cap: int = 0
+    skipped_duplicate_recordings: int = 0
     classified: int = 0
     status_outcomes: dict[str, int] = field(default_factory=dict)
     known_input_tokens: int = 0
@@ -102,6 +115,8 @@ class ClassificationRunSummary:
         return {
             "selected": self.selected,
             "skipped_idempotent": self.skipped_idempotent,
+            "skipped_due_to_evaluation_cap": self.skipped_due_to_evaluation_cap,
+            "skipped_duplicate_recordings": self.skipped_duplicate_recordings,
             "classified": self.classified,
             "status_outcomes": dict(sorted(self.status_outcomes.items())),
             "known_input_tokens": self.known_input_tokens,
@@ -134,13 +149,23 @@ class LyricsClassificationService:
         session: Session,
         classifier: LyricsClassifier,
         settings: ClassificationSettings,
+        *,
+        max_unique_evaluations: int = MAX_UNIQUE_VERTEX_EVALUATIONS,
     ) -> None:
         if not settings.gemini_model:
             raise ValueError("GEMINI_MODEL is required for lyric classification")
+        if (
+            type(max_unique_evaluations) is not int
+            or not 1 <= max_unique_evaluations <= MAX_UNIQUE_VERTEX_EVALUATIONS
+        ):
+            raise ValueError(
+                f"max_unique_evaluations must be between 1 and {MAX_UNIQUE_VERTEX_EVALUATIONS}"
+            )
         self._session = session
         self._classifier = classifier
         self._settings = settings
         self._model_id = settings.gemini_model
+        self._max_unique_evaluations = max_unique_evaluations
         self._rate_card = CostRateCard(
             input_usd_per_million_tokens=settings.gemini_input_usd_per_million_tokens,
             output_usd_per_million_tokens=settings.gemini_output_usd_per_million_tokens,
@@ -184,6 +209,11 @@ class LyricsClassificationService:
         )
 
     def _select_candidates(self, request: ClassificationRequest) -> list[_Candidate]:
+        if request.limit is not None and request.limit > self._max_unique_evaluations:
+            raise ValueError(
+                "classification limit cannot exceed "
+                f"{self._max_unique_evaluations} unique Vertex evaluations"
+            )
         selected = []
         for candidate in iter_remaining_candidates(
             self._session,
@@ -253,11 +283,11 @@ class LyricsClassificationService:
         request: ClassificationRequest,
         summary: ClassificationRunSummary,
     ) -> None:
-        pending: dict[Future[GeminiClassificationResponse], tuple[_Candidate, UUID | None]] = {}
-        with ThreadPoolExecutor(max_workers=request.workers) as executor:
+        if not candidates:
+            return
+
+        def provider_candidates():
             for candidate in candidates:
-                while len(pending) >= request.workers:
-                    self._complete_one(pending, summary)
                 require_candidate_eligibility(self._session, candidate)
                 match = self._find_match(candidate)
                 if match is not None and not request.force and self._is_handled_match(match):
@@ -279,12 +309,73 @@ class LyricsClassificationService:
                         "Legacy online revision dispatch is disabled: use the campaign Batch "
                         "flow with reconciled global budget and validated text signatures"
                     )
-                future = executor.submit(
-                    self._classifier.classify,
-                    candidate.text or "",
-                    candidate.language,
+                yield candidate, forced_from_id
+
+        selection = reserve_evaluation_candidates(
+            self._session,
+            provider_candidates(),
+            recording_id=lambda pair: pair[0].canonical_track_id,
+            requested_limit=len(candidates),
+            source_kind="synchronous",
+            max_evaluations=self._max_unique_evaluations,
+            commit=True,
+        )
+        summary.skipped_due_to_evaluation_cap += selection.skipped_due_to_cap
+        summary.skipped_duplicate_recordings += selection.skipped_duplicates
+        pending: dict[Future[GeminiClassificationResponse], tuple[_Candidate, UUID | None]] = {}
+        selected = iter(selection.candidates)
+        selection_exhausted = False
+        with ThreadPoolExecutor(max_workers=request.workers) as executor:
+            while not selection_exhausted or pending:
+                if len(pending) >= request.workers:
+                    self._complete_one(pending, summary)
+                    continue
+
+                wave: list[tuple[_Candidate, UUID | None]] = []
+                available_slots = request.workers - len(pending)
+                while len(wave) < available_slots and not selection_exhausted:
+                    try:
+                        candidate, _ = next(selected)
+                    except StopIteration:
+                        selection_exhausted = True
+                        break
+                    require_candidate_eligibility(self._session, candidate)
+                    match = self._find_match(candidate)
+                    if not request.force and match is not None and self._is_handled_match(match):
+                        summary.skipped_idempotent += 1
+                        continue
+                    forced_from_id = match.id if match is not None and request.force else None
+                    local_status = self._local_status(candidate)
+                    if local_status is not None:
+                        self._persist(candidate, local_status, None, forced_from_id, summary)
+                        continue
+                    wave.append((candidate, forced_from_id))
+
+                if not wave:
+                    if pending:
+                        self._complete_one(pending, summary)
+                    continue
+
+                reservation_receipt = issue_evaluation_reservation_receipt(
+                    self._session,
+                    recording_text_hashes={
+                        candidate.canonical_track_id: candidate.lyrics_hash for candidate, _ in wave
+                    },
+                    source_kind="synchronous",
+                    subject_id=str(uuid4()),
+                    reservation_selection=selection,
                 )
-                pending[future] = (candidate, forced_from_id)
+                if reservation_receipt is None:
+                    raise RuntimeError("synchronous reservation receipt was not created")
+                for candidate, forced_from_id in wave:
+                    future = executor.submit(
+                        self._classifier.classify,
+                        candidate.text or "",
+                        candidate.language,
+                        canonical_track_id=candidate.canonical_track_id,
+                        reservation_receipt=reservation_receipt,
+                    )
+                    pending[future] = (candidate, forced_from_id)
 
             while pending:
                 self._complete_one(pending, summary)

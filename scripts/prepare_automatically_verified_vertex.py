@@ -10,7 +10,13 @@ from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
-from chart_observatory.automatic_preparation import POLICY, assess, materialize, register
+from chart_observatory.automatic_preparation import (
+    POLICY,
+    assess,
+    materialize,
+    project_vertex_memberships,
+    register,
+)
 from chart_observatory.config import Settings
 from chart_observatory.final_pipeline import catalog, digest, encode, read_result, save
 from chart_observatory.lyrics.research_contract import contract
@@ -121,16 +127,7 @@ def main(argv=None):
                     automatic_eligibility=eligibility,
                     scientific_approval=False,
                     paid_calls=0,
-                    memberships=[
-                        dict(
-                            country_code=r["country_code"],
-                            year=r["year"],
-                            position=r["position"],
-                            platform=r["platform"],
-                            selection_status=r.get("selection_status"),
-                        )
-                        for r in by_song[cid]
-                    ],
+                    memberships=project_vertex_memberships(by_song[cid]),
                 )
                 jobs.write(encode(job) + "\n")
                 counts["ready_for_automatic_preparation"] += 1
@@ -149,6 +146,13 @@ def main(argv=None):
         policy=POLICY,
         total_position_budget=150_000,
         automatic_preparation_authorized=True,
+        dispatch_allowed=False,
+        formal_vertex_ready_count=0,
+        canonical_uuid_reservation_verified=False,
+        dispatch_blocker=(
+            "offline candidate_id values are not canonical_track_id reservations in the "
+            "shared PostgreSQL ledger"
+        ),
         scientific_approval=False,
         human_review_fabricated=False,
         source_texts_copied_into_private_jobs=False,

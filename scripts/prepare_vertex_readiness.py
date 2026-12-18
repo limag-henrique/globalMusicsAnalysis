@@ -8,6 +8,7 @@ from collections import Counter
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
+from uuid import UUID
 
 from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import Session
@@ -16,6 +17,7 @@ from chart_observatory.config import Settings
 from chart_observatory.db.models.corpus import LyricDocument
 from chart_observatory.lyrics.classification import PROMPT_VERSION, TAXONOMY_VERSION
 from chart_observatory.lyrics.classification_gate import ClassificationGate
+from chart_observatory.lyrics.evaluation_cap import MAX_UNIQUE_VERTEX_EVALUATIONS
 from chart_observatory.lyrics.gemini_pipeline import (
     build_lyrics_generation_config,
     build_lyrics_prompt,
@@ -25,6 +27,71 @@ from chart_observatory.lyrics.quota_staging import candidates, runs
 from chart_observatory.lyrics.revision_budget import RevisionBudgetPolicy
 
 ROOT = Path(__file__).resolve().parents[1]
+REQUIRED_DATABASE_REVISION = "0017_durable_vertex_receipts"
+
+
+def database_schema_report(current_revision: str | None) -> dict[str, object]:
+    """Expose whether the database can persist exact UUID/text dispatch receipts."""
+    ready = current_revision == REQUIRED_DATABASE_REVISION
+    return {
+        "required_revision": REQUIRED_DATABASE_REVISION,
+        "current_revision": current_revision,
+        "durable_receipt_schema_ready": ready,
+    }
+
+
+def evaluation_cap_report(
+    *,
+    candidate_row_count: int,
+    unique_candidate_id_count: int,
+    verified_canonical_track_ids: list[str] | None,
+    durable_reserved_canonical_track_ids: list[str] | None = None,
+) -> dict[str, object]:
+    """Prove the global cap only from bound candidates and the durable reservation ledger."""
+    report: dict[str, object] = {
+        "maximum_unique_recordings": MAX_UNIQUE_VERTEX_EVALUATIONS,
+        "candidate_row_count": candidate_row_count,
+        "unique_candidate_id_count": unique_candidate_id_count,
+        "identity_basis": "canonical_track_id",
+        "candidate_unique_canonical_recording_count": None,
+        "unique_canonical_recording_count": None,
+        "unique_recording_count_verified": False,
+        "cap_exceeded": None,
+        "status": "canonical_identity_binding_unverified",
+    }
+    if (
+        verified_canonical_track_ids is None
+        or len(verified_canonical_track_ids) != candidate_row_count
+    ):
+        return report
+    try:
+        recording_ids = {UUID(value) for value in verified_canonical_track_ids}
+    except (TypeError, ValueError):
+        return report
+    candidate_count = len(recording_ids)
+    report["candidate_unique_canonical_recording_count"] = candidate_count
+    if candidate_count > MAX_UNIQUE_VERTEX_EVALUATIONS:
+        report.update(
+            cap_exceeded=True,
+            status="candidate_set_exceeds_cap",
+        )
+        return report
+    if durable_reserved_canonical_track_ids is None:
+        report["status"] = "shared_reservation_ledger_unverified"
+        return report
+    try:
+        durable_ids = {UUID(value) for value in durable_reserved_canonical_track_ids}
+    except (TypeError, ValueError):
+        report["status"] = "shared_reservation_ledger_unverified"
+        return report
+    count = len(recording_ids | durable_ids)
+    report.update(
+        unique_canonical_recording_count=count,
+        unique_recording_count_verified=True,
+        cap_exceeded=count > MAX_UNIQUE_VERTEX_EVALUATIONS,
+        status="exceeded" if count > MAX_UNIQUE_VERTEX_EVALUATIONS else "within_cap",
+    )
+    return report
 
 
 def save(path, value):
@@ -117,6 +184,8 @@ def main():
     implementation = {}
     for name in (
         "classification.py",
+        "classification_service.py",
+        "evaluation_cap.py",
         "gemini_pipeline.py",
         "classification_gate.py",
         "batch_service.py",
@@ -126,6 +195,9 @@ def main():
         implementation[name] = hashlib.sha256(
             (ROOT / "src/chart_observatory/lyrics" / name).read_bytes()
         ).hexdigest()
+    implementation["migration_0017_durable_vertex_receipts.py"] = hashlib.sha256(
+        (ROOT / "migrations/versions/0017_durable_vertex_receipts.py").read_bytes()
+    ).hexdigest()
     save(
         out / "protocol.json",
         dict(
@@ -133,6 +205,7 @@ def main():
             location=settings.google_cloud_location,
             taxonomy=TAXONOMY_VERSION,
             prompt=PROMPT_VERSION,
+            required_database_revision=REQUIRED_DATABASE_REVISION,
             implementation=implementation,
             selection_inputs=selection_inputs,
             scope="frozen country-year quotas 2018-2026, partial 2026 cutoff 2026-10-15",
@@ -157,9 +230,14 @@ def main():
     engine = create_engine(settings.database_url)
     gate = ClassificationGate.load()
     counts, approvals = Counter(), Counter()
+    candidate_ids = set()
     try:
         with Session(engine) as session:
             session.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
+            database_revision = session.execute(
+                text("SELECT version_num FROM alembic_version")
+            ).scalar_one_or_none()
+            database_schema = database_schema_report(database_revision)
             run = session.execute(
                 select(runs.c.id)
                 .where(runs.c.manifest["selection_root"].as_string() == str(base))
@@ -171,6 +249,7 @@ def main():
                     select(candidates).where(candidates.c.run_id == run)
                 ).mappings():
                     counts["total"] += 1
+                    candidate_ids.add(row["candidate_id"])
                     counts["with_text" if row["text_sha256"] else "without_text"] += 1
                     queue.write(
                         json.dumps(
@@ -208,18 +287,26 @@ def main():
                 note="Local records do not attest the external billing account.",
             ),
         )
+        counts["unique_candidate_ids"] = len(candidate_ids)
+        evaluation_cap = evaluation_cap_report(
+            candidate_row_count=counts["total"],
+            unique_candidate_id_count=len(candidate_ids),
+            verified_canonical_track_ids=None,
+            durable_reserved_canonical_track_ids=None,
+        )
         save(
             out / "readiness.json",
             dict(
                 run_id=run,
                 inventory=dict(counts),
+                database_schema=database_schema,
+                evaluation_cap=evaluation_cap,
                 canonical_adjudications=dict(approvals),
                 canonical_documents_eligible=approvals.get("eligible", 0),
                 local_dossier_prepared=True,
                 configured_prices_verified=True,
                 scientific_protocol_acceptance=False,
                 cloud_access_verified=False,
-                legacy_paid_scope_cap_exceeded=counts["total"] > 30000,
                 submission_ready=False,
                 paid_calls=0,
                 uploads=0,
@@ -227,6 +314,12 @@ def main():
                 blockers=[
                     "identity_and_complete_transcription_evidence",
                     "approved_candidate_to_canonical_document_binding",
+                    "unique_recording_evaluation_cap_not_verifiable",
+                    *(
+                        []
+                        if database_schema["durable_receipt_schema_ready"]
+                        else ["durable_vertex_receipts_migration_required"]
+                    ),
                     "rights_for_vertex_processing",
                     "scientific_protocol_acceptance",
                     "external_billing_reconciliation",

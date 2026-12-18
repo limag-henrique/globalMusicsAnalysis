@@ -2,6 +2,7 @@
 .env
 .env.local
 .venv/
+.venv*/
 env/
 venv/
 
@@ -46,10 +47,23 @@ desktop.ini
 *.db-shm
 *.log
 
-# Project Data Directories (keep structure via .gitkeep)
+# Tests & Test Artifacts (all tests excluded from GitHub)
+/tests/
+pytest-temp-*/
+pytest-tmp-*/
+pytest-of-*/
+vertex-pg16-*/
+vertex-postgres-rehearsal-*/
+
+# Local PostgreSQL Cluster
+PromiscuidadeMusicalPostgres/
+
+# Project Data Directories (operational/raw/derived datasets excluded; see publication/github/)
 data/raw/*
 data/interim/*
 data/exports/*
+data/derived/
+mgd/
 !data/**/.gitkeep
 
 # Operational, Backup & Recovery Data (not for external research distribution)
@@ -77,12 +91,20 @@ data/derived/annual_revision/
 # Temporary & Disposable Generated Artifacts (CLEANUP_REVIEW.csv)
 tmp/
 
-# Publication Validation & Local Reproduction Artifacts
+# Publication Validation, Kaggle & Local Reproduction Artifacts
 publication-validation/
 reproduced/
 reproduced-figures/
 publication/packages/
-outputs/inventario-*/
+publication/kaggle/
+publication/kaggle.zip
+outputs/
+research/article/
+artigo/archive-documentary/
+artigo/*.log
+artigo/*.aux
+artigo/*.out
+artigo/*.toc
 
 # Personal Notes / Scratch
 scratch/

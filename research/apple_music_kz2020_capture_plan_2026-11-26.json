@@ -1,0 +1,13 @@
+{
+  "schema_version": "apple-music-annual-gap-source-plan-v1",
+  "series": [
+    {
+      "series_id": "APPLE_MUSIC_TOP_SONGS_KZ_2020",
+      "market_code": "KZ",
+      "market_name": "Казахстан",
+      "period_year": 2020,
+      "expected_depth": 100,
+      "url": "https://music.apple.com/kz/playlist/%D1%82%D0%BE%D0%BF-100-%D0%BA%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%D0%B0-2020/pl.426bfd09ec69462d8e954fe8f66cb37b?l=ru"
+    }
+  ]
+}

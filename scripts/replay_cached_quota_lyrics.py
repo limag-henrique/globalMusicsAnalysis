@@ -9,7 +9,6 @@ import sqlite3
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, datetime
 from pathlib import Path
-from urllib.parse import urlparse
 
 import httpx
 from export_quota_lyric_review import BASE, ROOT, STORE, read_rows
@@ -18,12 +17,9 @@ from chart_observatory.ingestion.import_quotas import (
     apply_native_display_metadata,
     recovery_targets,
 )
-from chart_observatory.lyrics.quota_acquisition import (
-    PacedHTTP,
-    fetch_candidate,
-    recovery_cache_sources,
-)
+from chart_observatory.lyrics.quota_acquisition import fetch_candidate, recovery_cache_sources
 from chart_observatory.lyrics.quota_discovery import audit_saved_result, discover_candidate
+from chart_observatory.lyrics.recovery_pipeline import CacheOnlyHTTP
 from chart_observatory.lyrics.text_quality import prepare_lyric_derivative
 from chart_observatory.runtime_status import publish_status
 
@@ -31,11 +27,9 @@ OUTPUT = STORE / "offline-replay"
 STATE = ROOT / "data/runtime/offline-lyrics-replay-20261031"
 
 
-class LocalResponsesOnly(PacedHTTP):
-    def get(self, url, **kwargs):
-        with self._domain_guard:
-            self._blocked_until[urlparse(url).netloc] = float("inf")
-        return super().get(url, **kwargs)
+def make_cache_only_http(cache, client, *, cache_sources=()):
+    """Build a reader that returns local cache misses without provider pacing or leases."""
+    return CacheOnlyHTTP(cache, client, cache_sources=cache_sources, interval=0.01)
 
 
 def main(include_flagged=False, candidate_ids_file=None):
@@ -184,7 +178,7 @@ def main(include_flagged=False, candidate_ids_file=None):
 
         caches = recovery_cache_sources(ROOT, STORE / "http-cache")
         with httpx.Client(transport=httpx.MockTransport(forbidden)) as client:
-            http = LocalResponsesOnly(OUTPUT / "http-cache", client, cache_sources=caches)
+            http = make_cache_only_http(OUTPUT / "http-cache", client, cache_sources=caches)
 
             def recover(payload):
                 previous = known.get(payload["recording_id"], ("pending", {}))[1]

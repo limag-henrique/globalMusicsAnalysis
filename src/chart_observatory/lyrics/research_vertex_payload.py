@@ -58,8 +58,14 @@ def vertex_payload(request: dict) -> dict:
         }
     definition = request["contract"]
     wire.update(
-        responseMimeType="application/json",
-        responseJsonSchema=deepcopy(definition["response_schema"]),
+        responseFormat=[
+            {
+                "text": {
+                    "mimeType": "application/json",
+                    "schema": deepcopy(definition["response_schema"]),
+                }
+            }
+        ],
     )
     target = {
         "provider": "vertex_ai",

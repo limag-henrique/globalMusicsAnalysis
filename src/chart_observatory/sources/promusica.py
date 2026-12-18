@@ -6,6 +6,7 @@ import html
 import io
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date, datetime
 from html.parser import HTMLParser
@@ -165,8 +166,119 @@ class ProMusicaCsvParser:
 
 
 class ProMusicaPdfParser:
-    def parse(self, _raw: bytes, **_: object) -> tuple[SourceObservation, ...]:
-        raise RuntimeError("PDF parser requires a text layer or an explicitly added PDF dependency")
+    def parse(
+        self,
+        raw: bytes,
+        *,
+        period_start: date,
+        period_end: date,
+        chart_type: str = "TOP_200_STREAMING_ANNUAL",
+        source_document: str = "",
+        expected_depth: int | None = None,
+    ) -> tuple[SourceObservation, ...]:
+        if period_start > period_end:
+            raise ValueError("PDF chart period starts after it ends")
+        try:
+            import pdfplumber
+        except ImportError as exc:
+            raise RuntimeError(
+                "Install chart-observatory[pdf] to parse Pro-Música PDF charts"
+            ) from exc
+
+        observations: list[SourceObservation] = []
+        with pdfplumber.open(io.BytesIO(raw)) as pdf:
+            for page_number, page in enumerate(pdf.pages, start=1):
+                tables = page.extract_tables()
+                for table_number, table in enumerate(tables, start=1):
+                    header_rows = [
+                        row_number
+                        for row_number, row in enumerate(table)
+                        if self._normalized_header(row[:3]) == ("posicao", "musica", "artista")
+                    ]
+                    if not header_rows:
+                        if any(
+                            row and re.fullmatch(r"[0-9]+", self._clean_cell(row[0]))
+                            for row in table
+                        ):
+                            raise ValueError(
+                                f"Ranked PDF table has no recognized header on page {page_number}"
+                            )
+                        continue
+                    if len(header_rows) != 1:
+                        raise ValueError(
+                            f"PDF table has multiple chart headers on page {page_number}"
+                        )
+
+                    header_row = header_rows[0]
+                    for row_number, row in enumerate(table[header_row + 1 :], start=header_row + 2):
+                        cells = [self._clean_cell(value) for value in row[:3]]
+                        if not any(cells):
+                            continue
+                        if len(cells) != 3 or not re.fullmatch(r"[0-9]+", cells[0]):
+                            raise ValueError(
+                                "Non-ranked content appears inside the Pro-Música chart table "
+                                f"on page {page_number}, row {row_number}"
+                            )
+                        if not cells[1] or not cells[2]:
+                            raise ValueError(
+                                "PDF chart row is missing a title or artist "
+                                f"on page {page_number}, row {row_number}"
+                            )
+                        rank = int(cells[0])
+                        if rank < 1:
+                            raise ValueError("PDF chart ranks must be positive integers")
+                        observations.append(
+                            SourceObservation(
+                                provider="PRO_MUSICA_BRASIL",
+                                origin_platform="MULTI_PLATFORM_AGGREGATE",
+                                country_code="BR",
+                                chart_name=chart_type,
+                                period_start=period_start,
+                                period_end=period_end,
+                                rank=rank,
+                                track_title=cells[1],
+                                artist=cells[2],
+                                metric_type=None,
+                                source_artifact=source_document,
+                                source_row_number=rank,
+                                raw_fields={
+                                    "pdf_page_number": page_number,
+                                    "pdf_table_number": table_number,
+                                    "pdf_table_row_number": row_number,
+                                    "source_cells": cells,
+                                },
+                            )
+                        )
+
+        ranks = [observation.rank for observation in observations]
+        if not ranks:
+            raise ValueError("No ranked Pro-Música chart table was found in the PDF")
+        if len(ranks) != len(set(ranks)):
+            raise ValueError("Pro-Música PDF contains duplicate published ranks")
+        if ranks != sorted(ranks):
+            raise ValueError("Pro-Música PDF rows are not in ascending published-rank order")
+        if expected_depth is not None and ranks != list(range(1, expected_depth + 1)):
+            raise ValueError(
+                f"Expected contiguous PDF ranks 1–{expected_depth}; observed {len(ranks)} rows"
+            )
+        return tuple(observations)
+
+    @staticmethod
+    def _clean_cell(value: object) -> str:
+        return re.sub(r"\s+", " ", str(value or "")).strip()
+
+    @classmethod
+    def _normalized_header(cls, cells: list[str | None]) -> tuple[str, ...]:
+        normalized = []
+        for cell in cells:
+            text = cls._clean_cell(cell).casefold()
+            text = "".join(
+                character
+                for character in unicodedata.normalize("NFKD", text)
+                if not unicodedata.combining(character)
+            )
+            normalized.append(text)
+        return tuple(normalized)
 
 
 class ProMusicaExcelParser:

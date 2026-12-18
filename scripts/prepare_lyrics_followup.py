@@ -35,7 +35,7 @@ from chart_observatory.lyrics.classification import (
 )
 from chart_observatory.lyrics.classification_queue import ClassificationCandidate
 from chart_observatory.lyrics.continuous import TECHNICAL_RESPONSE_ERRORS
-from chart_observatory.lyrics.gemini_pipeline import build_lyrics_generation_config
+from chart_observatory.lyrics.gemini_pipeline import build_lyrics_batch_generation_config
 from chart_observatory.lyrics.identity_quarantine import EXCLUDED_DECISIONS, load_quarantine_entries
 from chart_observatory.lyrics.repository import AUTHORIZED_RIGHTS
 from chart_observatory.lyrics.text_quality import TEXT_QUALITY_VERSION, prepare_lyric_derivative
@@ -317,7 +317,7 @@ def run(input_path: Path | None, fixture_context: Path | None, output: Path) -> 
     else:
         rows = live_rows(context, output)
     exclusions = {str(entry.lyric_document_id): entry for entry in load_quarantine_entries()}
-    config = build_lyrics_generation_config(MODEL, "LOW", 1024)
+    config = build_lyrics_batch_generation_config(MODEL, "LOW", 1024)
     counts: Counter[str] = Counter()
     reasons_count: Counter[str] = Counter()
     group_counts: Counter[str] = Counter()
@@ -384,7 +384,10 @@ def run(input_path: Path | None, fixture_context: Path | None, output: Path) -> 
                 if group and not reasons:
                     key = uuid4()
                     item = LyricClassificationBatchItem(
-                        opaque_key=key, lyric_document_id=future_document
+                        opaque_key=key,
+                        lyric_document_id=future_document,
+                        canonical_track_id=UUID(str(row["document_track_id"])),
+                        lyrics_hash=derivative.derivative_sha256,
                     )
                     candidate = ClassificationCandidate(
                         future_document,

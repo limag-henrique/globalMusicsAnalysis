@@ -27,6 +27,7 @@ from chart_observatory.lyrics.quota_acquisition import (
     PacedHTTP,
     identity,
     recovery_cache_sources,
+    shared_provider_scheduler_path,
 )
 from chart_observatory.lyrics.quota_discovery import audit_saved_result, recover_with_fallback
 from chart_observatory.lyrics.quota_staging import persist_lyric_staging
@@ -360,8 +361,7 @@ def main():
                 cache_sources=recovery_cache_sources(
                     ROOT, ROOT / "data/derived/lyrics/global-20261108/http-cache"
                 ),
-                cooldown_path=ROOT
-                / "data/derived/lyrics/quota-20261030/http-cache/provider-cooldowns.sqlite",
+                cooldown_path=shared_provider_scheduler_path(),
             )
 
             def acquire(payload):

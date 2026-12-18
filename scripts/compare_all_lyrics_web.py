@@ -17,7 +17,10 @@ from import_all_quota_lyrics import BASE, run_job
 from sqlalchemy import create_engine, select, text
 
 from chart_observatory.config import Settings
-from chart_observatory.lyrics.quota_acquisition import PacedHTTP
+from chart_observatory.lyrics.quota_acquisition import (
+    PacedHTTP,
+    shared_provider_scheduler_path,
+)
 from chart_observatory.lyrics.quota_staging import blobs, candidates, runs
 from chart_observatory.lyrics.web_comparison import compare_lrclib, reuse_recent_web_responses
 from chart_observatory.runtime_status import publish_status
@@ -202,7 +205,7 @@ def run(state, args):
     deadline = datetime.fromisoformat(config["ends_at"])
     proposals = state / "proposals"
     proposals.mkdir(exist_ok=True)
-    cooldowns = ROOT / "data/derived/lyrics/quota-20261030/http-cache/provider-cooldowns.sqlite"
+    cooldowns = shared_provider_scheduler_path()
     counts = Counter(json.loads(r)["status"] for (r,) in db.execute("SELECT result FROM results"))
     proposal_count = db.execute(
         "SELECT count(*) FROM results WHERE json_extract(result,'$.proposal_file') IS NOT NULL"

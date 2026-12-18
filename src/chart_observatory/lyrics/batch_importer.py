@@ -190,7 +190,12 @@ class BatchImporter:
             return
         response = payload.get("response")
         if not isinstance(response, dict):
-            self._record_validation_error(run, item, summary, "batch_malformed_response")
+            error = (
+                "batch_request_echo_only"
+                if payload.keys() == {"key", "request"}
+                else "batch_malformed_response"
+            )
+            self._record_validation_error(run, item, summary, error)
             return
         usage = _usage_from_response(response)
         if usage is None:

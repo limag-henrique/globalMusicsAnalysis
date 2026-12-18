@@ -31,6 +31,7 @@ from chart_observatory.lyrics.batch_contract import (
 from chart_observatory.lyrics.batch_importer import BatchImporter, BatchImportSummary
 from chart_observatory.lyrics.batch_jsonl import (
     BatchExportItem,
+    BatchJsonlError,
     PilotUsage,
     build_batch_request,
     canonical_request_sha256,
@@ -46,8 +47,10 @@ from chart_observatory.lyrics.batch_quality import (
 from chart_observatory.lyrics.batch_repository import BatchRepository
 from chart_observatory.lyrics.batch_storage import BatchStorageAdapter, StoredObject
 from chart_observatory.lyrics.batch_vertex import (
+    BatchSubmissionUnknown,
     VertexBatchAdapter,
     VertexBatchJob,
+    _issue_verified_batch_dispatch,
     assert_adc_only_environment,
 )
 from chart_observatory.lyrics.classification import (
@@ -65,7 +68,13 @@ from chart_observatory.lyrics.classification_queue import (
     classification_queue_lock,
     require_candidate_eligibility,
 )
-from chart_observatory.lyrics.gemini_pipeline import build_lyrics_generation_config
+from chart_observatory.lyrics.evaluation_cap import (
+    MAX_UNIQUE_VERTEX_EVALUATIONS,
+    EvaluationCapExceeded,
+    issue_evaluation_reservation_receipt,
+    reserve_evaluation_candidates,
+)
+from chart_observatory.lyrics.gemini_pipeline import build_lyrics_batch_generation_config
 from chart_observatory.lyrics.revision_budget import (
     REVISION_PROMPT_VERSIONS,
     RevisionBudgetPolicy,
@@ -247,7 +256,7 @@ def _verified_partial_commitment(
     input_bound = Decimal(run.conservative_cost_usd) - run.request_count * output_unit
     if input_bound < 0:
         return None
-    config = build_lyrics_generation_config(run.model_id, run.thinking_level, 1024)
+    config = build_lyrics_batch_generation_config(run.model_id, run.thinking_level, 1024)
     rows = session.execute(
         select(LyricClassificationBatchItem, LyricDocument, LyricClassificationSnapshot)
         .join(LyricDocument, LyricDocument.id == LyricClassificationBatchItem.lyric_document_id)
@@ -336,9 +345,19 @@ class BatchClassificationService:
         cost_guard: Callable[..., Decimal] | None = None,
         include_identity_holds: bool = False,
         revision_phase: Literal["historical", "2026"] = "historical",
+        max_unique_evaluations: int = MAX_UNIQUE_VERTEX_EVALUATIONS,
     ) -> None:
+        if (
+            type(max_unique_evaluations) is not int
+            or not 1 <= max_unique_evaluations <= MAX_UNIQUE_VERTEX_EVALUATIONS
+        ):
+            raise ValueError(
+                "max_unique_evaluations must be between 1 and "
+                f"{MAX_UNIQUE_VERTEX_EVALUATIONS}"
+            )
         self._session = session
         self._settings = settings
+        self._max_unique_evaluations = max_unique_evaluations
         self._storage = storage
         self._vertex = vertex
         self._token_counter = token_counter
@@ -349,7 +368,9 @@ class BatchClassificationService:
         if self._temporary_root.resolve().drive != project_root.drive:
             raise ValueError("Batch temporary files must remain on the project drive D:")
         self._temporary_root.mkdir(parents=True, exist_ok=True)
-        self._repository = BatchRepository(session)
+        self._repository = BatchRepository(
+            session, max_unique_evaluations=max_unique_evaluations
+        )
         self._cost_guard = cost_guard or self._default_cost_guard
         self._include_identity_holds = include_identity_holds
         if revision_phase not in {"historical", "2026"}:
@@ -383,9 +404,10 @@ class BatchClassificationService:
             "lyric_classification_batch_runs",
             "lyric_classification_batch_items",
             "lyric_classification_snapshots",
+            "lyric_vertex_evaluation_reservations",
         }
         if not required <= tables:
-            raise RuntimeError("batch database migration 0015 is not applied")
+            raise RuntimeError("batch database migration 0016 is not applied")
         with classification_queue_lock(self._session):
             pass
         project_number = self._project_number_resolver(project_id)
@@ -425,11 +447,19 @@ class BatchClassificationService:
         BatchImporter(self._session, self._rate_card()).assert_canary_contract(canary.id)
         return self._prepare(BatchRunKind.PILOT, total_size - 1, max_cost_usd)
 
-    def prepare_main(self, max_cost_usd: Decimal, limit: int = 190_000) -> list[BatchPreparation]:
+    def prepare_main(
+        self,
+        max_cost_usd: Decimal,
+        limit: int | None = None,
+    ) -> list[BatchPreparation]:
+        limit = self._max_unique_evaluations if limit is None else limit
+        if type(limit) is not int or not 1 <= limit <= self._max_unique_evaluations:
+            raise ValueError(
+                "main limit must be between 1 and "
+                f"{self._max_unique_evaluations} unique Vertex evaluations"
+            )
         if self._accepted_pilot() is None:
             raise PilotNotAccepted("the 100-item pilot has not been durably accepted")
-        if not 1 <= limit <= 190_000:
-            raise ValueError("main limit must be between 1 and 190000")
         return self._prepare(BatchRunKind.MAIN, limit, max_cost_usd)
 
     def prepare_retry_errors(
@@ -451,8 +481,26 @@ class BatchClassificationService:
 
     def submit(self, run_id: UUID, max_cost_usd: Decimal) -> VertexBatchJob:
         run = self._repository.get_run(run_id)
+        if run.job_error_code in {
+            "batch_submission_attempted",
+            "batch_submission_unknown",
+        }:
+            reconciled = self._vertex.reconcile(run)
+            if reconciled is None:
+                raise BatchSubmissionUnknown(
+                    "a prior submission attempt is durably recorded; no matching job was "
+                    "found, so automatic retry is blocked"
+                )
+            run.provider_job_name = reconciled.name
+            run.state = reconciled.state.value
+            run.submitted_at = run.submitted_at or datetime.now(UTC)
+            run.job_error_code = None
+            run.job_error_message = reconciled.provider_error
+            self._repository.mark_items(run.id, "submitted")
+            self._session.commit()
+            return reconciled
         if run.state == BatchRunState.SUBMITTED.value and run.provider_job_name:
-            return self._vertex.get(run.provider_job_name)
+            return self._vertex.get_for_run(run)
         if run.state != BatchRunState.UPLOADED.value:
             raise RuntimeError("only an uploaded run can be submitted")
         if run.conservative_cost_usd is None:
@@ -470,9 +518,85 @@ class BatchClassificationService:
             max_cost_usd,
             exclude_run_id=run.id,
         )
-        self._validate_run_eligibility(run)
-        self._storage.verify(self._stored_source(run))
-        job = self._vertex.submit(run)
+        with classification_queue_lock(self._session):
+            self._session.refresh(run)
+            if run.job_error_code in {
+                "batch_submission_attempted",
+                "batch_submission_unknown",
+            }:
+                raise BatchSubmissionUnknown(
+                    "another submitter recorded an attempt; reconcile before retrying"
+                )
+            if run.state != BatchRunState.UPLOADED.value:
+                raise RuntimeError("only an uploaded run can be submitted")
+            recording_rows = tuple(
+                self._session.execute(
+                    select(
+                        LyricClassificationBatchItem.canonical_track_id,
+                        LyricClassificationBatchItem.lyrics_hash,
+                    )
+                    .where(LyricClassificationBatchItem.batch_run_id == run.id)
+                    .order_by(LyricClassificationBatchItem.line_number)
+                )
+            )
+            recording_ids = tuple(recording_id for recording_id, _ in recording_rows)
+            if len(recording_ids) != run.request_count:
+                raise ClassificationEligibilityError("batch_item_count_changed")
+            if len(set(recording_ids)) != len(recording_ids):
+                raise ValueError("batch contains duplicate canonical recordings")
+            selection = reserve_evaluation_candidates(
+                self._session,
+                recording_ids,
+                recording_id=lambda recording_id: recording_id,
+                requested_limit=run.request_count,
+                source_kind="batch_submit",
+                max_evaluations=self._max_unique_evaluations,
+            )
+            if selection.skipped_due_to_cap or len(selection.candidates) != len(recording_ids):
+                self._session.rollback()
+                raise EvaluationCapExceeded(
+                    reserved_count=selection.reserved_count,
+                    maximum=self._max_unique_evaluations,
+                )
+            self._session.commit()
+            self._validate_run_eligibility(run)
+            stored_source = self._stored_source(run)
+            self._storage.verify(stored_source)
+            dispatch_authorization = _issue_verified_batch_dispatch(
+                run,
+                verified_source=stored_source,
+                recording_text_hashes=dict(recording_rows),
+            )
+            reservation_receipt = issue_evaluation_reservation_receipt(
+                self._session,
+                recording_text_hashes=dict(recording_rows),
+                source_kind="batch_submit",
+                subject_id=str(run.id),
+                reservation_selection=selection,
+                artifact_uri=run.source_uri,
+                artifact_sha256=stored_source.sha256,
+            )
+            run.job_error_code = "batch_submission_attempted"
+            run.job_error_message = (
+                "provider submission may have started; reconcile before retrying"
+            )
+            self._session.commit()
+        try:
+            job = self._vertex.submit(
+                run,
+                reservation_receipt=reservation_receipt,
+                dispatch_authorization=dispatch_authorization,
+            )
+        except Exception as exc:
+            run.job_error_code = "batch_submission_unknown"
+            run.job_error_message = (
+                "provider submission outcome requires reconciliation "
+                f"({type(exc).__name__}); automatic retry is blocked"
+            )
+            self._session.commit()
+            raise
+        run.job_error_code = None
+        run.job_error_message = job.provider_error
         run.provider_job_name = job.name
         run.state = job.state.value
         run.submitted_at = datetime.now(UTC)
@@ -484,7 +608,7 @@ class BatchClassificationService:
         run = self._repository.get_run(run_id)
         if not run.provider_job_name:
             raise RuntimeError("run has not been submitted")
-        job = self._vertex.get(run.provider_job_name)
+        job = self._vertex.get_for_run(run)
         run.state = job.state.value
         run.provider_successful_count = job.successful_count
         run.provider_failed_count = job.failed_count
@@ -717,6 +841,17 @@ class BatchClassificationService:
                         self._validate_run_eligibility(shard_run)
                         stored = self._storage.upload(artifact.path, object_name)
                         uploaded_objects.append(stored)
+                        # The writer's digest covers the validated UUID/request rows whose
+                        # request hashes were just persisted by opaque key. Bind that local
+                        # proof to the uploaded object's immutable generation here, avoiding
+                        # a full GCS download at every later dispatch.
+                        if (
+                            stored.sha256 != artifact.sha256
+                            or stored.byte_count != artifact.byte_count
+                        ):
+                            raise BatchJsonlError(
+                                "uploaded object differs from the validated JSONL artifact"
+                            )
                         shard_run.source_uri = stored.uri
                         shard_run.source_generation = stored.generation
                         shard_run.source_sha256 = stored.sha256
@@ -776,7 +911,9 @@ class BatchClassificationService:
             .order_by(LyricClassificationBatchItem.line_number)
             .execution_options(yield_per=100, populate_existing=True)
         )
-        config = build_lyrics_generation_config("gemini-3.8-flash", "LOW", BATCH_MAX_OUTPUT_TOKENS)
+        config = build_lyrics_batch_generation_config(
+            "gemini-3.8-flash", "LOW", BATCH_MAX_OUTPUT_TOKENS
+        )
         gate = ClassificationGate.load()
         for item, document in rows:
             if document is None:

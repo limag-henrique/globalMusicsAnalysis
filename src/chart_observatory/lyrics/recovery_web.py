@@ -26,16 +26,29 @@ from chart_observatory.lyrics.text_quality import prepare_lyric_derivative
 MIN_FREE_CACHE_BYTES = 1024 ** 3
 
 
+class RecoveryNetworkRequestDeferred(RuntimeError):
+    """Raised when a guarded recovery client declines a send before transport."""
+
+
 class CachedRecoveryHTTP:
     """Serialize starts per domain; retain successful raw responses for replay."""
 
     def __init__(
-        self, cache: Path, client: httpx.Client, interval: float = 0.3, *, attempts: int = 3
+        self,
+        cache: Path,
+        client: httpx.Client,
+        interval: float = 0.3,
+        *,
+        attempts: int = 3,
+        follow_redirects: bool = True,
     ):
         if attempts < 1:
             raise ValueError("HTTP attempts must be positive")
+        if not isinstance(follow_redirects, bool):
+            raise ValueError("follow_redirects must be a boolean")
         self.attempts = attempts
         self.cache, self.client, self.interval = cache, client, interval
+        self.follow_redirects = follow_redirects
         self.cache.mkdir(parents=True, exist_ok=True)
         self._guard = threading.Lock()
         self._locks: dict[str, threading.Lock] = {}
@@ -46,6 +59,9 @@ class CachedRecoveryHTTP:
 
     def start_trace(self) -> None:
         self._local.trace = []
+
+    def _before_network_send(self, request: httpx.Request) -> None:
+        """Hook for subclasses that must authorize a real transport attempt."""
 
     @property
     def trace(self) -> list[dict[str, Any]]:
@@ -99,7 +115,10 @@ class CachedRecoveryHTTP:
                             elapsed = time.monotonic() - self._last.get(domain, 0)
                             time.sleep(max(0, self.interval - elapsed))
                             self._last[domain] = time.monotonic()
-                        response = self.client.send(request, follow_redirects=True)
+                        self._before_network_send(request)
+                        response = self.client.send(
+                            request, follow_redirects=self.follow_redirects
+                        )
                 except httpx.HTTPError:
                     if attempt == self.attempts - 1:
                         self.trace.append({"url": str(request.url), "status": None})

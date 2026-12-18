@@ -1,0 +1,13 @@
+{
+  "schema_version": "apple-music-annual-gap-source-plan-v1",
+  "series": [
+    {
+      "series_id": "APPLE_MUSIC_TOP_SONGS_KZ_2021",
+      "market_code": "KZ",
+      "market_name": "Kazakhstan",
+      "period_year": 2021,
+      "expected_depth": 100,
+      "url": "https://music.apple.com/us/playlist/top-songs-of-2021-kazakhstan/pl.3e5b75bae4824168b50df5779831d675"
+    }
+  ]
+}

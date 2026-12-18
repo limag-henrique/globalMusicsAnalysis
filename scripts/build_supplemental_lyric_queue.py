@@ -6,7 +6,7 @@ import json
 import re
 import sqlite3
 from collections import Counter, defaultdict
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 _WS_RE = re.compile(r"\s+")
@@ -47,7 +47,12 @@ def main(argv=None):
         default=Path("data/runtime/priority-full-verification-20261117-13-canonical-live-current-code/decisions.jsonl"),
     )
     parser.add_argument("--strict-audit-version", default="v13")
-    parser.add_argument("--exclude-processed-db", type=Path)
+    parser.add_argument("--exclude-processed-db", type=Path, action="append", default=[])
+    parser.add_argument(
+        "--retry-rate-limited-after-hours",
+        type=int,
+        help="Requeue only latest unavailable/access_failed_rate_limited rows older than this many hours",
+    )
     parser.add_argument("--native-match-only", action="store_true")
     parser.add_argument(
         "--output-dir",
@@ -61,9 +66,53 @@ def main(argv=None):
     )):
         raise ValueError("queue outputs already exist; use a new versioned directory")
     processed = set()
-    if args.exclude_processed_db:
-        with sqlite3.connect(args.exclude_processed_db.resolve().as_uri() + "?mode=ro", uri=True) as db:
-            processed = {row[0] for row in db.execute("SELECT song_id FROM supplemental_lyrics")}
+    retry_due = set()
+    retry_cutoff = None
+    for processed_db in args.exclude_processed_db:
+        with sqlite3.connect(processed_db.resolve().as_uri() + "?mode=ro", uri=True) as db:
+            if args.retry_rate_limited_after_hours is None:
+                processed.update(row[0] for row in db.execute("SELECT song_id FROM supplemental_lyrics"))
+
+    if args.retry_rate_limited_after_hours is not None:
+        if args.retry_rate_limited_after_hours < 1:
+            raise ValueError("retry delay must be at least one hour")
+        latest = {}
+        conflicted = set()
+        for processed_db in args.exclude_processed_db:
+            with sqlite3.connect(processed_db.resolve().as_uri() + "?mode=ro", uri=True) as db:
+                columns = {row[1] for row in db.execute("PRAGMA table_info(supplemental_lyrics)")}
+                required = {"song_id", "validation_status", "failure_category", "updated_at_utc"}
+                if not required <= columns:
+                    raise ValueError(
+                        f"processed database lacks retry scheduling fields: {processed_db}"
+                    )
+                for song_id, status, failure, updated in db.execute(
+                    "SELECT song_id,validation_status,failure_category,updated_at_utc "
+                    "FROM supplemental_lyrics"
+                ):
+                    value = (status, failure, updated)
+                    previous = latest.get(song_id)
+                    if previous is None or (updated or "") > (previous[2] or ""):
+                        latest[song_id] = value
+                        conflicted.discard(song_id)
+                    elif updated == previous[2] and value != previous:
+                        conflicted.add(song_id)
+        now = datetime.now(UTC)
+        retry_cutoff = now - timedelta(hours=args.retry_rate_limited_after_hours)
+        for song_id, (status, failure, updated) in latest.items():
+            if song_id in conflicted or status != "unavailable" or failure != "access_failed_rate_limited":
+                continue
+            if not isinstance(updated, str):
+                continue
+            try:
+                attempted_at = datetime.fromisoformat(updated.replace("Z", "+00:00"))
+                if attempted_at.tzinfo is None:
+                    attempted_at = attempted_at.replace(tzinfo=UTC)
+            except ValueError:
+                continue
+            if attempted_at <= retry_cutoff:
+                retry_due.add(song_id)
+        processed = set(latest) - retry_due
 
     audit_sha = hashlib.sha256(args.strict_audit.read_bytes()).hexdigest()
     strict_map = {}
@@ -200,6 +249,11 @@ def main(argv=None):
         "total_supplemental_songs": len(queue_rows),
         "total_provider_identity_keys": total_provider_identity_keys,
         "excluded_processed": total_provider_identity_keys - len(queue_rows),
+        "excluded_processed_db_paths": [str(path.resolve()) for path in args.exclude_processed_db],
+        "retry_rate_limited_after_hours": args.retry_rate_limited_after_hours,
+        "retry_cutoff_utc": retry_cutoff.isoformat(timespec="seconds") if retry_cutoff else None,
+        "retry_due_processed": len(retry_due),
+        "processed_database_id_count": len(processed) + len(retry_due),
         "native_match_only": args.native_match_only,
         "status_counts": dict(status_counts),
         "queue_path": str(q_path),

@@ -25,6 +25,7 @@ from chart_observatory.lyrics.quota_acquisition import (  # noqa: E402
     PacedHTTP,
     identities_compatible,
     lrclib_text,
+    shared_provider_scheduler_path,
 )
 from chart_observatory.lyrics.quota_discovery import (  # noqa: E402
     match_lrclib_credit_binding,
@@ -273,6 +274,7 @@ def main() -> None:
             cache,
             client,
             cache_sources=args.cache_source,
+            cooldown_path=shared_provider_scheduler_path(),
             interval=args.interval,
         )
         for index, provider_id in enumerate(sorted(targets), start=1):

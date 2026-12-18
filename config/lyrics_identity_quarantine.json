@@ -15010,6 +15010,222 @@
       "review_method": "local_length_triage_v1",
       "corrected_document_id": null,
       "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "3aab036f-5346-5930-b1e8-988a489a77e5",
+      "canonical_track_id": "bf3ddb59-c6ae-5fe5-a714-86a007f44fcb",
+      "title": "Answer : Love Myself",
+      "artist": "BTS",
+      "source": "GENIUS",
+      "lyrics_hash": "b82a89fa32ea41d278292749c7061533129a74126d6c632ca927c07a7c9cea2f",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 72577 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "11665aeb-98ac-52f9-87d7-a3694a2b4232",
+      "canonical_track_id": "23b60c00-4a81-548d-a3cf-df7876f34044",
+      "title": "Danzau",
+      "artist": "Ozuna",
+      "source": "GENIUS",
+      "lyrics_hash": "f0f642f7ed29659c409d716805fa496706b25ee1639b9b138606e8e615911efb",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 63174 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "b8ff5ae0-0db8-5832-8287-29960d6a61c4",
+      "canonical_track_id": "49d79867-a28e-5ad5-9269-32f89319b926",
+      "title": "Culpable",
+      "artist": "Ala Jaza",
+      "source": "LETRAS",
+      "lyrics_hash": "b8cd7396ead76478d68bc33c687ec57ba71963032f58aa23e8a8685a15bdeace",
+      "decision": "confirmed_mismatch",
+      "reason": "A avaliacao humana identificou texto de outra musica.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 74398 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "1aa14810-4c53-560a-a226-eeb19fb4c211",
+      "canonical_track_id": "b4557e2c-dff2-5cc4-8372-b54c0a2d2372",
+      "title": "Nena Maldición (feat. Lenny Tavárez)",
+      "artist": "Paulo Londra",
+      "source": "GENIUS",
+      "lyrics_hash": "4022ba49d2583de726301eb3b5cc2dbb39e4722c3520a2c1bc8c7ac150a3ad7e",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 47259 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "b6cf0cb7-07ae-5e78-bed5-a0958ed9d80b",
+      "canonical_track_id": "6d791d55-0821-529a-8234-1511db651cb2",
+      "title": "ily (i love you baby) (feat. Emilee)",
+      "artist": "Surf Mesa",
+      "source": "GENIUS",
+      "lyrics_hash": "5329430e6299fe8081c60fde54e17a9e674efd4972d71cbe03afc648c7fe493a",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 88244 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "78d5160c-4d77-56a4-80c0-0534a56feafa",
+      "canonical_track_id": "9410cfe5-9a36-5dd1-a4a6-2fff24a31fe1",
+      "title": "Only Angel",
+      "artist": "Harry Styles",
+      "source": "GENIUS",
+      "lyrics_hash": "ca11fdaa81bcdb8b7d9acb9f13c07462778a23186d76411be4cdaca8ccfb27ed",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 80601 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "01786272-2ba7-51db-97c4-74e39234c6f0",
+      "canonical_track_id": "9d6233bf-c4ce-5a76-9db1-e11e439ff8eb",
+      "title": "Pandemia",
+      "artist": "Mc Kevin",
+      "source": "GENIUS",
+      "lyrics_hash": "3c478d2cce72bcf05b92c7fe5e1fb08ccb47b6916e116b20061a5648d8b2cdf1",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 82083 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "ed16368e-5e1e-55e7-bf91-a1f26e2bd531",
+      "canonical_track_id": "670f9c22-dc4f-5fea-bddb-caee6b8b548c",
+      "title": "Serenata cruel",
+      "artist": "Villa Cariño",
+      "source": "GENIUS",
+      "lyrics_hash": "9d15b34e906cad7c5e2420223430c464dc0ee65f0c84bc91e582c7f71bdd2951",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 27652 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "e7b562eb-feb0-527f-8088-975e490c0dda",
+      "canonical_track_id": "0cc72e71-d479-5167-8f61-126d4963b504",
+      "title": "Solita",
+      "artist": "Ozuna, Mambo Kingz, DJ Luian, Bad Bunny, Wisin, Almighty",
+      "source": "GENIUS",
+      "lyrics_hash": "79401ceb07a2778a4f29d837d7a7596d6ae8562ea9eac88f8484258d5d258c48",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 105161 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "c29288bd-8283-5b9d-adb5-34817cd49713",
+      "canonical_track_id": "b3c289e0-6f3b-513f-8abc-089d2bb32f5a",
+      "title": "Hawái",
+      "artist": "Maluma",
+      "source": "GENIUS",
+      "lyrics_hash": "759cb33830228144de800625ed548089c36e85c3fa83b17547bdeaf61b3221ae",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 39552 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "374eb788-30d6-5576-96cf-019488a48e3b",
+      "canonical_track_id": "9ec7f4d8-6ab6-5baa-97d3-5668ed41b576",
+      "title": "Me Gustas Natural",
+      "artist": "Eladio Carrion, Rels B",
+      "source": "GENIUS",
+      "lyrics_hash": "331d628c47f71733c41d9cc8cdb0c5b8446483340d277db14a055c789db5f397",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 32691 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
+    },
+    {
+      "lyric_document_id": "ed67f797-9638-527e-9141-985fc1189a91",
+      "canonical_track_id": "ead22c55-d7bf-5e57-9675-7cf5db83705c",
+      "title": "AM Remix",
+      "artist": "Nio Garcia, J Balvin, Bad Bunny",
+      "source": "GENIUS",
+      "lyrics_hash": "d51dd7dca34c731214143b654de292e28ff91f7bce71d518d9f8fc1a64781314",
+      "decision": "insufficient_text",
+      "reason": "A avaliacao humana apontou texto incompleto ou resumido.",
+      "evidence": [
+        "Exportacao de avaliacoes humanas comparadas com IA, 25/11/2026; correspondencia exata por ID Spotify, documento e SHA-256.",
+        "O SHA-256 coincide com o original_lyrics na linha 1813 do arquivo intermediario anterior a gravacao, e com o corpo lido do PostgreSQL."
+      ],
+      "reviewed_on": "2026-11-26",
+      "review_method": "human_review_exact_document_and_hash_v1",
+      "corrected_document_id": null,
+      "replacement_snapshot_id": null
     }
   ]
 }

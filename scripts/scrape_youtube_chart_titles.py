@@ -117,8 +117,8 @@ def country_code(name):
     return ALIASES[name] if name in ALIASES else pycountry.countries.lookup(name).alpha_2
 
 
-def save_capture(document, output):
-    document = validate_snapshot(document)
+def save_capture(document, output, *, historical_window=True):
+    document = validate_snapshot(document, historical_window=historical_window)
     compact = json.dumps(
         {k: v for k, v in document.items() if k != "observed_country_code"},
         ensure_ascii=False,

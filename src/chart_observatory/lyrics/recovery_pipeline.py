@@ -36,6 +36,7 @@ from chart_observatory.lyrics.quota_acquisition import (
     identity,
     match_genius_identity,
     recovery_cache_sources,
+    shared_provider_scheduler_path,
 )
 from chart_observatory.lyrics.quota_discovery import (
     audit_saved_result,
@@ -1308,9 +1309,7 @@ def run_bounded_live_recovery(
                 break
 
         deadline = datetime.now(UTC) + timedelta(seconds=max_seconds)
-        cooldown_path = (
-            root / "data/derived/lyrics/quota-20261030/http-cache/provider-cooldowns.sqlite"
-        )
+        cooldown_path = shared_provider_scheduler_path()
         root_res = Path(root).resolve()
         cache_sources = tuple(
             dict.fromkeys(

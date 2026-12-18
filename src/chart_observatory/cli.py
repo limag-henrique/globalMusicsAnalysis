@@ -108,6 +108,10 @@ from chart_observatory.sources.reports import (
     write_top_artist_list,
 )
 from chart_observatory.sources.youtube import YouTubeMarketDiscovery
+from chart_observatory.tracks.identity_staging import (
+    import_chartmetric_track_ids_export,
+    stage_catalog_uuid_bridges,
+)
 from chart_observatory.ui.classifications import JsonClassificationRepository
 from chart_observatory.ui.taxonomy import TAXONOMY_VERSION
 
@@ -126,6 +130,7 @@ sources_app = typer.Typer(help="Inspect and administer source inventories.")
 mgd_app = typer.Typer(help="Local MGD/MGD+ source.")
 kaggle_app = typer.Typer(help="Kaggle Spotify Charts source.")
 chartmetric_app = typer.Typer(help="Chartmetric authenticated source.")
+identity_app = typer.Typer(help="Offline, review-only identity staging.")
 promusica_app = typer.Typer(help="Pro-Música Brasil public source.")
 youtube_app = typer.Typer(help="YouTube Data API market discovery.")
 corpus_app = typer.Typer(help="Canonical corpus, eligibility, and scientific freeze operations.")
@@ -141,6 +146,7 @@ app.add_typer(sources_app, name="sources")
 sources_app.add_typer(mgd_app, name="mgd")
 sources_app.add_typer(kaggle_app, name="kaggle")
 sources_app.add_typer(chartmetric_app, name="chartmetric")
+sources_app.add_typer(identity_app, name="identity")
 sources_app.add_typer(promusica_app, name="promusica")
 sources_app.add_typer(youtube_app, name="youtube")
 app.add_typer(corpus_app, name="corpus")
@@ -1440,6 +1446,34 @@ def sources_kaggle_import(
 ) -> None:
     summary = KaggleSpotifyChartsSource(root).import_to(output, chart=chart, top_n=top_n)
     typer.echo(json.dumps(asdict(summary), default=str))
+
+
+@identity_app.command("stage-roster-uuid-bridges")
+def sources_identity_stage_roster_uuid_bridges(
+    roster: Path = typer.Option(
+        Path("data/runtime/recovery-run-20261124/coordinator/selected-membership-review-roster-v10.csv")
+    ),
+    catalog: Path = typer.Option(Path("data/runtime/mgd.sqlite3")),
+    output_dir: Path = typer.Option(
+        Path("data/runtime/recovery-run-20261125/coordinator/catalog-uuid-bridge-staging-20261125-01")
+    ),
+) -> None:
+    """Stage exact local catalog UUID links missing from the selected roster."""
+    result = stage_catalog_uuid_bridges(roster, catalog, output_dir)
+    typer.echo(json.dumps(result, ensure_ascii=False, sort_keys=True))
+
+
+@chartmetric_app.command("import-track-ids-export")
+def sources_chartmetric_import_track_ids_export(
+    input_path: Path = typer.Option(..., exists=True, dir_okay=False),
+    roster: Path = typer.Option(
+        Path("data/runtime/recovery-run-20261124/coordinator/selected-membership-review-roster-v10.csv")
+    ),
+    output_root: Path = typer.Option(Path("data/runtime/chartmetric-identity-staging")),
+) -> None:
+    """Import an already-authorized Chartmetric track-ID JSON export offline."""
+    result = import_chartmetric_track_ids_export(input_path, roster, output_root)
+    typer.echo(json.dumps(result, ensure_ascii=False, sort_keys=True))
 
 
 @chartmetric_app.command("auth-test")

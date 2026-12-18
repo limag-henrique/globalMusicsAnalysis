@@ -1,9 +1,11 @@
 """Conservative full-container retrieval and content-addressed candidate storage."""
 
 import base64
+import errno
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import sqlite3
@@ -15,13 +17,16 @@ from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlparse
+from uuid import uuid4
 
 import httpx
 from bs4 import BeautifulSoup
 
-from chart_observatory.lyrics.genius_client import _slugify
+from chart_observatory.lyrics.genius_client import _slugify, genius_lyric_container_text
 from chart_observatory.lyrics.letras_client import _slugify_letras
-from chart_observatory.lyrics.recovery_web import CachedRecoveryHTTP
+from chart_observatory.lyrics.recovery_web import (
+    CachedRecoveryHTTP,
+)
 from chart_observatory.lyrics.revision_protocol import NORMALIZATION_VERSION, normalize_text
 from chart_observatory.lyrics.text_quality import (
     has_partial_lyrics_notice,
@@ -31,8 +36,28 @@ from chart_observatory.lyrics.text_quality import (
     recording_duration_mismatch,
 )
 
-
 _SEMITIC_OPTIONAL_MARKS = re.compile(r"[\u064b-\u065f\u0670\u0640\u0591-\u05c7]")
+_PROVIDER_LOCAL_LOCKS: dict[tuple[str, str], threading.Lock] = {}
+_PROVIDER_LOCAL_LOCKS_GUARD = threading.Lock()
+
+
+def shared_provider_scheduler_path() -> Path:
+    """Return the per-user scheduler path shared by project roots and scratch copies."""
+
+    configured = os.environ.get("CHART_OBSERVATORY_PROVIDER_SCHEDULER_PATH")
+    if configured:
+        path = Path(configured).expanduser()
+        if not path.is_absolute():
+            raise ValueError("CHART_OBSERVATORY_PROVIDER_SCHEDULER_PATH must be absolute")
+        return path.resolve()
+    if os.name == "nt":
+        base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
+    else:
+        base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
+    path = base / "ChartObservatory" / "lyric-provider-scheduler.sqlite"
+    if not path.is_absolute():
+        raise ValueError("default provider scheduler directory must be absolute")
+    return path.resolve()
 
 _VERSION_OR_TRANSLATION_QUALIFIER = re.compile(
     r"\b(?:live|ao\s+vivo|remix|mix|remaster(?:ed)?|radio\s+edit|edit|version|ver\.?|"
@@ -480,11 +505,21 @@ class PacedHTTP(CachedRecoveryHTTP):
         search_cache_max_age_seconds=None,
         cooldown_path=None,
         interval=0.5,
+        follow_redirects=True,
     ):
         # The scheduler owns provider retries and observes the complete Retry-After.
         if interval <= 0:
             raise ValueError("request interval must be positive")
-        super().__init__(cache, client, interval=interval, attempts=1)
+        configured_cooldown_path = Path(cooldown_path).expanduser() if cooldown_path else None
+        if configured_cooldown_path is not None and not configured_cooldown_path.is_absolute():
+            raise ValueError("cooldown_path must be absolute when provided")
+        super().__init__(
+            cache,
+            client,
+            interval=interval,
+            attempts=1,
+            follow_redirects=follow_redirects,
+        )
         self.cache_sources = tuple(Path(path) for path in cache_sources if Path(path).is_dir())
         if search_cache_max_age_seconds is not None and search_cache_max_age_seconds <= 0:
             raise ValueError("search cache age must be positive")
@@ -492,14 +527,31 @@ class PacedHTTP(CachedRecoveryHTTP):
         self._reuse_guard = threading.Lock()
         self._blocked_until = {}
         self._negative = set()
-        self._domain_guard = threading.Lock()
+        self._domain_guard = threading.RLock()
         self._cooldown_path = (
-            Path(cooldown_path) if cooldown_path else self.cache / "provider-cooldowns.sqlite"
+            configured_cooldown_path.resolve()
+            if configured_cooldown_path is not None
+            else (self.cache / "provider-cooldowns.sqlite").resolve()
+        )
+        self._cooldown_path.parent.mkdir(parents=True, exist_ok=True)
+        timeout = getattr(self.client, "timeout", None)
+        read_timeout = getattr(timeout, "read", None)
+        self._lease_seconds = max(
+            60.0,
+            (float(read_timeout) + 30.0) if isinstance(read_timeout, (int, float)) else 120.0,
         )
         with closing(sqlite3.connect(self._cooldown_path)) as db, db:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS provider_cooldowns("
                 "domain TEXT PRIMARY KEY,until_epoch REAL NOT NULL)"
+            )
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS provider_request_schedule("
+                "domain TEXT PRIMARY KEY,next_allowed_epoch REAL NOT NULL)"
+            )
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS provider_request_leases("
+                "lease_id TEXT PRIMARY KEY,domain TEXT NOT NULL,expires_epoch REAL NOT NULL)"
             )
             now, monotonic = time.time(), time.monotonic()
             for domain, until in db.execute("SELECT domain,until_epoch FROM provider_cooldowns"):
@@ -507,26 +559,193 @@ class PacedHTTP(CachedRecoveryHTTP):
                     raise ValueError("invalid persisted provider cooldown")
                 if until > now:
                     self._blocked_until[domain] = monotonic + (until - now)
+        self._active_request_locks = {}
+        self._active_request_locks_guard = threading.Lock()
 
     def search_retry_delay(self, domains=("lrclib.net", "genius.com")):
         """Wait only when all providers used by the worker are paused."""
         if not domains:
             raise ValueError("at least one provider is required")
-        now = time.monotonic()
-        with self._domain_guard:
-            return max(
-                0,
-                min(self._blocked_until.get(domain, 0) - now for domain in domains),
-            )
+        delays = self.provider_retry_delays()
+        return max(0, min(delays.get(domain, 0) for domain in domains))
 
     def provider_retry_delays(self):
-        now = time.monotonic()
+        now = time.time()
+        with closing(sqlite3.connect(self._cooldown_path, timeout=30)) as db:
+            rows = dict(db.execute("SELECT domain,until_epoch FROM provider_cooldowns"))
         with self._domain_guard:
-            return {
-                domain: round(until - now, 1)
-                for domain, until in self._blocked_until.items()
-                if until > now
-            }
+            for domain in set(self._blocked_until) | set(rows):
+                until = float(rows.get(domain, 0))
+                self._blocked_until[domain] = time.monotonic() + max(0, until - now)
+        return {domain: round(float(until) - now, 1)
+                for domain, until in rows.items() if float(until) > now}
+
+    def _refresh_persisted_pause(self, domain):
+        with closing(sqlite3.connect(self._cooldown_path, timeout=30)) as db:
+            row = db.execute(
+                "SELECT until_epoch FROM provider_cooldowns WHERE domain=?", (domain,)
+            ).fetchone()
+        until = float(row[0]) if row else 0.0
+        if not math.isfinite(until):
+            raise ValueError("invalid persisted provider cooldown")
+        with self._domain_guard:
+            self._blocked_until[domain] = time.monotonic() + max(0, until - time.time())
+        return until
+
+    def _lock_provider_domain(self, domain):
+        lock_key = (str(self._cooldown_path.resolve()), domain)
+        with _PROVIDER_LOCAL_LOCKS_GUARD:
+            local_lock = _PROVIDER_LOCAL_LOCKS.setdefault(lock_key, threading.Lock())
+        local_lock.acquire()
+        stream = None
+        try:
+            lock_directory = self._cooldown_path.with_name(self._cooldown_path.name + ".locks")
+            lock_directory.mkdir(parents=True, exist_ok=True)
+            lock_path = lock_directory / (hashlib.sha256(domain.encode()).hexdigest() + ".lock")
+            stream = lock_path.open("a+b")
+            if os.name == "nt":
+                import msvcrt
+
+                while True:
+                    stream.seek(0)
+                    try:
+                        msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+                        break
+                    except OSError as exc:
+                        busy_errors = {
+                            errno.EACCES,
+                            errno.EAGAIN,
+                            getattr(errno, "EDEADLK", -1),
+                            getattr(errno, "EDEADLOCK", -1),
+                        }
+                        if exc.errno not in busy_errors:
+                            raise
+                        time.sleep(0.1)
+            else:
+                import fcntl
+
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
+            return local_lock, stream
+        except BaseException:
+            if stream is not None:
+                stream.close()
+            local_lock.release()
+            raise
+
+    @staticmethod
+    def _unlock_provider_domain(lock):
+        local_lock, stream = lock
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+        finally:
+            stream.close()
+            local_lock.release()
+
+    def _reserve_request(self, domain):
+        """Observe pauses and hold a crash-released per-domain OS lock for the request."""
+
+        domain_lock = self._lock_provider_domain(domain)
+        transferred = False
+        try:
+            while True:
+                now = time.time()
+                with closing(sqlite3.connect(self._cooldown_path, timeout=30)) as db:
+                    db.execute("BEGIN IMMEDIATE")
+                    db.execute(
+                        "DELETE FROM provider_request_leases WHERE expires_epoch<=?", (now,)
+                    )
+                    pause = db.execute(
+                        "SELECT until_epoch FROM provider_cooldowns WHERE domain=?", (domain,)
+                    ).fetchone()
+                    if pause and float(pause[0]) > now:
+                        db.commit()
+                        self._refresh_persisted_pause(domain)
+                        return None
+                    scheduled = db.execute(
+                        "SELECT next_allowed_epoch FROM provider_request_schedule WHERE domain=?",
+                        (domain,),
+                    ).fetchone()
+                    active = db.execute(
+                        "SELECT COUNT(*), MIN(expires_epoch) "
+                        "FROM provider_request_leases WHERE domain=?",
+                        (domain,),
+                    ).fetchone()
+                    next_allowed = float(scheduled[0]) if scheduled else 0.0
+                    active_count = int(active[0])
+                    if active_count == 0 and next_allowed <= now:
+                        lease_id = uuid4().hex
+                        db.execute(
+                            "INSERT INTO provider_request_leases VALUES (?,?,?)",
+                            (lease_id, domain, now + self._lease_seconds),
+                        )
+                        db.execute(
+                            "INSERT INTO provider_request_schedule VALUES (?,?) "
+                            "ON CONFLICT(domain) DO UPDATE SET "
+                            "next_allowed_epoch=excluded.next_allowed_epoch",
+                            (domain, now + self.interval),
+                        )
+                        db.commit()
+                        try:
+                            pause_after_reservation = self._refresh_persisted_pause(domain)
+                        except Exception:
+                            with closing(sqlite3.connect(self._cooldown_path, timeout=30)) as cleanup, cleanup:
+                                cleanup.execute(
+                                    "DELETE FROM provider_request_leases WHERE lease_id=?",
+                                    (lease_id,),
+                                )
+                            raise
+                        if pause_after_reservation > time.time():
+                            with closing(sqlite3.connect(self._cooldown_path, timeout=30)) as cleanup, cleanup:
+                                cleanup.execute(
+                                    "DELETE FROM provider_request_leases WHERE lease_id=?",
+                                    (lease_id,),
+                                )
+                            return None
+                        with self._active_request_locks_guard:
+                            self._active_request_locks[lease_id] = domain_lock
+                        transferred = True
+                        return lease_id
+                    db.commit()
+                # Recheck SQLite after a short wait; a stale row from a process
+                # running older code can remain until its expiry, while the OS
+                # lock prevents updated callers from overlapping.
+                time.sleep(0.1)
+        finally:
+            if not transferred:
+                self._unlock_provider_domain(domain_lock)
+
+    def _release_request(self, lease_id):
+        try:
+            with closing(sqlite3.connect(self._cooldown_path, timeout=30)) as db, db:
+                db.execute("DELETE FROM provider_request_leases WHERE lease_id=?", (lease_id,))
+        finally:
+            with self._active_request_locks_guard:
+                domain_lock = self._active_request_locks.pop(lease_id, None)
+            if domain_lock is not None:
+                self._unlock_provider_domain(domain_lock)
+
+    def _extend_request_lease(self, lease_id):
+        expires = time.time() + self._lease_seconds
+        with closing(sqlite3.connect(self._cooldown_path, timeout=30)) as db, db:
+            cursor = db.execute(
+                "UPDATE provider_request_leases SET expires_epoch=? WHERE lease_id=?",
+                (expires, lease_id),
+            )
+        return cursor.rowcount == 1
+
+    def _maintain_request_lease(self, lease_id, stopped):
+        interval = max(0.01, self._lease_seconds / 3)
+        while not stopped.wait(interval):
+            if not self._extend_request_lease(lease_id):
+                return
 
     def _pause_domain(self, domain, response):
         duration = 900 if response.status_code in (401, 403, 429) else 60
@@ -541,10 +760,7 @@ class PacedHTTP(CachedRecoveryHTTP):
                 delay = (date - datetime.now(UTC)).total_seconds()
             except (ValueError, TypeError, OverflowError):
                 delay = 0
-        self._blocked_until[domain] = max(
-            self._blocked_until.get(domain, 0), time.monotonic() + max(duration, delay)
-        )
-        until_epoch = time.time() + self._blocked_until[domain] - time.monotonic()
+        until_epoch = time.time() + max(duration, delay)
         with closing(sqlite3.connect(self._cooldown_path)) as db, db:
             db.execute(
                 "INSERT INTO provider_cooldowns VALUES (?,?) "
@@ -552,6 +768,28 @@ class PacedHTTP(CachedRecoveryHTTP):
                 "MAX(provider_cooldowns.until_epoch,excluded.until_epoch)",
                 (domain, until_epoch),
             )
+        self._refresh_persisted_pause(domain)
+
+    def _block_azlyrics_challenge(self, domain, key, response):
+        """Keep the exact challenge bytes while exposing a blocked result to parsers."""
+        blocked = httpx.Response(
+            403,
+            headers=response.headers,
+            request=response.request or httpx.Request("GET", key),
+        )
+        with self._domain_guard:
+            self._pause_domain(domain, blocked)
+        event = self.trace[-1] if self.trace else None
+        if event is None or event.get("url") != key:
+            event = {"url": key}
+            self.trace.append(event)
+        event.update(
+            status=429,
+            http_status=response.status_code,
+            access_challenge=True,
+            block_reason="azlyrics_access_challenge",
+        )
+        return httpx.Response(429, request=response.request or httpx.Request("GET", key))
 
     def _borrowable(self, path, url):
         parsed = urlparse(url)
@@ -572,6 +810,70 @@ class PacedHTTP(CachedRecoveryHTTP):
         except (ValueError, TypeError, KeyError):
             return False
 
+    def replay_verified_cache_only(self, url, **kwargs):
+        """Replay a verified local response without consulting leases or transport."""
+        request = self.client.build_request("GET", url, **kwargs)
+        key = str(request.url)
+        domain = urlparse(key).netloc
+        cached_path = self.cache / f"{hashlib.sha256(key.encode()).hexdigest()}.json"
+        with self._reuse_guard:
+            if not cached_path.exists():
+                for directory in self.cache_sources:
+                    previous = directory / cached_path.name
+                    if previous.exists() and self._borrowable(previous, key):
+                        try:
+                            cached_path.hardlink_to(previous)
+                        except OSError:
+                            shutil.copy2(previous, cached_path)
+                        break
+        if not cached_path.exists():
+            return None
+        try:
+            cached = json.loads(cached_path.read_text(encoding="utf-8"))
+            raw = (
+                base64.b64decode(cached["body_base64"], validate=True)
+                if "body_base64" in cached
+                else cached["body"].encode("utf-8")
+            )
+            body_sha256 = hashlib.sha256(raw).hexdigest()
+            if body_sha256 != cached["body_sha256"]:
+                raise ValueError("cached response hash mismatch")
+            response = httpx.Response(
+                200,
+                content=raw,
+                headers={"content-type": cached.get("content_type") or "text/plain"},
+                request=httpx.Request("GET", cached.get("final_url", key)),
+            )
+            response.encoding = cached.get("encoding") or "utf-8"
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            self.trace.append(
+                dict(url=key, status=None, cache_path=str(cached_path), cache_integrity_error=True)
+            )
+            return None
+        event = dict(
+            url=key,
+            status=200,
+            cache_path=str(cached_path),
+            body_sha256=body_sha256,
+            cached=True,
+            raw_bytes_preserved=True,
+            global_circuit_replay=True,
+        )
+        if (
+            domain.endswith("azlyrics.com")
+            and "AZLyrics - request for access" in response.text[:2000]
+        ):
+            event.update(
+                status=429,
+                http_status=200,
+                access_challenge=True,
+                block_reason="azlyrics_access_challenge",
+            )
+            self.trace.append(event)
+            return httpx.Response(429, request=response.request)
+        self.trace.append(event)
+        return response
+
     def get(self, url, **kwargs):
         request = self.client.build_request("GET", url, **kwargs)
         domain, key = urlparse(str(request.url)).netloc, str(request.url)
@@ -586,11 +888,11 @@ class PacedHTTP(CachedRecoveryHTTP):
                         except OSError:
                             shutil.copy2(previous, cached_path)
                         break
+        paused_until = self._refresh_persisted_pause(domain)
         with self._domain_guard:
-            paused = self._blocked_until.get(domain, 0) > time.monotonic()
             if key in self._negative:
                 return httpx.Response(404, request=request)
-        if paused:
+        if paused_until > time.time():
             # A provider pause prevents network access, not local verified replay.
             try:
                 cached = json.loads(cached_path.read_text(encoding="utf-8"))
@@ -619,28 +921,58 @@ class PacedHTTP(CachedRecoveryHTTP):
                         provider_paused=True,
                     )
                 )
+                if (
+                    response.status_code == 200
+                    and domain.endswith("azlyrics.com")
+                    and "AZLyrics - request for access" in response.text[:2000]
+                ):
+                    return self._block_azlyrics_challenge(domain, key, response)
                 return response
             except (OSError, ValueError, KeyError, TypeError):
-                self.trace.append(dict(url=key, status=429, provider_paused=True))
+                self.trace.append(
+                    dict(
+                        url=key,
+                        status=429,
+                        provider_paused=True,
+                        cache_integrity_error=cached_path.exists(),
+                    )
+                )
                 return httpx.Response(429, request=request)
-        response = super().get(url, **kwargs)
-        azlyrics_challenge = (
-            response.status_code == 200
-            and domain.endswith("azlyrics.com")
-            and "AZLyrics - request for access" in response.text[:2000]
+        lease_id = self._reserve_request(domain)
+        if lease_id is None:
+            if cached_path.exists():
+                return self.get(url, **kwargs)
+            self.trace.append(dict(url=key, status=429, provider_paused=True))
+            return httpx.Response(429, request=request)
+        stop_renewal = threading.Event()
+        renewal_thread = threading.Thread(
+            target=self._maintain_request_lease,
+            args=(lease_id, stop_renewal),
+            daemon=True,
         )
-        with self._domain_guard:
+        renewal_thread.start()
+        try:
+            response = super().get(url, **kwargs)
+            azlyrics_challenge = (
+                response.status_code == 200
+                and domain.endswith("azlyrics.com")
+                and "AZLyrics - request for access" in response.text[:2000]
+            )
             if (
                 response.status_code in (202, 401, 403, 429, 500, 502, 503, 504)
-                or azlyrics_challenge
             ):
-                self._pause_domain(domain, response)
+                with self._domain_guard:
+                    self._pause_domain(domain, response)
             if response.status_code == 404:
-                self._negative.add(key)
-        if azlyrics_challenge:
-            cached_path.unlink(missing_ok=True)
-            return httpx.Response(429, request=request)
-        return response
+                with self._domain_guard:
+                    self._negative.add(key)
+            if azlyrics_challenge:
+                return self._block_azlyrics_challenge(domain, key, response)
+            return response
+        finally:
+            stop_renewal.set()
+            renewal_thread.join()
+            self._release_request(lease_id)
 
 
 def structured_identity(page, title, artist, allowed_artists=()):
@@ -907,7 +1239,8 @@ def extract_html(html, source, title, artist, allowed_artists=(), *, provider_so
         nodes = outer_lyric_containers(list(page.select(selectors[source])))
     if not nodes:
         return None
-    return "\n\n".join(html_lyric_text(node) for node in nodes).strip()
+    render = genius_lyric_container_text if source == "GENIUS" else html_lyric_text
+    return "\n\n".join(render(node) for node in nodes).strip()
 
 
 def candidate(text, source, **metadata):
