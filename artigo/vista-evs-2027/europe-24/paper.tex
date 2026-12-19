@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{124C53}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\folio}[1]{{\small\color{ink}\textsc{VISTA \& EVS \quad Tilburg \quad 13 May 2027}\hfill #1}\par\hrule\bigskip}
+\begin{document}
+\folio{Conference paper}
+{\LARGE\bfseries Different Songs, Shared Stories?\\[4pt]}
+{\Large Love and Loss on Spotify Charts in 24 European Markets\par}
+\head{Abstract}
+Can people encounter similar stories across borders even as the songs on their charts grow less alike? Research on digital music has documented growing differences between national repertoires. For debates on European belonging, this raises a measurement problem. Counting shared hits may miss cultural references that circulate through different songs.
+
+We compare daily Spotify charts in 24 European markets from 2017 to 2021. For each of 276 market pairs, we measure how much of their annual chart stream distributions overlaps on identical recording identifiers. In an exploratory analysis, we ask how often lyrics combine romantic affection and heartbreak. Using automated ratings, we separate the share of classified streams carrying both themes into recordings charting in both markets and those charting in only one of the pair.
+
+Mean recording overlap fell from 50.9\% to 32.8\%, declining in 272 pairs. Yet the combined theme rose from 12.2\% to 17.0\% of classified chart streams on average, increasing in 22 markets. Recordings charting on only one side of a pair accounted for 78\% of the increase. Restricting comparisons to the top 20 positions on common dates preserved both directions but reduced that contribution to 49\%. The mean absolute gap between markets in the share carrying both themes widened from 2.7 to 4.1 percentage points.
+
+Average classification coverage rose from 68.5\% to 72.8\% of chart streams. Incomplete ratings and possible differences in coding accuracy across languages limit interpretation. A narrative can gain ground across Europe without markets converging on the same songs or giving it equal prominence. Whether listeners recognise common ground in different songs about loss remains a question for audience research.
+\head{What can a chart tell us about belonging?}
+Two strangers can recognise the same song. They can also recognise the experience of missing someone in two songs they have never heard before. The first possibility depends on a shared recording. The second depends on interpretation. Chart research can identify material for either encounter, but only listeners can tell us whether recognition actually occurs.
+
+Bello and Garcia (2021) document divergence in the music that charts across countries. We extend their question by asking what travels when the recordings differ. Schiefer and van der Noll (2017) distinguish social relations, identification and orientation towards the common good. None is directly observable in streaming totals. We therefore examine a narrower proposition about the cultural material available for identification. If the same lyrical combination gains prominence across markets, how much of that increase comes from recordings that cross the same borders?
+\newpage
+\folio{Data and comparisons}
+\head{One panel, two ways to compare markets}
+We use the MGD daily Spotify Top 200 archive for 2017--2021. From the original 51-market panel we retain 24 European markets with observations in every year. The sample covers Austria, Belgium, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Lithuania, the Netherlands, Norway, Poland, Portugal, Slovakia, Spain, Sweden, Switzerland and the United Kingdom. It is a selection of platform markets, with limited coverage of eastern and south-eastern Europe.
+
+After deduplication, 7,742,543 entries represent 72,530 Spotify identifiers. The same performance can have several identifiers. A chart entry records eligible streams on a chart day. Even the full series omits listening outside the chart. Some lists contain fewer than 200 entries and some dates are missing.
+
+\textbf{Shared recordings.} For each year, divide the chart streams of recording $i$ in market $a$ by all observed chart streams there to obtain $p_{ia}$. For markets $a$ and $b$, overlap is $\sum_i\min(p_{ia},p_{ib})$. A recording with shares of 6\% and 2\% contributes two percentage points. An absent identifier contributes zero. This measure uses every observed recording, including those without lyric ratings.
+
+\textbf{Recurring narratives.} Historical automated ratings range from 0 to 3. We count a recording when romantic affection and heartbreak each score at least 2. The combination was selected after exploring 26 dimensions in the wider project. It captures co-occurrence anywhere in the lyrics. It cannot establish that the same character experiences both emotions. Each market's rate divides streams of qualifying recordings by streams of all rated recordings in that market and year.
+
+\textbf{Which recordings carry the increase?} Split the qualifying stream share in each market according to whether the identifier also charted in its partner that year. Average the two sides, then average all 276 pairs equally. Every market enters 23 pairs, so the two components sum to the equal-market mean. An identifier can be shared with Belgium and absent in Spain. Absence from a partner's chart says nothing about national origin or availability there.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Year & Overlap & Rated & Both themes & Shared IDs & One side & Gap (pp)\\
+\midrule
+2017 &50.94&68.45&12.20&8.89&3.32&2.71\\
+2018 &41.50&64.67&14.76&10.40&4.36&3.11\\
+2019 &34.14&65.56&13.50&8.11&5.40&3.39\\
+2020 &33.83&69.99&15.69&9.28&6.40&4.63\\
+2021 &32.76&72.82&17.00&9.94&7.06&4.13\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Overlap and rating coverage use all observed chart streams (\%). The next three columns use rated streams (\%). Gap is the mean absolute pairwise difference in the combined theme's share. Rounding can affect sums.}
+\newpage
+\folio{Findings and implications}
+\head{A widespread increase with widening differences}
+Recording overlap declined in 272 pairs. A simpler comparison gives the same direction. Among each market's 100 leading identifiers by annual chart streams, the mean number in common fell from 55.1 to 30.0. Much of the decline in weighted overlap had already occurred by 2019. The data provide no basis for attributing the change to pandemic restrictions.
+
+The share carrying both themes increased in 22 markets, with declines in Poland and Czechia. The average dipped in 2019. Between the endpoints, recordings found on only one side contributed 3.74 points of the 4.80-point increase, while shared identifiers contributed 1.05 points, using unrounded estimates. The first component grew every year. Even so, shared recordings still carried more than half of the combined theme's stream share in 2021. The source of growth differs from the composition of the final year.
+
+\head{How much depends on chart coverage?}
+We repeat the analysis for the first 20 positions on 1,543 dates with at least 20 entries in every market (254, 224, 342, 363 and 360 days, respectively). The resulting 740,640 entries yield a decline in overlap from 52.6\% to 30.1\%. The combined theme rises from 8.9\% to 20.1\% of rated streams. The one-sided contribution falls to 49.4\% of the increase. Both calendar and depth change together, and the seasonal mix still varies by year. The claim that one-sided recordings explain a majority is sensitive to the sample.
+
+Unrated streams could reverse the thematic comparison. Assigning none or all of them to the combination gives ranges of 8.3--39.9\% in 2017 and 12.4--39.6\% in 2021, even assuming perfect ratings elsewhere. A multilingual audit should include predicted negatives and verify both labels jointly. Markets recur across pairs, so the counts describe this panel and cannot serve as independent replications.
+
+\head{A question for cultural exchange}
+A cross-border listening programme could pair different songs about love and loss with translations, then ask listeners independently what they recognise in each. Comparing responses with those to a shared hit and to unrelated songs would test whether a familiar story helps people recognise experiences across borders. Chart overlap alone cannot answer that question.
+
+{\small\textbf{References}\par
+Bello, P., \& Garcia, D. (2021). \href{https://doi.org/10.1057/s41599-021-00855-1}{Cultural divergence in popular music}. Humanities and Social Sciences Communications, 8, 182.\par
+Schiefer, D., \& van der Noll, J. (2017). \href{https://doi.org/10.1007/s11205-016-1314-5}{The essentials of social cohesion}. Social Indicators Research, 132, 579--603.}
+\end{document}

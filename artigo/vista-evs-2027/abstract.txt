@@ -1,0 +1,9 @@
+In Latvia, songs about love and loss took a smaller share of the chart repertoire in 2021 than in 2017. Yet they accounted for a larger share of chart streams. For research on European belonging, this raises a question. How much of the music that keeps returning to national charts also travels across borders?
+
+We examine daily Spotify charts in 67 markets and follow 52 with sufficient coverage each year from 2017 to 2021. We focus on ten Northern European markets and compare them with the other 42. Automated lyric ratings identify recordings in which romantic affection and heartbreak both feature substantially. We count each rated recording once per market and year, then ask how the picture changes when we count chart appearances or streams.
+
+In Northern Europe, the mean share of rated recordings carrying both themes rose from 12.7% to 13.2%. Their share of rated chart streams rose from 12.4% to 17.9%, increasing in all ten markets. Recordings that also charted outside Northern Europe accounted for 68% of that increase. The pattern extended beyond the region. In 39 of the other 42 markets, the stream share also rose.
+
+Two widely charting songs illustrate how differently loss can be narrated. In “Heat Waves”, the narrator dwells on what he cannot give someone. In “Hawái”, he questions an ex-partner’s public display of happiness.
+
+Ratings covered 71% of Northern European chart recordings on average in 2017 and 75% in 2021. Missing ratings and uncertain interpretation across languages limit the comparison. The charts show where listeners could encounter the same songs. Whether listeners hear a shared experience in them remains an open question.

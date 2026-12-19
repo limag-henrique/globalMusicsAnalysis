@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,xcolor,hyperref,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{085651}
+\definecolor{clay}{HTML}{9C4126}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={How Far Does Heartbreak Travel?}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\folio}[1]{{\small\color{ink}\textsc{VISTA \& EVS \quad Tilburg \quad 13 May 2027}\hfill #1}\par\hrule\medskip}
+\newcommand{\titleline}[1]{{\LARGE\bfseries #1\par}}
+\begin{document}
+\folio{Conference paper}
+\titleline{How Far Does Heartbreak Travel?}
+{\Large Northern Europe in a Study of 67 Spotify Markets\par}
+\head{Abstract}
+In Latvia, songs about love and loss took a smaller share of the chart repertoire in 2021 than in 2017. Yet they accounted for a larger share of chart streams. For research on European belonging, this raises a question. How much of the music that keeps returning to national charts also travels across borders?
+
+We examine daily Spotify charts in 67 markets and follow 52 with sufficient coverage each year from 2017 to 2021. We focus on ten Northern European markets and compare them with the other 42. Automated lyric ratings identify recordings in which romantic affection and heartbreak both feature substantially. We count each rated recording once per market and year, then ask how the picture changes when we count chart appearances or streams.
+
+In Northern Europe, the mean share of rated recordings carrying both themes rose from 12.7\% to 13.2\%. Their share of rated chart streams rose from 12.4\% to 17.9\%, increasing in all ten markets. Recordings that also charted outside Northern Europe accounted for 68\% of that increase. The pattern extended beyond the region. In 39 of the other 42 markets, the stream share also rose.
+
+Two widely charting songs illustrate how differently loss can be narrated. In ``Heat Waves'', the narrator dwells on what he cannot give someone. In ``Hawái'', he questions an ex-partner's public display of happiness.
+
+Ratings covered 71\% of Northern European chart recordings on average in 2017 and 75\% in 2021. Missing ratings and uncertain interpretation across languages limit the comparison. The charts show where listeners could encounter the same songs. Whether listeners hear a shared experience in them remains an open question.
+\head{What changed in Latvia?}
+In 2017, 64 of the 517 rated recordings on Latvia's charts carried both themes. Four years later the count had doubled to 129. The rest of the rated catalogue grew even faster. With 1,234 rated recordings in 2021, the share fell from 12.4\% to 10.5\%. Meanwhile, the same pair of themes went from 11.8\% to 16.3\% of rated chart streams.
+
+One of those recordings was Glass Animals' \emph{Heat Waves}. It appeared on Latvia's chart on 362 days in 2021. In a list of distinct recordings it occupies a single line. In the daily history of the chart, it is almost always there. How much of the change across Northern Europe came from songs that also appeared elsewhere?
+\newpage
+\folio{Scope and method}
+\titleline{From daily charts to a count of songs}
+\head{Where the numbers come from}
+The enhanced Music Genre Dataset (MGD+) preserves Spotify's daily Top 200 lists. We use the regional files from 1 January 2017 through 13 March 2022. Each row gives a recording's position and eligible streams in one market on one day. A market is where a recording charted. It tells us neither the artist's nationality nor who played it.
+
+\begin{center}\small
+\begin{tabular}{@{}p{4.4cm}p{5.3cm}r@{}}
+\toprule
+Source & Use in this paper & Scope\\\midrule
+Spotify via MGD+ & Daily charts and streams & 67 markets\\
+Archived lyric ratings & Scores linked by Spotify identifier & 92,712 matched IDs\\
+Kaggle, Dhruvil Dave & Overlapping charts, excluded & 2017--2021\\
+YouTube Data API & Video inventory only & 8 September 2026\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small API means application programming interface. ID means identifier. The YouTube snapshot contains 3,037 entries across 111 markets. A video can appear in several markets. Its view count cannot extend the Spotify series.}
+
+\head{What survives each step?}
+\textbf{20,878,472} regional entries after excluding the global chart $\rightarrow$ \textbf{20,876,672} after removing exact duplicates $\rightarrow$ \textbf{126,213} distinct recording identifiers $\rightarrow$ \textbf{92,712} with ratings linked to \textbf{90,126} distinct lyric text hashes.
+
+A hash identifies a stored text version. Several releases can share a text. The archive does not establish how many unrated recordings had a complete lyric available. We leave those recordings out of thematic percentages and report coverage separately. Across the full window, 344,730 of 478,497 recording--market--year combinations have ratings.
+
+\head{How does a lyric become a number?}
+The historical classifier, Gemini 3.8 Flash, rated 26 themes separately. A score of 0 means absent, 1 incidental, 2 substantial and 3 central. We chose one pair after exploring the wider catalogue. Romantic affection expresses attachment to a partner. Heartbreak describes suffering connected with romantic loss. Each must score at least 2. A recording with scores of 3 and 1 fails the rule. A recording with 2 and 2 passes. Neither score measures approval or harm.
+
+For each market and year, divide the number passing by all rated recordings. Repeat the calculation using days on the chart, then eligible streams, in both numerator and denominator. Each regional figure is the mean of its market percentages. A market with more streams gets no extra weight.
+\newpage
+\folio{International comparison}
+\titleline{Where did love and loss gain ground?}
+All 67 markets appear in 2021. For trends we keep the 52 with at least 300 rated identifiers and ratings for at least half of the chart repertoire in each year from 2017 through 2021. This leaves 282,921 rated entries out of 393,401 recording--market--year combinations. Of these, 42,368 meet both thresholds.
+
+\head{Share of rated recordings carrying both themes}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Fixed group & Markets & 2017 & 2018 & 2019 & 2020 & 2021\\\midrule
+Americas &17&16.36&17.76&19.44&19.22&21.61\\
+Asia &9&20.37&20.50&21.04&22.16&22.62\\
+Europe &24&12.45&11.66&12.15&12.11&12.59\\
+Oceania &2&13.15&12.11&13.54&14.18&15.05\\\midrule
+Northern Europe &10&12.73&12.16&13.34&12.84&13.24\\
+Other Europe &14&12.25&11.30&11.30&11.59&12.12\\
+Outside Northern Europe &42&15.70&15.93&16.79&17.07&18.35\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Percentages give each market equal weight. The last three rows regroup markets already listed above. No African market met the five-year rule. The United Nations M49 regions guide the grouping. We count Hong Kong and Taiwan as separate Spotify markets in Eastern Asia.}
+
+The share rose in all 17 markets in the Americas. In the European panel it rose in 16 of 24. The regional average barely moved in Europe. A single international average would hide that difference.
+
+\head{A wider view of 2021}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Region & Markets & Rated / total & Coverage & Recordings & Streams\\\midrule
+Africa &3&3,375 / 4,580&73.4&11.4&11.6\\
+Americas &18&16,403 / 21,732&75.2&21.7&25.3\\
+Asia &15&13,219 / 18,729&70.5&21.2&29.2\\
+Europe &29&40,132 / 52,609&76.0&12.4&16.9\\
+Oceania &2&1,998 / 2,694&74.2&15.0&20.1\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Counts sum market totals. Coverage is the mean percentage of recordings rated in each market. The last two columns give the pair's mean percentage of rated recordings and rated streams. Dividing the pooled counts gives a different weight to each market.}
+
+The African comparison covers Morocco (9.5\%), South Africa (11.7\%) and Egypt (12.9\%). Oceania covers Australia and New Zealand. These numbers describe the markets available in the archive. They cannot support a claim about every country in either region.
+\newpage
+\folio{Northern Europe}
+\titleline{A small shift in the catalogue, a larger one in streams}
+We chose Northern Europe because the wider project had already found a rise in the stream share in each of its ten markets. That makes the comparison exploratory. Can a change in the number of distinct recordings explain what the earlier result seemed to show?
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.96\linewidth,height=6.4cm,ymin=10,ymax=19,xtick={2017,2018,2019,2020,2021},xticklabel style={/pgf/number format/1000 sep={}},ylabel={Share (\%)},ymajorgrids,grid style={black!10},axis lines=left,legend style={at={(0.5,1.03)},anchor=south,draw=none,font=\small},legend columns=3]
+\addplot[ink,very thick,mark=*] coordinates {(2017,12.73)(2018,12.16)(2019,13.34)(2020,12.84)(2021,13.24)};
+\addlegendentry{Recordings}
+\addplot[black!65,thick,dashed,mark=triangle*] coordinates {(2017,12.97)(2018,15.14)(2019,15.64)(2020,16.76)(2021,17.04)};
+\addlegendentry{Chart appearances}
+\addplot[clay,very thick,mark=square*] coordinates {(2017,12.40)(2018,15.99)(2019,14.26)(2020,16.38)(2021,17.94)};
+\addlegendentry{Streams}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small Within each year, all three measures use the same rated recordings. Each appearance counts one day for one recording. The vertical scale starts at 10\% so the distance between the lines is visible.}
+
+The share of recordings rose by 0.51 percentage points. The share of daily appearances grew by 4.07 points, and the stream share grew by 5.53 points. Counting repeat appearances already captures much of the difference. The rise in streams was uneven. In 2019 it fell while the share of distinct recordings rose.
+
+\head{Which songs crossed the border?}
+We split each year's rated chart streams into two groups of qualifying songs. One group also reached at least one of the 42 markets outside Northern Europe that year. The other appeared only inside the region within this panel. We kept the denominator fixed at all rated streams in each Northern market.
+
+The first group accounted for 9.99\% of rated streams in 2017 and 13.77\% in 2021. Its gain of 3.78 points accounts for 68\% of the total increase. A recording could chart abroad before or after it appeared in the North. We cannot infer which market introduced it to another.
+
+\head{How distinct was the North?}
+The stream share rose in all ten Northern markets and in 39 of the other 42. Among the other 14 European markets the share rose from 12.1\% to 16.3\%. The gap between the two counting methods extends well beyond Northern Europe.
+\newpage
+\folio{Close reading}
+\titleline{Two ways to miss someone}
+For each of the 67 markets in 2021, we found the qualifying recording with the most chart days, retaining ties. We then counted how often each identifier led a market. Two songs stood out. This rule selects examples of persistence. It gives a quiet song a chance to outrank a brief number one.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Recording & Artist & Affection & Loss & Charted & Led or tied\\\midrule
+\emph{Heat Waves} & Glass Animals &3&3&59&20\\
+\emph{Hawái} & Maluma &2&3&18&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The first two numbers are historical model ratings. The last two count markets. Leadership refers to days among recordings meeting both thresholds. The readings below draw on published accounts linked on the next page.}
+
+\head{Who gets to say how the other person feels?}
+In \emph{Heat Waves}, a familiar summer night brings someone back to mind. The speaker keeps returning to his own limits. He imagines the other person could be happier elsewhere. The song leaves room for affection to survive a separation. In Norway it spent 363 days on the chart.
+
+In \emph{Hawái}, the speaker studies pictures of a former partner on holiday. He doubts the happiness she puts on display. The difference matters. In one song, the speaker doubts his ability to make someone happy. In the other, he doubts her account of her own happiness. The latter also received a 2 for jealousy and possession. Who has the authority to describe her feelings? The two scores leave that question open. In Colombia, \emph{Hawái} tied with \emph{La Canción} at 362 days.
+
+\head{How does a song become a common reference?}
+Bourdieu's work on taste asks how people learn to value cultural forms. His account of cultural production directs attention to those who decide what to record, distribute and promote. Peterson and Anand trace how organisations and technologies shape what reaches circulation. For this study, the distinction matters at the point where a song returns to a chart day after day.
+
+A release strategy, playlist placement or an audience returning to a recording could each produce a long chart run. These data contain the run itself. They lack promotion budgets, playlist histories and individual listening records. To distinguish the explanations, one could link release dates and playlist entries to daily positions and examine when a recording first appears in another market.
+\newpage
+\folio{Limits and conclusions}
+\titleline{What would change the conclusion?}
+\head{A handful of hits?}
+We removed the ten qualifying recordings with the most annual chart streams in each market and year, subtracting them from both totals. The Northern stream share still rose from 6.6\% to 10.5\%, increasing in all ten markets. Restricting the comparison to the seven Northern markets with at least 350 chart days every year also preserves the rise, from 12.6\% to 18.4\%.
+
+\head{A different definition of the North?}
+The five Nordic countries in the study are Denmark, Finland, Iceland, Norway and Sweden. Northern Europe also includes Estonia, Ireland, Latvia, Lithuania and the United Kingdom in our data. This is a geographic grouping. Within the Nordic five alone, the recording share rose from 12.8\% to 13.4\% and the stream share from 12.8\% to 17.8\%.
+
+\head{Missing and disputed readings}
+Average Northern rating coverage rose from 71.0\% to 74.7\%. If every unrated recording failed or passed the rule, the recording share could lie anywhere from 9.1\% to 38.1\% in 2017 and 9.9\% to 35.2\% in 2021. Even perfect labels on the observed subset would leave the direction uncertain for the full catalogue.
+
+Of 78 historical reviews, 13 had confirmed identity, no reported exposure to the model answer and a matching archived text hash. All 13 agreed on absence of the combination. They tell us nothing about missed or misread positive cases in other languages. A new audit needs fluent readers working independently on predicted positives and negatives, with the recording version checked first.
+
+\head{Did the pattern continue?}
+The archive ends on 13 March 2022. Comparing only 1 January through 13 March in both years, the Northern recording share rose from 15.4\% in 2021 to 16.5\% in 2022. The stream share fell from 18.5\% to 17.8\%. Even the direction depends on the measure. A separate Spotify inventory through 15 October 2026 lists 7,742 positions in 71 markets. None of its market files was marked ready for lyric classification.
+
+\head{What might listeners share?}
+Schiefer and van der Noll distinguish social relationships, identification and concern for the common good. A chart measures none of these directly. It shows where the same recordings were present. A cross-border listening study could play the two songs with translations, ask participants separately whose account they trust, then compare their answers. Two people may recognise the same loss and disagree about the person telling the story.
+\newpage
+\folio{Sources and reproducibility}
+\titleline{Reading guide and sources}
+\head{Chart and rating records}
+\href{https://zenodo.org/records/8086643}{MGD+: An Enhanced Music Genre Dataset with Success-based Networks}. The regional Spotify files in the local archive cover 2017 to March 2022. The global list is excluded because it pools markets. A Spotify identifier distinguishes releases, so several versions of a song can count separately.
+
+\href{https://unstats.un.org/unsd/methodology/m49/}{United Nations Statistics Division, M49}. The country tables use geographical regions and the market names supplied by the platform. An asterisk marks the fixed panel.
+
+The research snapshot dated 11 October 2026 identifies Gemini 3.8 Flash, taxonomy version 1 and prompt version 2. The supplement gives the instruction template, response contract, and definitions for review. The original request text cannot be verified for every recording. Some stored lyrics may have been incomplete. We did not run a new classifier.
+
+\head{Works cited}
+Bello, P., \& Garcia, D. (2021). \href{https://doi.org/10.1057/s41599-021-00855-1}{Cultural divergence in popular music}. \emph{Humanities and Social Sciences Communications}, 8, 182. Their finding of growing differences in chart repertoires motivates our question about recurring themes.
+
+Bourdieu, P. (1983). \href{https://doi.org/10.1016/0304-422X(83)90012-8}{The field of cultural production, or: The economic world reversed}. \emph{Poetics}, 12, 311--356.
+
+Bourdieu, P. (1984). \emph{Distinction: A Social Critique of the Judgement of Taste}. Harvard University Press.
+
+Peterson, R. A., \& Anand, N. (2004). \href{https://doi.org/10.1146/annurev.soc.30.012703.110557}{The production of culture perspective}. \emph{Annual Review of Sociology}, 30, 311--334.
+
+Schiefer, D., \& van der Noll, J. (2017). \href{https://doi.org/10.1007/s11205-016-1314-5}{The essentials of social cohesion}. \emph{Social Indicators Research}, 132, 579--603.
+
+\head{Recordings and accounts}
+Glass Animals. \href{https://open.spotify.com/track/02MWAaffLxlfxAUY7c5dvx}{Heat Waves}. See also Al Newstead's \href{https://www.abc.net.au/triplej/news/hottest-100-win-glass-animals-heat-waves-feature-minecraft-fic/13086032}{account of the song and its circulation} for triple j (2021).
+
+Maluma. \href{https://open.spotify.com/track/1yoMvmasuxZfqHEipJhRbp}{Hawái}. See also \href{https://www.etonline.com/maluma-reflects-on-past-heartbreak-in-new-song-hawai-watch-the-music-video-150450}{Entertainment Tonight's account of the release} (2020).
+
+\input{countries.tex}
+\end{document}
