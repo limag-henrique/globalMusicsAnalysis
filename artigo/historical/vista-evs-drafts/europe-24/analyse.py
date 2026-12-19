@@ -96,7 +96,7 @@ M = pd.DataFrame(
     ms, columns="sample year market ids coverage joint_classified joint_all_lower".split()
 )
 for f, n in [(R, "pairs"), (M, "markets")]:
-    f.to_csv("artigo/vista-evs-2027/europe-24/" + n + ".csv", index=False)
+    f.to_csv("artigo/historical/vista-evs-drafts/europe-24/" + n + ".csv", index=False)
     print(f.groupby(["sample", "year"]).mean(numeric_only=True))
     for s, g in f.groupby("sample"):
         h = g.set_index(list(g.columns[2 : 4 if n == "pairs" else 3])).select_dtypes("number")

@@ -31,13 +31,13 @@ html = """<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="view
 <p id="note"></p><div id="box"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <details><summary>Como interpretar as notas e as músicas</summary><p>0 indica ausência, 1 uma passagem incidental, 2 presença substancial e 3 tema central. O limiar é 2. A música exibida passou mais dias na parada entre as que atingiram o limiar. Em empates, mostramos o primeiro identificador em ordem alfabética. Ver cases.csv para todos os empates da dupla. Os links abrem a gravação no Spotify.</p><p>Somente 2022 termina em 13 de março. Há dias ausentes nos demais anos. O filtro exibe todos os mercados disponíveis em cada ano. Para comparar o mesmo grupo ao longo do tempo, consulte regions.csv. As notas automáticas podem conter erros.</p></details>
 <script>
-const data=__DATA__,topics=__TOPICS__,el=x=>document.getElementById(x),fmt=x=>(100*x).toFixed(1).replace('.',',')+'%',north='DK EE FI GB IE IS LT LV NO SE'.split(' '),names=new Intl.DisplayNames(['pt-BR'],{type:'region'});
+const data=__DATA__,topics=__TOPICS__,el=x=>document.getElementById(x),fmt=x=>(100*x).toFixed(1).replace('.',',')+'%',focusGroup='NL RO SE DE IT ES'.split(' '),names=new Intl.DisplayNames(['pt-BR'],{type:'region'});
 for(const [id,label] of topics)el('topic').add(new Option(label,id));
 for(let y=2017;y<=2022;y++)el('year').add(new Option(y===2022?'2022 (parcial)':y,y));
 el('year').value=2021;
-for(const [key,v] of Object.entries({all:'Todos',north:'Norte da Europa',Africa:'África',Americas:'Américas',Asia:'Ásia',Europe:'Europa',Oceania:'Oceania'}))el('region').add(new Option(v,key));
+for(const [key,v] of Object.entries({all:'Todos',focusGroup:'Seis países em foco',Africa:'África',Americas:'Américas',Asia:'Ásia',Europe:'Europa',Oceania:'Oceania'}))el('region').add(new Option(v,key));
 function render(){
- const t=el('topic').value,y=+el('year').value,r=el('region').value,s=el('search').value.trim().toLowerCase(),a=data.filter(x=>x[2]===y&&x[4]===t&&(r==='all'||x[3]===r||(r==='north'&&north.includes(x[0])))&&[x[0],x[1],names.of(x[0])].some(v=>v.toLowerCase().includes(s))).sort((a,b)=>b[8]-a[8]);
+ const t=el('topic').value,y=+el('year').value,r=el('region').value,s=el('search').value.trim().toLowerCase(),a=data.filter(x=>x[2]===y&&x[4]===t&&(r==='all'||x[3]===r||(r==='focusGroup'&&focusGroup.includes(x[0])))&&[x[0],x[1],names.of(x[0])].some(v=>v.toLowerCase().includes(s))).sort((a,b)=>b[8]-a[8]);
  el('note').textContent=a.length+' mercados. '+topics.find(x=>x[0]===t)[2];
  const h=el('head'),b=el('body');h.replaceChildren();b.replaceChildren();let tr=h.insertRow();
  for(const label of ['Mercado','Dias observados','Com o tema','Classificadas / total','Proporção',t==='both'?'Reproduções (%)':'Nota da faixa','Maior presença em dias','Dias na parada']){const th=document.createElement('th');th.textContent=label;tr.append(th)}

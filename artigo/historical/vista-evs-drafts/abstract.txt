@@ -1,0 +1,9 @@
+When two countries chart songs about the same experiences, how much of the music do they actually share? In 2021, romantic affection and heartbreak appeared together in 11.8% of rated recordings in the Netherlands and 11.9% in Romania. Yet only 70 recordings carrying both themes appeared on both charts.
+
+We examine daily Spotify charts in 67 markets and compare all 276 pairs of 24 European markets with consistent coverage from 2019 to 2021. We focus on the Netherlands, Romania, Sweden, Germany, Italy and Spain. Belgium provides a neighbouring comparison for the Netherlands, and Brazil an external reference.
+
+We measure overlap by adding the smaller of each recording's two shares of annual chart streams. Within songs about love and loss, overlap in 2021 reached 62.3% between the Netherlands and Belgium, 38.9% between the Netherlands and Romania, and 8.7% between Germany and Spain.
+
+Across Europe, overlap averaged 39.5% for songs carrying both themes and 29.3% for other rated recordings. The difference was smaller among the six selected countries, at 21.1% versus 19.3%. Automated interpretation remains uncertain. On 98 matched lyric versions, Gemini on Vertex AI and Qwen agreed on 74 decisions but identified only ten positives in common.
+
+For research on European belonging, the distinction matters. People may encounter similar stories through different songs. A cross-border listening study could test whether recognising a familiar experience in another language fosters a sense of connection even when the recording itself is unfamiliar.

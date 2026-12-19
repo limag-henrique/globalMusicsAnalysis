@@ -40,10 +40,6 @@ m = m.merge((a.hit_days / a.days).rename("day_rate"), on=keys, how="left")
 m["gap"] = m.volume - m.rate
 f = m.query("panel and year<=2021")
 regions = {
-    "North": f[f.region == "Northern Europe"],
-    "Other": f[f.region != "Northern Europe"],
-    "Other Europe": f[(f.continent == "Europe") & (f.region != "Northern Europe")],
-    "Nordic": f[f.nordic],
     **dict(tuple(f.groupby("continent"))),
 }
 cols = [
@@ -77,9 +73,6 @@ for label, b in regions.items():
     )
 pd.concat(summ).to_csv(o / "regions.csv")
 m.to_csv(o / "markets.csv", index=False)
-for y in [2017, 2021]:
-    b = regions["North"].query("year==@y")
-    print(y, b[cols].mean().round(5).to_dict(), b.hits.sum() / b.rated.sum())
 print(f.ids.sum(), f.rated.sum(), f.hits.sum())
 leaders = pd.read_csv(o / "leaders.csv")
 u = leaders.query('year==2021 and topic=="both" and rule=="days"')
@@ -91,11 +84,6 @@ for title in ["Heat Waves", "LA CANCIÓN"]:
         b.market.tolist(),
         b[["days", "artist", "romantic_affection", "heartbreak"]].head(1).values,
     )
-print(
-    m.query("region=='Northern Europe' and year in [2017,2021]")
-    .pivot(index="market", columns="year", values=["rate", "volume"])
-    .round(5)
-)
 # Joint decisions on the same archived text version
 h = pd.read_csv(root / "research/article/human-evaluation-v1/scores.csv")
 h = h[
@@ -168,26 +156,6 @@ pd.DataFrame(rows, columns=["code", "tema", "nota_de_revisao"]).to_csv(
     o / "rubrica.csv", index=False
 )
 
-# Count distinct markets for each recording in the fixed five-year comparison.
-p = r[r.market.isin(panel) & (r.year <= 2021)].copy()
-p["reach"] = p.groupby(["year", "id"]).market.transform("size")
-p["wide"] = p.hit_streams.where(p.reach >= 10, 0)
-p["single"] = p.hit_streams.where(p.reach == 1, 0)
-
-north = set(g[g.region == "Northern Europe"].market)
-outside = set(zip(p.loc[~p.market.isin(north), "year"], p.loc[~p.market.isin(north), "id"]))
-p["abroad"] = p.hit_streams.where([i in outside for i in zip(p.year, p.id)], 0)
-q = p.groupby(keys)[["wide", "single", "abroad", "streams"]].sum()
-q = q[["wide", "single", "abroad"]].div(q.streams, axis=0).reset_index()
-q = q[q.market.isin(north)]
-q.to_csv(o / "reach.csv", index=False)
-print(q.groupby("year").mean(numeric_only=True))
-print(
-    "clean",
-    regions["North"][~regions["North"].market.isin(["EE", "LV", "LT"])]
-    .groupby("year")[["rate", "volume"]]
-    .mean(),
-)
 # Retain ties in the thematic case selection.
 b = r[r.both == 1]
 b = b[b.days == b.groupby(keys).days.transform("max")]
@@ -195,7 +163,6 @@ b[keys + ["track_title", "artist", "id", "days", "romantic_affection", "heartbre
     keys + ["id"]
 ).to_csv(o / "cases.csv", index=False)
 print(b[b.year == 2021].groupby("id").market.size().nlargest(3))
-print("days", p.groupby("year").id.nunique())
 # Completeness and ranking per theme
 metrics = ["both"] + list(l.columns[7:])
 long = []

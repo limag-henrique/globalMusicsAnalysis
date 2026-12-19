@@ -1,0 +1,9 @@
+In 2021, love and loss appeared together in 11.8% of rated recordings on Dutch Spotify charts and 11.9% in Romania. Of the 264 distinct recordings carrying both themes across these markets, only 70 appeared in both. How often does a familiar story travel through the same songs?
+
+We compare daily charts in 24 European markets from 2019 to 2021, against a wider archive of 67 markets. Automated analysis identified substantial romantic affection and heartbreak in 4,077 of 38,579 rated recordings. For each market pair, we calculate how much of the distribution of chart streams falls on the same recordings, first within this group and then among other rated songs.
+
+In 2021, mean overlap was 39.5% for love and loss and 29.3% for other songs. Overlap was higher for love and loss in 242 of 276 pairs. Across the Netherlands, Romania, Sweden, Germany, Italy and Spain, however, the average gap was just 1.82 percentage points. Only 691 of 134,596 possible groups of six had a gap that small or smaller.
+
+The ten leading recordings captured 33.9% of chart streams for love and loss, compared with 9.7% for the ten leaders among other songs. Removing ten titles from each group erased the advantage. Removing comparable shares of streams preserved it. Classification remains uncertain. Gemini and Qwen agreed on 74 of 98 matched versions, including just ten shared positives.
+
+These findings distinguish three ways Europeans might share culture through digital platforms. They may encounter the same themes, recognise the same recordings or return to the same handful of hits. Establishing which of these experiences fosters belonging requires asking listeners directly.

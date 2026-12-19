@@ -135,10 +135,17 @@ for key, mem, labels in [("V", vm, L), ("Q", qm, Q)]:
         key,
         len(means),
         j.id.nunique(),
-        means.loc[legacy.NORTHERN, ["index", "rank", "both", "explicitness", "n"]].round(2),
+        means.loc[
+            "NL RO SE DE IT ES".split(), ["index", "rank", "both", "explicitness", "n"]
+        ].round(2),
     )
     print(means.nlargest(3, "index")[["index", "rank", "n"]])
-    print("min", means.n.min(), "explicit", means.loc[legacy.NORTHERN, "explicitness"].mean())
+    print(
+        "min",
+        means.n.min(),
+        "explicit",
+        means.loc["NL RO SE DE IT ES".split(), "explicitness"].mean(),
+    )
     rows.append(means.add_prefix(key + "_"))
 full = pd.concat(rows, axis=1).sort_values(["V_rank", "Q_rank"])
 full.insert(0, "name", [legacy.name(c) for c in full.index])
