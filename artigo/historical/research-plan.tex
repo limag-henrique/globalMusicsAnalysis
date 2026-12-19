@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,longtable,hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\title{What Would Change the Conclusion?\\\large A validation plan for the geography of lyrical narratives}
+\author{Research programme accompanying \emph{Where the Same Songs Travel}}
+\date{}
+\begin{document}
+\maketitle
+\section{Decision after reassessing the evidence}
+The earlier assessment compared manuscripts of 11 and 39 pages. This plan evaluates its conclusions against the subsequent 31-page synthesis. The priorities below concern inference, measurement and reproducibility. Journal format, article length and the number of eventual publications remain open. The earlier editorial scores have no role in weighing evidence.
+
+The strongest existing result is that the same recorded texts can supply different regional estimates under different circulation weights. With identical titles and equal weights the gap is necessarily zero. The empirical discovery is the magnitude and location of the observed differences, particularly the 3.53-point gap on 814 shared explicit recordings. The strongest new question concerns what changes when the chart family changes. Does a contrast attributed to widespread circulation actually originate among recordings seen in just one market?
+
+A second question emerged from the longitudinal reconstruction. Explicitness without substantial coded reciprocity increased in all ten Northern markets, while reciprocity below the explicitness threshold decreased in all ten. The overlap barely moved in the combined series. Testing these disjoint categories avoids inferring a change in the portrayal of mutuality within explicit songs from two marginal trends.
+
+\textbf{Evidence status.} Sections 2--4 report retrospective calculations conducted for this assessment. The tests proposed thereafter have not been performed unless expressly identified. The new hypotheses were selected after examining results. Independent data are needed to test them.
+
+\subsection{What the current synthesis already resolves}
+Retain the definition of recording, market membership and chart exposure, the comparison of 10 Northern with 58 other markets, the 1,000 balanced draws, and the equal-market counterexample. The reach contrast remains positive at 5.17 points under equal market weights, but the reversal vanishes. The original 11.99-point contrast and its recording bootstrap interval of 8.37 to 15.70 describe classified memberships. The 788 sign reversals and 956 positive contrasts in balanced draws measure sensitivity to market selection.
+
+The current work already examines 26 dimensions, 325 pairs, 2,600 screened triples, joint emotional categories, chart-day and stream weighting, replacement, concentration, missing-label bounds and repeated text hashes. Repeating those analyses unchanged adds little. The major missing comparisons are chart families under common support, the distinct fixed panel of 55 markets, and the two-stage human error affecting the central conditional estimate. The 51-market exposure panel cannot substitute for the 55-market panel. The Northern table also leaves a full international prevalence atlas to complete.
+
+\section{First extension: where the chart families diverge}
+Within each frame collapse repeated recording--market memberships and recompute reach. Apply the historical explicitness and objectification thresholds of two. For each reach band calculate the percentage of explicit memberships labelled for objectification in the North minus the corresponding percentage elsewhere. Let $D_1$ denote the gap at one market and $D_{10}$ the gap at ten or more. The contrast $C=D_{10}-D_1$ is calculated before rounding. The last column restricts the broad group to recordings present on both sides within that frame.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Frame & Markets & $D_1$ & $D_{10}$ & $C$ & Shared gap\\
+\midrule
+Combined historical &68&$-6.06$&5.94&11.99&3.53\\
+Top 200 &67&$-11.15$&7.28&18.43&2.86\\
+Viral 50 &68&$-1.68$&4.48&6.16&3.34\\
+Viral 50, common markets &67&$-1.97$&4.43&6.41&3.35\\
+Top 200, common market--years &67&$-11.50$&7.04&18.54&2.51\\
+Viral 50, common market--years &67&$-1.97$&4.43&6.39&3.34\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first four rows reproduce the earlier audit. Andorra accounts for the market difference. The final two rows restrict both families to 311 market--year cells observed in both during 2017--2021, before linking labels. The underlying days, chart depth and providers may still differ. Shared recordings are common across regions within each family. Their identities can differ across families.
+
+\textbf{A more informative comparison than a ratio.} The matched contrast differs by 12.15 points. The one-market gap contributes 9.53 points, about 78.5\% of that difference. The broad gap contributes 2.61 points. The evidence therefore directs attention to the composition and capture of narrowly charting songs. It does not show that virality changes what a song says.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Top 200 minus Viral 50 & Estimate & Lower & Upper\\
+\midrule
+One-market gap & $-9.53$ & $-14.18$ & $-4.90$\\
+Broad gap & 2.61 & $-0.25$ & 5.62\\
+Contrast difference & 12.15 & 6.73 & 17.67\\
+Shared broad gap & $-0.84$ & $-3.21$ & 1.66\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are central 95\% intervals from 2,000 paired Poisson(1) recording bootstraps, NumPy default generator seeded with 20261218. Sort the union of 10,635 explicit identifiers lexicographically and draw one weight per identifier per replicate, shared across markets and families. Preserve the observed reach bands. An interval spanning zero does not establish equivalence. The bootstrap omits classifier error, artist dependence and missing songs.
+
+\subsection{A competing explanation that can be tested now}
+Among single-market Northern memberships on matched market--years, Top 200 labels cover 15,226 of 20,401 (74.6\%) and Viral 50 labels cover 12,979 of 21,076 (61.6\%). Elsewhere the corresponding counts are 47,843 of 66,619 (71.8\%) and 53,762 of 82,632 (65.1\%). The region with better coverage changes with family. The strongest apparent contrast is therefore also exposed to asymmetric measurement.
+
+Next match dates actually observed, truncate Top 200 to positions 1--50, retain only comparable chart frequencies, and compare with the full-depth estimates. Report the loss at every step. Recalculate reach within each frame and separately fix reach from the union. Cross-tabulate transitions between one, two to nine and ten or more markets. Separate recordings shared between families from those exclusive to each. If the gap largely disappears at common depth, restrict the explanation to chart selection. If it survives, test language, genre, release timing and differential classification before considering a distribution mechanism.
+
+\section{Second extension: explicitness and reciprocity move apart}
+We reconstructed the 55-market panel from distinct Spotify recording--market--year entries in 2017--2021. Require at least 300 classified recordings and at least 50\% coverage in each year. All 275 market--years passed these criteria in the selected panel. The recalculated changes reproduce all 26 earlier mean changes to numerical precision. Each market receives equal weight. The Northern ten are compared with the other 45.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Dimension & Mean & Median & Up of 55 & North & Other 45\\
+\midrule
+Explicitness & 3.59 & 2.14 & 45 & 1.72 & 4.00\\
+Sexual desire & 2.31 & -0.09 & 26 & -0.98 & 3.04\\
+Sexual innuendo & 2.35 & 0.34 & 36 & -0.02 & 2.87\\
+Explicit sexual act & 2.14 & 1.60 & 49 & 1.36 & 2.32\\
+Explicit sexual anatomy & 0.86 & 0.80 & 49 & 0.93 & 0.85\\
+Romantic affection & -0.63 & -0.76 & 21 & -2.71 & -0.17\\
+Heartbreak & 2.92 & 2.75 & 44 & 1.36 & 3.27\\
+Infidelity & 0.44 & 0.17 & 32 & -0.01 & 0.54\\
+Transactional sex & 0.37 & 0.33 & 46 & 0.42 & 0.36\\
+Casual sex & 3.31 & 1.32 & 43 & 1.05 & 3.81\\
+Jealousy possession & 0.98 & 0.73 & 49 & 0.64 & 1.05\\
+Reciprocity & -0.07 & -0.02 & 27 & -2.23 & 0.41\\
+Objectification & 1.82 & 1.68 & 45 & 1.30 & 1.93\\
+Misogyny & 0.24 & 0.08 & 30 & 0.62 & 0.15\\
+Sexual agency & 2.55 & 0.62 & 38 & 0.05 & 3.10\\
+Status symbolization & 0.97 & 0.90 & 46 & 0.92 & 0.98\\
+Commodification & 0.11 & 0.09 & 34 & 0.18 & 0.09\\
+Money reference & 4.50 & 4.24 & 48 & 4.67 & 4.46\\
+Materialism & 3.78 & 3.80 & 48 & 3.92 & 3.75\\
+Conspicuous consumption & 3.28 & 3.51 & 47 & 3.11 & 3.32\\
+Wealth as status & 3.71 & 3.52 & 48 & 4.03 & 3.64\\
+Drugs alcohol & 3.80 & 4.66 & 45 & 1.94 & 4.22\\
+Crime & 3.71 & 2.56 & 51 & 4.99 & 3.43\\
+Violence & 2.87 & 2.34 & 48 & 4.81 & 2.43\\
+Weapons & 3.53 & 2.97 & 53 & 5.46 & 3.11\\
+Territorial identity & 3.12 & 3.02 & 50 & 3.19 & 3.10\\
+\bottomrule\end{tabular}
+
+Changes in percentage points, 2021 minus 2017. Up counts strict increases.
+\end{center}
+The mean increase in desire conceals a negative median and increases in only 26 markets. The regional averages move in opposite directions. In contrast, weapons increase in 53 markets. Counting positive changes describes breadth, not the number of independent replications. Shared recordings link these markets.
+
+\subsection{The joint distribution matters}
+Let $E$ denote explicitness and $R$ reciprocity at score two or higher. Each row below reports the change in share of all classified recordings between the endpoints, averaged across the ten Northern markets. Categories apply within a recording in each year. A recording retains its fixed annotation. These are changes in repertoire composition.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Event & Combined & Top 200 & Viral 50 & Combined increases\\
+\midrule
+$E$ &1.72&1.14&2.65&10\\
+$R$ &$-2.23$&$-5.02$&$-2.64$&0\\
+$E$ and $R$ &$-0.10$&$-0.57$&0.18&4\\
+$E$ without $R$ &1.82&1.71&2.47&10\\
+$R$ without $E$ &$-2.13$&$-4.45$&$-2.82$&0\\
+Desire &$-0.98$&$-3.17$&0.92&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The combined share of $E$ without $R$ rises from 5.24 to 7.06\%. The share of $R$ without $E$ falls from 14.23 to 12.10\%. Their overlap changes from 1.74 to 1.64\%. Thus the net increase in explicitness is concentrated outside the intersection. Desire changes direction across chart families. Combined estimates deduplicate overlapping recordings, so they need not lie between family-specific changes. Family subsets use the same ten markets without reapplying the combined coverage gate.
+
+A low reciprocity score can mean that the lyric supplies little information about a partner. It cannot establish lack of consent, rejection or absence of mutual interest. Test whether the difference persists when readers separately code mutual initiation, narrated response, silence, refusal and uncertainty. Distinguish speakers and scenes. Analyse all intermediate years, decompose returning and changing repertoire, then repeat under identical source, depth and coverage. Withdraw an interpretation about declining mutuality within explicit lyrics unless conditional, scene-level measures actually support it.
+
+\section{Third extension: the error that matters for the hypothesis}
+The two instruments make two decisions. The first determines entry into the explicit denominator. The second determines inclusion in the joint numerator. Agreement pooled across 26 topics can conceal error at either step. We reconstructed current review-level counts from the semicolon-delimited exports, grouping by review identifier and excluding declared prior consultation. A review remains one observation even though it generates 26 scores.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Decision & Vertex sample & Qwen sample\\
+\midrule
+Unexposed reviews / distinct recordings &48/41&17/17\\
+Explicit by human / instrument &23/13&5/10\\
+Explicit by both &13&5\\
+Objectification among both, human / instrument &6/12&2/5\\
+Human joint count / human explicit &8/23&2/5\\
+Instrument joint count / instrument explicit &12/13&10/10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the 13 Vertex reviews positive for explicitness on both sides, six agree on objectification, six are instrument-positive only and one is negative on both sides. A further ten human-explicit reviews fail the automated eligibility threshold, including two human objectification positives. The full conditional percentages are therefore 34.8\% and 92.3\% under human and automated decisions respectively. Their difference combines selection and classification. The size of this discrepancy cannot be transferred to Northern charts. These 13 are selected by agreement on explicitness. The separate group of 13 identity-confirmed unexposed reviews is defined by another rule.
+
+The earlier pooled errors of 0.309 and 1.346 concern 78 and 17 reviews, respectively. The 11 uniform Qwen vectors, different review mixes and concentration of Qwen judgments in one reviewer prevent a general ranking of instruments. Human review is itself fallible. The repeated-text analysis in the current synthesis already demonstrates that a small aggregate change can coexist with numerous individual disagreements.
+
+\section{A validation programme with decisions that can change}
+\subsection{Priority 0. Establish exactly which observations are recoverable}
+Freeze the historical market list, chart family, calendar, inclusion rules, native recording keys, lyric hashes, scoring profiles, rubric and selection code. Preserve row counts and hashes before each transformation. Explain the scope of Hong Kong and Andorra separately. Reconcile 154,964 previously reported selected tracks with 154,942 native identifiers and 153,501 linked recordings. The last step is a geographic linkage restriction. Trace the earlier difference of 22 by identifier before assigning a cause. Preserve failure and recovery counts by stage. Require independent reconstruction of the 68 historical denominators, 461,447 classified memberships and 190,674 missing memberships.
+
+Quarantine the local estimates from substantive inference. The long account, subsequent synthesis and independent audit report 17,729, 17,826 and 18,010 selected recordings respectively. The last figure is an audit observation, not a new frozen reconstruction in this plan. The difference of 97 between the first two totals happens to equal a reported conflict count. Numerical coincidence cannot establish the cause. Recover each input snapshot where possible. Compare accepted positions, model identity, catalogue and candidate hashes, duration eligibility, preferred scope and conflicting score vectors. Reconcile additions, removals and changed scores by identifier. Treat irrecoverable snapshots as such. Replay uniform outputs with preserved prompts and full input coverage before considering Qwen evidence. Even after reconciliation, a common period and independent validation remain necessary.
+
+\subsection{Priority 1. Test differential error before interpreting geography}
+Use the proposed 600 distinct recording--text editions as a feasibility wave. Start with 300 drawn through Northern and 300 through comparison memberships. Within each sampling route initially allocate 120 to one market, 60 to intermediate reach and 120 to broad reach. Account for shared titles through their probability of selection by either route, deduplicate and refill from the same stratum. Record inclusion probabilities and all exclusions. Within strata enrich for the four predicted states of $(E,R)$ and $(E,O)$, retaining predicted negatives. Balance chart family and directly verified lyric languages where feasible. Do not attempt fully crossed estimates from sparse cells. Adapt recruitment for the independent confirmatory sample using pilot precision, before inspecting its outcomes.
+
+Draw a separate probability sample of unclassified entries within region, reach and family, including failed recoveries. Log whether text is unavailable, instrumental, truncated, mismatched or in an unsupported language. Verify clean and explicit edits, translated passages and featured verses. Two fluent readers independently score each edition without automated labels or market information. Record recognition of the artist, uncertainty, narrative voice and evidence location. A third reader adjudicates only after agreement has been measured. Protect reviewers and avoid distributing restricted text. Preserve both raw judgments and the adjudicated outcome.
+
+Estimate the four-state human distribution conditional on each automated state for $(E,O)$ and separately $(E,R)$, with design weights. Assess cross-language and reach differences, reporting denominators, raw agreement, ordinal agreement and uncertainty. Treat empty cells as unidentified unless a pooling model is specified and checked. Reconstruct the human joint and explicit totals separately before taking their ratio. In each resample share the same draw for a recording across all markets and families. Repeat clustering by text hash and artist. Include uncertainty from annotation, missing text recovery and repertoire sampling.
+
+\paragraph{A quantitative falsification threshold.}
+Let $b_{gr}$ denote the automated conditional percentage minus its human-reference counterpart in region $g$ and reach band $r$. The corrected contrast equals
+\[
+ C_{\rm human}=C_{\rm observed}-
+ [(b_{N,10}-b_{O,10})-(b_{N,1}-b_{O,1})].
+\]
+A constant bias cancels. A differential bias of 11.99 points in the bracket could remove the historical contrast. Even biases of about three points per cell, if aligned adversarially, can suffice. The 600-edition pilot may be too small to distinguish this possibility. Determine the next sample size by simulation with observed eligibility, cluster dependence and response rates. The target is precision on the contrast and its two constituent signs, not a generic classifier accuracy.
+
+\subsection{Priority 2. Identify what missing data could reverse}
+For each stratum with $A$ observed joint positives, $B$ observed explicit entries and $U$ missing labels, vary missing explicit prevalence $e$ and conditional objectification $o$ in
+\[
+ q=100(A+Ueo)/(B+Ue).
+\]
+Plot combinations that erase each sign and the reach contrast. Start with the existing worst-case limits. Narrow scenarios using the independent recovery sample. Enforce a common assignment for the same missing recording across markets. Report estimates under observed coverage, selection weighting where overlap permits, and plausible departures from random missingness. If compatible scenarios reverse the conclusion, confine inference to the classified subset.
+
+\subsection{Priority 3. Replicate in untouched material}
+Choose a complete period demonstrably unused in hypothesis generation. Fix markets, dates, source families, daily depth, reach rules and missingness assumptions before scoring. Register the corrected reach contrast as primary. Require both constituent signs for a reversal claim. A positive contrast alone supports a weaker claim of variation with reach. Report the equal-market result even when it contradicts the membership result. If only membership weighting retains the reversal, limit interpretation to geographic circulation.
+
+Test the family contrast and the two disjoint emotional categories as a prespecified secondary family with Holm adjustment. Retain the same-title analysis as a decomposition and define a practical equivalence margin before claiming similar effects. Report uncertainty even when a result fails a decision rule. Screened pairs and triples remain discovery results until tested independently. Reusing the same period with another classifier tests measurement, not temporal replication.
+
+\subsection{Priority 4. Complete the international profile without a moral ordering}
+Build a 68-by-26 historical atlas containing raw positive counts, eligible denominators, missing counts, prevalence, equal-market position, text-deduplicated sensitivity and uncertainty. Display the ten Northern markets individually and the Nordic five separately. Keep the broader 76-market union as a coverage register until local scores are reconciled. Brazil's 17th sexual-block position and 48th composite position already illustrate construct dependence. The index uses 17 dimensions across four blocks. The remaining nine must remain visible as outcomes. The provisional review leaves the historical ordering unchanged, which establishes limited influence of that adjustment only.
+
+Before claiming scientific priority, conduct a reproducible search of multilingual content analysis, chart diffusion, repertoire overlap, weighting reversals and validation of automated annotation. Record search dates, query strings, inclusion rules and the closest studies. Compare their units, outcome, identification strategy and data overlap with this design. Distinguish novelty of the empirical result from the algebra of reweighting. No first-ever claim follows from the current evidence.
+
+\section{Integration decision}
+Retain one research programme with three linked questions. Where do the same narratives circulate? Which combinations change as repertoires turn over? How accurately are those combinations observed? Insert the chart-family comparison immediately after the reach result, the 55-market panel before the stream-weighted panel, and the human decision table before any cultural interpretation. Keep the validation protocol visibly prospective. The most informative negative outcome would be a disappearance of the reversal after error correction. That would localise an artefact of measurement and preserve the independently demonstrable result about distribution weights.
+
+\paragraph{Reconstruction note.}
+This assessment refers to the 31-page synthesis with source SHA-256
+\texttt{9e3ad8982c1e09848fdeed3670d305b5}\allowbreak\texttt{2583d245c5f149983554f7ba4857215c}.
+The two earlier versions were assessed through the supplied comparison and its accompanying audit. The new historical, family, annual and review calculations use the underlying observations. This plan preserves the distinction between findings, sensitivity analyses, external audit statements and prospective work.
+\end{document}
