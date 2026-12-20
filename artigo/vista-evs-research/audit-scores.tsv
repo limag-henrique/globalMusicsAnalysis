@@ -1,0 +1,261 @@
+id	confirmed	topic	Vertex	Qwen	R1	R2
+02MWAaffLxlfxAUY7c5dvx	False	explicitness	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	sexual_desire	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	sexual_innuendo	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	explicit_sexual_act	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	explicit_sexual_anatomy	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	romantic_affection	3.0	0	3	3
+02MWAaffLxlfxAUY7c5dvx	False	heartbreak	3.0	2	2	3
+02MWAaffLxlfxAUY7c5dvx	False	infidelity	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	transactional_sex	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	casual_sex	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	jealousy_possession	0.0	2	0	0
+02MWAaffLxlfxAUY7c5dvx	False	reciprocity	2.0	0	2	0
+02MWAaffLxlfxAUY7c5dvx	False	objectification	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	misogyny	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	sexual_agency	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	status_symbolization	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	commodification	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	money_reference	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	materialism	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	conspicuous_consumption	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	wealth_as_status	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	drugs_alcohol	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	crime	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	violence	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	weapons	0.0	0	0	0
+02MWAaffLxlfxAUY7c5dvx	False	territorial_identity	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	explicitness	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	sexual_desire	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	sexual_innuendo	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	explicit_sexual_act	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	explicit_sexual_anatomy	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	romantic_affection	3.0	2	2	3
+3Wrjm47oTz2sjIgck11l5e	True	heartbreak	3.0	2	3	2
+3Wrjm47oTz2sjIgck11l5e	True	infidelity	0.0	1	0	0
+3Wrjm47oTz2sjIgck11l5e	True	transactional_sex	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	casual_sex	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	jealousy_possession	1.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	reciprocity	1.0	1	3	0
+3Wrjm47oTz2sjIgck11l5e	True	objectification	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	misogyny	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	sexual_agency	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	status_symbolization	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	commodification	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	money_reference	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	materialism	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	conspicuous_consumption	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	wealth_as_status	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	drugs_alcohol	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	crime	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	violence	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	weapons	0.0	0	0	0
+3Wrjm47oTz2sjIgck11l5e	True	territorial_identity	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	explicitness	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	sexual_desire	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	sexual_innuendo	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	explicit_sexual_act	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	explicit_sexual_anatomy	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	romantic_affection	2.0	0	2	2
+5QO79kh1waicV47BqGRL3g	True	heartbreak	3.0	2	3	3
+5QO79kh1waicV47BqGRL3g	True	infidelity	0.0	1	0	0
+5QO79kh1waicV47BqGRL3g	True	transactional_sex	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	casual_sex	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	jealousy_possession	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	reciprocity	1.0	0	1	0
+5QO79kh1waicV47BqGRL3g	True	objectification	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	misogyny	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	sexual_agency	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	status_symbolization	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	commodification	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	money_reference	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	materialism	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	conspicuous_consumption	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	wealth_as_status	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	drugs_alcohol	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	crime	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	violence	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	weapons	0.0	0	0	0
+5QO79kh1waicV47BqGRL3g	True	territorial_identity	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	explicitness	0.0	0	0	1
+27OeeYzk6klgBh83TSvGMA	True	sexual_desire	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	sexual_innuendo	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	explicit_sexual_act	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	explicit_sexual_anatomy	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	romantic_affection	2.0	0	2	1
+27OeeYzk6klgBh83TSvGMA	True	heartbreak	3.0	2	3	3
+27OeeYzk6klgBh83TSvGMA	True	infidelity	0.0	0	1	1
+27OeeYzk6klgBh83TSvGMA	True	transactional_sex	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	casual_sex	0.0	0	0	1
+27OeeYzk6klgBh83TSvGMA	True	jealousy_possession	0.0	2	0	2
+27OeeYzk6klgBh83TSvGMA	True	reciprocity	1.0	0	2	0
+27OeeYzk6klgBh83TSvGMA	True	objectification	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	misogyny	1.0	0	1	0
+27OeeYzk6klgBh83TSvGMA	True	sexual_agency	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	status_symbolization	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	commodification	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	money_reference	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	materialism	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	conspicuous_consumption	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	wealth_as_status	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	drugs_alcohol	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	crime	0.0	0	1	0
+27OeeYzk6klgBh83TSvGMA	True	violence	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	weapons	0.0	0	0	0
+27OeeYzk6klgBh83TSvGMA	True	territorial_identity	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	explicitness	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	sexual_desire	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	sexual_innuendo	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	explicit_sexual_act	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	explicit_sexual_anatomy	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	romantic_affection	2.0	0	1	2
+37BZB0z9T8Xu7U3e65qxFy	True	heartbreak	3.0	2	1	3
+37BZB0z9T8Xu7U3e65qxFy	True	infidelity	0.0	0	2	0
+37BZB0z9T8Xu7U3e65qxFy	True	transactional_sex	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	casual_sex	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	jealousy_possession	1.0	2	3	0
+37BZB0z9T8Xu7U3e65qxFy	True	reciprocity	1.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	objectification	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	misogyny	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	sexual_agency	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	status_symbolization	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	commodification	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	money_reference	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	materialism	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	conspicuous_consumption	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	wealth_as_status	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	drugs_alcohol	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	crime	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	violence	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	weapons	0.0	0	0	0
+37BZB0z9T8Xu7U3e65qxFy	True	territorial_identity	0.0	0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	explicitness		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	sexual_desire		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	sexual_innuendo		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	explicit_sexual_act		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	explicit_sexual_anatomy		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	romantic_affection		0	3	2
+3mfER4ORePHvN35cbZ3dkV	True	heartbreak		2	2	1
+3mfER4ORePHvN35cbZ3dkV	True	infidelity		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	transactional_sex		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	casual_sex		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	jealousy_possession		1	0	0
+3mfER4ORePHvN35cbZ3dkV	True	reciprocity		0	1	0
+3mfER4ORePHvN35cbZ3dkV	True	objectification		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	misogyny		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	sexual_agency		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	status_symbolization		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	commodification		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	money_reference		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	materialism		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	conspicuous_consumption		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	wealth_as_status		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	drugs_alcohol		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	crime		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	violence		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	weapons		0	0	0
+3mfER4ORePHvN35cbZ3dkV	True	territorial_identity		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	explicitness		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	sexual_desire		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	sexual_innuendo		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	explicit_sexual_act		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	explicit_sexual_anatomy		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	romantic_affection		0	3	2
+321yySUTzRXUbzkRTeTzDB	True	heartbreak		2	3	3
+321yySUTzRXUbzkRTeTzDB	True	infidelity		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	transactional_sex		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	casual_sex		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	jealousy_possession		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	reciprocity		0	3	0
+321yySUTzRXUbzkRTeTzDB	True	objectification		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	misogyny		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	sexual_agency		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	status_symbolization		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	commodification		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	money_reference		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	materialism		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	conspicuous_consumption		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	wealth_as_status		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	drugs_alcohol		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	crime		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	violence		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	weapons		0	0	0
+321yySUTzRXUbzkRTeTzDB	True	territorial_identity		0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	explicitness	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	sexual_desire	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	sexual_innuendo	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	explicit_sexual_act	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	explicit_sexual_anatomy	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	romantic_affection	3.0	0	2	2
+5wANPM4fQCJwkGd4rN57mH	True	heartbreak	3.0	3	2	3
+5wANPM4fQCJwkGd4rN57mH	True	infidelity	0.0	1	2	0
+5wANPM4fQCJwkGd4rN57mH	True	transactional_sex	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	casual_sex	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	jealousy_possession	0.0	0	2	0
+5wANPM4fQCJwkGd4rN57mH	True	reciprocity	0.0	1	1	0
+5wANPM4fQCJwkGd4rN57mH	True	objectification	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	misogyny	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	sexual_agency	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	status_symbolization	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	commodification	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	money_reference	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	materialism	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	conspicuous_consumption	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	wealth_as_status	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	drugs_alcohol	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	crime	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	violence	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	weapons	0.0	0	0	0
+5wANPM4fQCJwkGd4rN57mH	True	territorial_identity	0.0	1	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	explicitness	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	sexual_desire	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	sexual_innuendo	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	explicit_sexual_act	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	explicit_sexual_anatomy	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	romantic_affection	2.0	0	3	1
+5CZ40GBx1sQ9agT82CLQCT	True	heartbreak	3.0	0	2	3
+5CZ40GBx1sQ9agT82CLQCT	True	infidelity	2.0	3	3	3
+5CZ40GBx1sQ9agT82CLQCT	True	transactional_sex	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	casual_sex	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	jealousy_possession	2.0	3	2	0
+5CZ40GBx1sQ9agT82CLQCT	True	reciprocity	0.0	2	1	0
+5CZ40GBx1sQ9agT82CLQCT	True	objectification	0.0	2	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	misogyny	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	sexual_agency	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	status_symbolization	0.0	0	2	0
+5CZ40GBx1sQ9agT82CLQCT	True	commodification	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	money_reference	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	materialism	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	conspicuous_consumption	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	wealth_as_status	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	drugs_alcohol	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	crime	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	violence	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	weapons	0.0	0	0	0
+5CZ40GBx1sQ9agT82CLQCT	True	territorial_identity	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	explicitness	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	sexual_desire	1.0	0	1	0
+3H7ihDc1dqLriiWXwsc2po	True	sexual_innuendo	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	explicit_sexual_act	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	explicit_sexual_anatomy	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	romantic_affection	2.0	0	1	3
+3H7ihDc1dqLriiWXwsc2po	True	heartbreak	3.0	2	2	2
+3H7ihDc1dqLriiWXwsc2po	True	infidelity	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	transactional_sex	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	casual_sex	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	jealousy_possession	0.0	1	0	0
+3H7ihDc1dqLriiWXwsc2po	True	reciprocity	1.0	0	2	0
+3H7ihDc1dqLriiWXwsc2po	True	objectification	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	misogyny	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	sexual_agency	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	status_symbolization	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	commodification	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	money_reference	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	materialism	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	conspicuous_consumption	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	wealth_as_status	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	drugs_alcohol	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	crime	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	violence	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	weapons	0.0	0	0	0
+3H7ihDc1dqLriiWXwsc2po	True	territorial_identity	0.0	0	0	0

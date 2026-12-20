@@ -1,0 +1,129 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,amsmath,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{085651}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Shared Songs, Shared Stories? Supplement}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill Supplementary material}\par\hrule
+\section*{Market selection and reproducibility}
+For each of the $\binom{24}{6}=134{,}596$ six-market subsets we average the 15 pairwise differences in stream overlap between love and loss and all other rated tracks. Every pair receives equal weight. The illustration comprises the Netherlands, Romania, Sweden, Germany, Italy and Spain.
+\begin{center}\includegraphics[width=.9\linewidth]{selection.pdf}\end{center}
+{\small\textbf{Figure S1.} Six-market means in 2021, in bins of half a percentage point. The solid line marks the illustrated group and the dashed line the full panel. Only 691 groups (0.51\%) had an equal or smaller gap. This is a descriptive rank among overlapping subsets.}
+
+\subsection*{Reconstructing the comparisons}
+The script \texttt{conference.py} reads \texttt{recordings.parquet} and seeds NumPy's default random generator once per year with that year. For each side of each pair we draw 2,000 hypergeometric counts. We then draw 1,000 size-matched catalogues followed by 1,000 catalogues matched for both size and reach. The latter preserve the exact count of IDs at each reach from one to 24 markets.
+
+For each matched catalogue, rank its IDs by mean within-market stream share, including zeros. Sum each leader's pairwise minimum shares across all 276 pairs. Divide the sum for the ten leaders by the corresponding sum for the full draw. This is a ratio of totals. The same draws supply both matched distributions in Table 7.
+
+\subsection*{Source records}
+\textbf{Charts.} Seufitelli et al. (2023), MGD+, \href{https://doi.org/10.5281/zenodo.8086643}{Zenodo record 8086643}. We checked the deposited \texttt{MGDplus.zip} against Zenodo's MD5 and compared regional CSVs by SHA-256. Each of the 72 regional CSV entries in the ZIP matched a checksum in the local normalisation manifest. All 69 local regional CSVs also matched the manifest. File counts are distinct from the 24 markets retained for analysis.
+
+\textbf{Ratings.} The project manifest \texttt{research/article/analysis-final/manifest.json} records the database snapshot at 2026-10-11 23:39:03 UTC. It selects the latest eligible classification for the matching lyric hash and model, taxonomy and prompt identifiers listed on page 3 of this supplement. The snapshot does not establish the date of each API call.
+
+{\small\textbf{Analysis input.} SHA-256 of \texttt{recordings.parquet}\\
+\texttt{b40172b8e841628d9683b7513868f1bbaa7219c49f8f892502de00c5cf242331}}
+
+\newpage
+{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill Two-reader audit}\par\hrule
+\section*{Which recordings can be compared?}
+The 20 December 2026 JSON export contains 40 current reviews. Twenty were already in the 19 December export. We retained the 20 new current reviews, excluding a superseded review of \emph{WITHOUT YOU}. We checked both JSON exports against their CSV counterparts by review ID and dimension. Readers 1 and 2 correspond to participant codes 2 and 3. Each provided ten scores per dimension. The recorded exposure flag does not establish independent blinding, complete lyrics or absence of prior knowledge.
+
+\textbf{Table S1.} Scores for affection and heartbreak, in that order, on the 0--3 scale. Bold pairs meet both thresholds. Dashes indicate that the reviewed Spotify ID lacks a corresponding historical Vertex rating. The last column gives each matched ID's original contribution to mean overlap in percentage points.
+\begin{center}
+\newcommand{\yes}[1]{\textbf{#1}}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Reviewed track & Vertex & Qwen & Reader 1 & Reader 2 & Points\\\midrule
+Beggin' &\yes{3,3}&\yes{2,2}&\yes{2,3}&\yes{3,2}&4.70\\
+Heat Waves$^*$ &\yes{3,3}&0,2&\yes{3,2}&\yes{3,3}&4.58\\
+Save Your Tears &\yes{2,3}&0,2&\yes{2,3}&\yes{2,3}&3.52\\
+WITHOUT YOU &\yes{2,3}&0,2&\yes{2,3}&1,3&2.71\\
+Save Your Tears (remix) &\yes{2,3}&0,2&1,1&\yes{2,3}&2.28\\
+drivers license &\yes{3,3}&0,3&\yes{2,2}&\yes{2,3}&1.49\\
+traitor &\yes{2,3}&0,0&\yes{3,2}&1,3&1.22\\
+Breaking Me &\yes{2,3}&0,2&1,2&\yes{3,2}&1.13\\\midrule
+Where Are You Now &--&0,2&\yes{3,2}&2,1&--\\
+Wasted Love (JJ) &--&0,2&\yes{3,3}&\yes{2,3}&--\\\bottomrule
+\end{tabular}
+\end{center}
+$^*$ Reader 2 marked the identity uncertain. The other 19 reviews confirmed identity. The reviewed \emph{Where Are You Now} has the same credited artists but a different Spotify ID. JJ's \emph{Wasted Love} differs from the chart leader by Ofenbach featuring Lagique. Both original chart labels remain fixed. The two versions of \emph{Save Your Tears} count separately and may share lyrical material.
+
+\subsection*{All ten tracks with identical stored text hashes across readers and Qwen}
+The review export identifies \texttt{Qwen3.5-4B-Q4\_K\_M} and prompt \texttt{research-26-topics-v1}. Reader 1 flagged eight tracks, Reader 2 seven, and Qwen one. The readers had five joint positives, five disagreements and no joint negatives. Their positive agreement was $2(5)/(8+7)=66.7\%$. Their binary $\kappa$ was $-0.316$. Qwen scored affection below 2 on nine tracks, despite scoring heartbreak at least 2 on nine.
+
+\textbf{Table S2.} Full ten-track comparison. Ordinal statistics use 260 cells. Focal correlations use 20 cells. The final two columns use one binary decision per track.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Pair & $\rho$ all & $\rho$ focal & Exact & $\kappa_w$ & Joint matches & Joint $\kappa$\\\midrule
+Qwen / Reader 1 & .497&.030&218&.422&3/10&.054\\
+Qwen / Reader 2 & .453&.391&227&.459&4/10&.091\\
+Reader 1 / Reader 2 & .677&$-.055$&226&.577&5/10&$-.316$\\\bottomrule
+\end{tabular}
+\end{center}
+The two readers agreed exactly on 226 cells, including 217 joint zeros. Agreement on the two focal scores alone was 7/20. High pooled agreement can coexist with substantially different judgements about love and loss.
+
+\newpage
+{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill Robustness and historical evidence}\par\hrule
+\section*{How sensitive are the comparisons?}
+Spearman correlations use average ranks for ties. Linear weights for Cohen's $\kappa$ equal $1-|x-y|/3$ for ordinal scores. The binary rule requires both scores to reach 2. We report descriptive statistics only. Scores repeat within tracks, themes differ in prevalence, and the matched IDs were selected for prominence among Vertex positives.
+
+\textbf{Table S3.} Sensitivity of pooled Spearman correlations. The omission range drops one whole track at a time from the eight. The final column excludes \emph{Heat Waves} only. These ranges are diagnostics, not confidence intervals.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Pair & Eight IDs & Leave one out & Seven confirmed IDs\\\midrule
+Vertex / Qwen & .450 & .397--.476 & .461\\
+Vertex / Reader 1 & .834 & .814--.870 & .815\\
+Vertex / Reader 2 & .712 & .685--.807 & .699\\
+Qwen / Reader 1 & .509 & .460--.552 & .528\\
+Qwen / Reader 2 & .436 & .399--.483 & .434\\
+Reader 1 / Reader 2 & .649 & .627--.712 & .629\\\bottomrule
+\end{tabular}
+\end{center}
+The eight IDs accounted for 54.7\% of the original thematic overlap. Keeping the four joint positives and enumerating all assignments of the other four yielded top-ten fractions from 61.71\% to 65.68\%. The leading ten were selected again after each change. These are local substitutions, not estimates from a fully rescored catalogue. The matched simulations in Table 7 refer to the original labels.
+
+A different text hash can reflect formatting, transcription or content. No exact four-source text match was available. We cannot attribute disagreements solely to model quality or estimate population precision, recall or specificity. A broader audit should sample positives and negatives across languages and reach, supply identical verified texts, and adjudicate after independent scoring.
+
+\subsection*{Separate historical checks}
+The 11 October 2026 UTC database snapshot records Vertex AI model ID \texttt{gemini-3.8-flash}, taxonomy \texttt{lyrics-classification-v1} and prompt \texttt{lyrics-classification-prompt-v2}. This timestamp identifies the database state. Individual inference dates and exact requests are unavailable in the extract. We reused ratings without new inference.
+
+Only 98 recordings in the wider archive matched across Gemini and Qwen3.5-4B on Spotify ID and stored lyric hash. Matching verifies the stored version but cannot establish text completeness or representativeness.
+
+\textbf{Table S4.} Historical model comparison at threshold 2.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & Qwen positive & Qwen negative & Total\\\midrule
+Gemini positive &10&15&25\\
+Gemini negative &9&64&73\\\midrule
+Total &19&79&98\\\bottomrule
+\end{tabular}
+\end{center}
+The models agree in 74 of 98 cases (75.5\%), including 64 joint negatives. Only 10 of the 34 recordings flagged by either model appear in both positive sets (Jaccard 29.4\%). Positive agreement, $2(10)/(25+19)=45.5\%$, and Cohen's $\kappa=0.30$ temper the overall figure. Neither model supplies ground truth.
+
+Seven readers supplied 78 historical reviews of 47 recordings for Vertex. Thirty reviews followed exposure to the model answer. Thirteen reviews had confirmed identity, a matching text hash and no reported exposure. All 13 were classified as negative under the joint rule by both the reader and the model. Either theme could still meet the threshold on its own. Across all 78 reviews, readers and Gemini agreed on 11 positives and 63 negatives, with four model-only positives. Repeated and exposed reviews cannot establish precision or sensitivity for the focal class.
+
+
+\newpage
+{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill Coverage and replication}\par\hrule
+\section*{What falls outside the rated population?}
+\textbf{Table S5.} {Coverage of imported chart streams and mean characteristics of rated / unrated recordings. Reach counts markets per identifier. Days and streams (millions) are per market--identifier row.}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Year & Rated streams & Reach & Days & Streams (millions)\\\midrule
+2019&67.94\%&2.25 / 2.80&36.3 / 44.2&1.18 / 1.45\\
+2020&70.97\%&2.20 / 2.30&35.4 / 41.1&1.15 / 1.37\\
+2021&72.94\%&2.15 / 2.13&36.1 / 38.2&1.16 / 1.37\\\bottomrule
+\end{tabular}
+\end{center}
+Unrated recordings spent longer on charts and attracted more streams on average in each year. Differences in reach narrowed. If missing ratings also vary with language or narrative, estimates for the rated population may differ systematically from full-chart results.
+
+\subsection*{Reproducing the reader analysis}
+The de-identified score table \texttt{audit-scores.tsv} contains one row per track and topic, without names, lyrics or free-text comments. A blank Vertex score means no exact ID match. Run \texttt{audit\_readers.py} after \texttt{conference.py} to regenerate \texttt{audit-agreement.tsv} and \texttt{audit-scenarios.tsv}.
+
+\textbf{Agreement.} The subset column gives the number of tracks. Read the scale column before interpreting a coefficient. The all and focal rows pool 26 and two scores per track respectively. The affection and heartbreak rows use one ordinal score each. The joint row uses one binary outcome. Empty correlation fields denote constant inputs. For example, every matched Vertex heartbreak score is 3.
+
+\textbf{Scenarios.} We change only the named subset of IDs in the 2021 panel. We recompute both denominators, market shares, pairwise overlap, the top ten and the exclusion distances. A requirement that both readers endorse a track is a sensitivity rule, not adjudication. The four digits following each resolution label indicate which disputed IDs, sorted by Spotify ID, retain a positive label. A one denotes inclusion.
+
+\textbf{Text alignment.} The optional export check compares the original JSON and CSV scores and verifies text hashes against the historical native-ID archive. The public score table omits personal metadata. Results from the ten tracks should remain separate from the 98 historical matches and the older human reviews because the selection and text matching rules differ.
+\end{document}

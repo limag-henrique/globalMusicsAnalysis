@@ -1,21 +1,25 @@
 # Shared Songs, Shared Stories? Cultural Commonality across 24 European Music Markets
 
-[Resumo em inglês, 265 palavras](abstract.txt) · [Artigo de oito páginas](../vista-evs-2027/paper.pdf) · [Fonte LaTeX](paper.tex) · [Ficha de leitura independente](leitura.html)
+[Resumo em inglês, 275 palavras](abstract.txt) · [Artigo de oito páginas](../vista-evs-2027/paper.pdf) · [Fonte LaTeX](paper.tex) · [Ficha de leitura independente](leitura.html)
 
 O [formulário](https://forms.gle/wMXT9foJt7JZFVuZ6) recebe título e resumo em campos separados. Consulte o [edital](https://www.vistavalues.eu/events/vista-general-meeting-and-evs-conference-2027/). Não houve envio.
 
 ## Reprodução da versão de submissão
 
-Nesta pasta, execute os comandos abaixo com NumPy, pandas, PyArrow e Tectonic. O PDF utiliza também a figura existente selection.pdf. O script lê apenas [o arquivo de gravações](recordings.parquet). As tabelas do artigo são transcritas, portanto confira os números se alterar a base. A auditoria histórica dos modelos é separada e usa models.py.
+Nesta pasta, execute os comandos abaixo com NumPy, pandas, SciPy, PyArrow e Tectonic. O script requer também Matplotlib e gera [a dispersão](exclusion.pdf) e [os 276 pares](exclusion-2021.tsv). O [suplemento](supplement-selection.pdf) usa o histograma selection.pdf e pode ser recompilado com `tectonic supplement-selection.tex`. O script lê apenas [o arquivo de gravações](recordings.parquet). As tabelas do artigo são transcritas, portanto confira os números se alterar a base. A auditoria histórica dos modelos é separada e usa models.py.
 
 ~~~powershell
 ../../.venv/Scripts/python.exe conference.py
+../../.venv/Scripts/python.exe audit_readers.py
+tectonic supplement-selection.tex
 tectonic paper.tex --outdir ../vista-evs-2027
 ~~~
 
-- [Experimentos](conference.py) e [resultados anuais](conference-results.tsv). T indica afeto e desilusão e R indica as demais gravações avaliadas. As medidas de sobreposição estão em porcentagem e as distâncias em pontos percentuais. O gerador NumPy usa o ano como semente.
+- [Experimentos](conference.py) e [resultados anuais](conference-results.tsv). T indica afeto e desilusão e R indica as demais gravações avaliadas. As medidas de sobreposição estão em porcentagem e as distâncias em pontos percentuais. shared_ids e union_ids são as médias da interseção e da união por par. before e after medem a distância mediana antes e depois da exclusão no limiar 2. Os sufixos 1 e 3 indicam os limiares alternativos. As colunas top10_ informam os percentis da participação das dez líderes na sobreposição nos mesmos sorteios de tamanho e alcance. O gerador NumPy usa o ano como semente.
 - [Combinações de temas](conference-topics.tsv) com pelo menos mil gravações no ano. A diferença compara cada combinação ao próprio complemento.
-- [Dez líderes por ano e grupo](conference-hits.tsv). As duas últimas colunas são frações de 0 a 1 relativas às reproduções e à contribuição absoluta para a sobreposição. A revisão humana independente permanece em aberto na seção 7 do LaTeX.
+- [Dez líderes por ano e grupo](conference-hits.tsv). As duas últimas colunas são frações de 0 a 1 relativas às reproduções e à contribuição absoluta para a sobreposição. A seção 7 incorpora as duas leituras de dezembro e separa a concordância entre fontes do impacto sobre o resultado.
+- [Notas sem nomes e sem textos livres](audit-scores.tsv), [concordância e correlações](audit-agreement.tsv), [cenários de substituição](audit-scenarios.tsv) e [código](audit_readers.py). A1 e A2 correspondem a R1 e R2. A coluna subset indica o número de músicas. A análise de dez faixas compara Qwen e os dois avaliadores. Oito IDs coincidem com os do Vertex e sete têm identidade confirmada pelos dois leitores. Os hashes do Vertex diferem nos oito casos. Valores ausentes não são zeros.
+- A opção `--exports D:/Downloads` de audit_readers.py reconstrói as notas a partir dos quatro arquivos de 19 e 20 de dezembro de 2026 e do arquivo histórico de classificações. A reprodução padrão usa a tabela sem nomes. As 16 resoluções variam os quatro casos discordantes em ordem de ID. O controle com sete IDs conserva o rótulo Vertex em Heat Waves.
 - [Atlas do estudo amplo](atlas.html) e [versão histórica](../historical/vista-evs-drafts/europe-24/paper.pdf).
 
 ## Histórico da versão anterior de 16 páginas

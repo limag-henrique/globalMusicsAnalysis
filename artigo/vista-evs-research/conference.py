@@ -49,11 +49,22 @@ def overlap(x):
     return (np.sort(shares(x), axis=1).sum(axis=0) * np.arange(23, -1, -1)).sum() / 276
 
 
-def decompose(x, ids, year, label, out):
-    p = shares(x)
+def components(p):
     mass = p.mean(axis=1)
     order = np.argsort(-mass, kind="stable")
     contribution = np.sort(p, axis=1) @ np.arange(23, -1, -1) / 276
+    return mass, order, contribution
+
+
+def matched_metrics(x):
+    _, order, contribution = components(shares(x))
+    total = contribution.sum()
+    return total, contribution[order[:10]].sum() / total
+
+
+def decompose(x, ids, year, label, out):
+    p = shares(x)
+    mass, order, contribution = components(p)
     top = order[:10]
     for i in top:
         leaders.append((year, label, ids[i], mass[i], contribution[i]))
@@ -73,7 +84,7 @@ def decompose(x, ids, year, label, out):
     return pairs
 
 
-def exclusion(present, both, rng, out):
+def exclusion(present, both, cut, rng, out):
     n = present.sum(axis=0)
     h = present[both].sum(axis=0)
     common = (present.T @ present)[left, right]
@@ -82,10 +93,17 @@ def exclusion(present, both, rng, out):
     for i in (left, right):
         size = n[i] - common
         sides.append((h[i] - hits) / size)
-        draws.append(rng.hypergeometric(h[i], n[i] - h[i], size, size=(2000, 276)) / size)
+        if cut == 2:
+            draws.append(rng.hypergeometric(h[i], n[i] - h[i], size, size=(2000, 276)) / size)
     before = abs(h[left] / n[left] - h[right] / n[right])
     after = abs(sides[0] - sides[1])
+    if cut != 2:
+        out[f"before{cut}"] = 100 * np.median(before)
+        out[f"after{cut}"] = 100 * np.median(after)
+        return
     out.update(
+        shared_ids=hits.mean(),
+        union_ids=(h[left] + h[right] - hits).mean(),
         jaccard=100 * np.mean(hits / (h[left] + h[right] - hits)),
         before=100 * np.median(before),
         after=100 * np.median(after),
@@ -93,7 +111,52 @@ def exclusion(present, both, rng, out):
         random=100 * np.median(abs(draws[0] - draws[1]), axis=1).mean(),
     )
     ix = np.flatnonzero((left == markets.index("NL")) & (right == markets.index("RO")))[0]
-    print("NL RO", [(n[j], h[j]) for j in (left[ix], right[ix])], common[ix], hits[ix])
+    out.update(
+        nl_ro_gap=100 * after[ix],
+        at_most_nl_ro=(after <= after[ix]).sum(),
+        within_one=(after <= 0.01).sum(),
+    )
+    if out["year"] == 2021:
+        pairs = pd.DataFrame(
+            dict(
+                a=np.array(markets)[left],
+                b=np.array(markets)[right],
+                before=100 * before,
+                after=100 * after,
+            )
+        )
+        pairs.to_csv(ROOT / "exclusion-2021.tsv", sep="\t", index=False)
+        plot_exclusion(before * 100, after * 100, ix)
+
+
+def plot_exclusion(before, after, ix):
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(5.2, 3.55), layout="constrained")
+    limit = np.ceil(max(before.max(), after.max()))
+    ax.plot([0, limit], [0, limit], "--", color="#555555", lw=1)
+    ax.scatter(before, after, s=13, color="#085651", alpha=0.65, lw=0)
+    ax.scatter(before[ix], after[ix], color="#ab4126", marker="D", s=42, zorder=4)
+    ax.annotate(
+        "Netherlands–Romania",
+        (before[ix], after[ix]),
+        xytext=(0.43, 0.10),
+        textcoords="axes fraction",
+        color="#913719",
+        arrowprops=dict(arrowstyle="->", color="#913719"),
+        fontsize=10,
+    )
+    ax.set(
+        xlabel="Before exclusion (percentage points)",
+        ylabel="After exclusion (percentage points)",
+        xlim=(-0.4, limit),
+        ylim=(-0.45, limit),
+    )
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_axisbelow(True)
+    ax.grid(color="#e9ecec", linewidth=0.6)
+    fig.savefig(ROOT / "exclusion.pdf", metadata={"CreationDate": None})
+    plt.close(fig)
 
 
 def analyse(year, data):
@@ -111,9 +174,11 @@ def analyse(year, data):
     scores = df.drop_duplicates("id").set_index("id").loc[frame.index]
     topics = scores.loc[:, "explicitness":"territorial_identity"]
     assert topics.shape[1] == 26 and topics.notna().all().all()
+    present = (x > 0).astype(int)
     for cut in (1, 2, 3):
         a, b = scores.romantic_affection >= cut, scores.heartbreak >= cut
         flag = a & b
+        exclusion(present, flag.to_numpy(), cut, rng, out)
         out[f"cut{cut}"] = 100 * (overlap(x[flag]) - overlap(x[~flag]))
         if cut == 2:
             both = flag.to_numpy()
@@ -142,7 +207,6 @@ def analyse(year, data):
         six=selected,
         below=(all_six <= selected + 1e-12).sum(),
     )
-    exclusion((x > 0).astype(int), both, rng, out)
     rest = x[~both]
     draws = [overlap(rest[rng.choice(len(rest), both.sum(), replace=False)]) for _ in range(1000)]
     out["p025"], out["median"], out["p975"] = 100 * np.quantile(draws, [0.025, 0.5, 0.975])
@@ -153,12 +217,15 @@ def analyse(year, data):
         if n
     ]
     matched = [
-        overlap(rest[np.concatenate([rng.choice(pool, n, replace=False) for pool, n in strata])])
+        matched_metrics(
+            rest[np.concatenate([rng.choice(pool, n, replace=False) for pool, n in strata])]
+        )
         for _ in range(1000)
     ]
-    out["reach025"], out["reachMedian"], out["reach975"] = 100 * np.quantile(
-        matched, [0.025, 0.5, 0.975]
-    )
+    for prefix, values in zip(("reach", "top10_"), np.asarray(matched).T, strict=True):
+        out[prefix + "025"], out[prefix + "Median"], out[prefix + "975"] = 100 * np.quantile(
+            values, [0.025, 0.5, 0.975]
+        )
     for i, j in combinations(topics, 2):
         mask = (topics[i] >= 2) & (topics[j] >= 2)
         if mask.sum() >= 1000:
