@@ -1,0 +1,7 @@
+Of 2,004 Spotify track IDs that Gemini flagged for misogyny in European charts, 815 (40.7%) fell outside a screen requiring both sexual explicitness and objectification. What does that screen capture, and how far do the flagged tracks travel?
+
+We examined daily Spotify Top 200 charts in 24 European markets from 2019 to 2021. Of 50,359 distinct IDs, 38,579 had lyric ratings. Gemini assigned substantial or central scores for both dimensions to 2,289 IDs (5.93%). It flagged misogyny in 45.7% of tracks with objectification alone and 4.4% of those with explicitness alone. These labels come from one model. They cannot establish whom the lyrics objectify.
+
+In 2020 the jointly flagged tracks accounted for a larger share of streams than of rated tracks in 20 markets. Removing ten hits reduced that number to four. The hits drew 39.45% of category streams, within the range commonly seen in simulations matching catalogue size and geographic reach.
+
+In a separate audit of 98 identical texts, Gemini and Qwen agreed on 94 decisions but shared only one positive. Positive agreement was 33.3%. Seven readers contributed 118 reviews of 77 items. Readers also differed over objectification. We propose a blinded test of who is portrayed, whose choices count and how the narrative frames the encounter. An appendix ranks 68 markets under three thresholds.

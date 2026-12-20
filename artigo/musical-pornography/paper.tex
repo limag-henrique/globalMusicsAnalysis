@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,top=18mm,bottom=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,xcolor,amsmath,multicol,booktabs,hyperref}
+\definecolor{blue}{HTML}{21468B}
+\definecolor{red}{HTML}{AE1C28}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Musical Pornography? Sexual Explicitness, Objectification and the Limits of Agreement in 24 European Spotify Markets}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\columnsep}{7mm}
+\setlength{\multicolsep}{6pt}\setlength{\emergencystretch}{2em}
+\newcommand{\band}[1]{{\sffamily\small\bfseries\color{blue}MUSICAL PORNOGRAPHY?\hfill\color{red}#1\par}\color{blue}\hrule\color{black}\medskip}
+\newcommand{\head}[2]{\newpage\band{#1}{\huge\bfseries\color{blue}#2\par}\smallskip}
+\newcommand{\sub}[1]{\par{\large\bfseries\color{blue}#1}\par\nobreak}
+\newcommand{\capfig}[3]{\par\centerline{\includegraphics[width=#2\linewidth]{#1.pdf}}\refstepcounter{figure}{\small\textbf{\color{blue}Figure \thefigure.} #3\par}\medskip}
+\newcommand{\cols}{\begin{multicols}{2}\raggedcolumns}
+\newcommand{\done}{\end{multicols}}
+\newcommand{\lead}[1]{{\large\color{blue}#1\par}\smallskip}
+\begin{document}
+{\sffamily\small\bfseries\color{blue}EUROPE\quad 2019--2021\hfill\color{red}INTERNATIONAL ATLAS\quad 68 MARKETS\par}
+{\color{blue}\hrule}\bigskip
+{\fontsize{34}{38}\selectfont\bfseries\color{blue}Musical Pornography?\par}
+{\LARGE\raggedright\bfseries Sexual Explicitness, Objectification and the Limits of Agreement in 24 European Spotify Markets\par}
+\medskip
+\sub{Abstract}
+Of 2,004 Spotify track IDs that Gemini flagged for misogyny in European charts, 815 (40.7\%) fell outside a screen requiring both sexual explicitness and objectification. What does that screen capture, and how far do the flagged tracks travel?
+
+We examined daily Spotify Top 200 charts in 24 European markets from 2019 to 2021. Of 50,359 distinct IDs, 38,579 had lyric ratings. Gemini assigned substantial or central scores for both dimensions to 2,289 IDs (5.93\%). It flagged misogyny in 45.7\% of tracks with objectification alone and 4.4\% of those with explicitness alone. These labels come from one model. They cannot establish whom the lyrics objectify.
+
+In 2020 the jointly flagged tracks accounted for a larger share of streams than of rated tracks in 20 markets. Removing ten hits reduced that number to four. The hits drew 39.45\% of category streams, within the range commonly seen in simulations matching catalogue size and geographic reach.
+
+In a separate audit of 98 identical texts, Gemini and Qwen agreed on 94 decisions but shared only one positive. Positive agreement was 33.3\%. Seven readers contributed 118 reviews of 77 items. Readers also differed over objectification. We propose a blinded test of who is portrayed, whose choices count and how the narrative frames the encounter. An appendix ranks 68 markets under three thresholds.
+
+\smallskip{\small\textbf{Keywords}\quad Lyrics, gender, sexual agency, misogyny, music charts, annotation reliability.}
+\medskip{\color{blue}\hrule}
+\cols
+\sub{1.\quad What travels with a hit?}
+In 2020, \emph{The Box} reached the daily charts of every market in our panel. Its reach is easy to count. What listeners across Europe heard in the words poses a harder question. A narrator can describe desire, disregard a partner's wishes or quote someone else doing so. Which of these would a reader call degrading?
+
+We put a question mark after \emph{musical pornography} because the phrase bundles several judgments. We separate the depiction of sex from the treatment of a person as an object. We then ask how those judgments relate to misogyny and to the expression of sexual choice.
+
+A chart offers two views of circulation. Counting each track once describes the range of material among hits. Counting plays gives a handful of popular recordings much more influence. We use both views to ask how widely the same portrayals circulate.
+
+A shared recording gives listeners a possible point of reference. Whether they interpret it alike, feel represented or feel excluded remains a question for listener research.
+\done
+\medskip
+{\sffamily\bfseries\color{blue}Of the 2,004 European IDs flagged for misogyny by Gemini\par}
+{\color{blue}\rule{.5933\linewidth}{10pt}\color{red}\rule{.4066\linewidth}{10pt}\par}
+{\sffamily\small\color{blue}\textbf{1,189} also meet the joint screen\hfill\color{red}\textbf{815} fall outside it\par}
+\head{02\quad CONCEPTS AND DATA}{Who gets to choose?}
+\lead{An explicit account of mutual desire and a boast about treating someone as a possession can receive very different scores.}
+\cols
+\sub{2.\quad Four judgments}
+Consider two imagined scenes. In one, two people describe what they want and decide together. In the other, a narrator treats a partner as a prize to display. The first can be explicit while leaving both people free to choose. The second can reduce someone to an object without describing sex at all.
+
+Nussbaum (1995) distinguishes using someone as a tool from denying their autonomy. Primack et al. (2009) distinguish degrading from non-degrading sexual portrayals in music. These distinctions guide our reading of four separate scores.
+
+\textbf{Explicitness} concerns direct sexual content. \textbf{Objectification} concerns treating a person as an object. \textbf{Misogyny} concerns hostility or contempt directed at women. \textbf{Sexual agency} concerns expressing and acting on one's own choices. A speaker may claim agency while denying it to someone else.
+
+Betti et al. (2023) studied gender bias in English lyrics. MiSonGyny participants have examined misogyny in Spanish lyrics and the detection of gender stereotypes (Ramos et al., 2025, Rodrigo-Ginés and Chamorro-Padial, 2026). We connect these questions to the circulation of individual chart entries and examine where readers disagree.
+\columnbreak
+\sub{3.\quad From charts to labels}
+We summed daily Top 200 streams from MGD+ (Seufitelli et al., 2023) by Spotify track ID, market and year. Each of the same 24 markets had at least 350 observed days, 300 rated IDs and 50\% ID coverage in each year. A remix can have its own ID.
+
+Of 133,155 market--ID--year observations, 98,927 had scores. Rated IDs covered 76.61\% of distinct IDs and 70.65\% of streams. We restrict both denominators to rated entries. An unrated song could qualify.
+
+The 11 October 2026 archive contains Gemini 3.8 Flash ratings from Vertex AI for 26 dimensions (taxonomy v1, prompt v2). The ordered scale runs from absent (0) through incidental (1) and substantial (2) to central (3). We reused stored scores.
+
+Our exploratory \textbf{joint screen} requires scores of at least 2 on both explicitness and objectification. We apply the same cutoff separately to misogyny and agency. Every European ID counts once in the overall analysis and once in each market it entered for the market profiles.
+
+The two qualifying scores can refer to different people or different scenes. Neither establishes that the person objectified is a woman or that the narrator endorses the portrayal.
+\done
+\sub{How much does the definition change the count?}
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Minimum on both scales & European IDs & Share & IDs per 1,000\\\midrule
+1\quad Incidental & 6,577 & 17.05\% & 170.5\\
+\textbf{2\quad Substantial} & \textbf{2,289} & \textbf{5.93\%} & \textbf{59.3}\\
+3\quad Central & 165 & 0.43\% & 4.3\\\bottomrule
+\end{tabular*}
+\end{center}
+The 38,579 IDs correspond to 37,757 distinct lyric hashes. Two hashes have conflicting joint decisions across IDs. Counting each hash once gives 2,257 to 2,259 positives (5.98\% rounded), depending on how we resolve those conflicts. The threshold matters much more here than the choice between IDs and hashes.
+\head{03\quad EUROPEAN FINDINGS}{What the joint screen misses}
+\lead{Gemini flagged 402 tracks for misogyny among the 880 with substantial objectification and little or no explicit content.}
+\capfig{profiles}{1}{Within each group, the bars show the percentage of rated IDs scoring at least 2 on misogyny or sexual agency. Both scales run from 0 to 55\%. The word \emph{only} refers to the two screening dimensions. An ID can carry both additional labels.}
+\cols
+\sub{4.\quad The missing 815}
+Gemini marked 3,609 IDs for explicitness and 3,169 for objectification. Of the 2,289 IDs where these judgments coincided, it marked 1,189 for misogyny. A search confined to this intersection would recover just under three in five of the model's 2,004 misogyny flags.
+
+Where are the other 815? Almost half sit in the objectification-only group. Another 58 sit in the explicitness-only group. The remaining 355 come from the largest group, where neither score reached 2. Even the low rate of 1.04\% in that group accounts for hundreds of IDs.
+
+The contrast between the two middle rows is particularly clear. Among tracks with just one of the two labels, misogyny appears about ten times as often with objectification as with explicitness. A search for explicit content alone would miss much of what the model identifies as degrading.
+\columnbreak
+\sub{Whose agency?}
+The pattern reverses for sexual agency. Gemini assigned that label to 548 of the 1,320 IDs with explicitness alone, compared with 35 of the 880 with objectification alone. It also detected agency in 242 tracks that met both criteria.
+
+Those 242 cases pose a useful question for close reading. Does one person speak freely about desire while treating another as interchangeable? Or does a second voice challenge a degrading description? Track-level labels cannot distinguish those readings.
+
+All four scores come from the same model and prompt. The same phrase could trigger several scores, including several mistakes. The association we observe therefore describes how the classifier organises these texts. Independent readers would have to identify the target, the speaker and the scene before we could estimate how often lyrics objectify women.
+\done
+\medskip{\color{red}\hrule}
+\sub{Reading the market profiles}
+A market may have a small selection of qualifying tracks that receive many plays. The next page compares two shares for each market. The blue circle gives each rated ID one vote across the three years. The red diamond gives each recorded chart stream one vote. The distance between the two shows how much popularity changes the picture.
+\head{04\quad EUROPEAN ATLAS}{The same rule across 24 markets}
+\lead{In Spain, 209 of 2,702 rated IDs met the joint rule. They accounted for 7.74\% of the repertoire and 13.54\% of its streams.}
+\capfig{markets}{.99}{Pooled European Top 200 charts, 2019--21. Blue circles show the share of rated IDs meeting both criteria. Red diamonds show their share of rated streams. Cover gives rated IDs as a percentage of all chart IDs in that market. Positions use unrounded shares.}
+\cols
+\sub{Two kinds of prominence}
+Iceland ranks third by share of IDs, yet its qualifying tracks receive a smaller share of streams. Spain ranks below Iceland by ID share and above it by streams. Across the full period, eight markets have a higher share of plays than of IDs.
+\sub{How to read the order}
+Romania has the highest measured share on both measures. Local coverage, lyric versions, languages and the mix of genres could all affect the order. We cannot infer residents' views of women or sexuality from these rankings.
+\done
+\head{05\quad MEASUREMENT}{Two models agree 96\% of the time.\\What did they agree on?}
+\lead{They both rejected 93 texts under the joint rule. Only one text qualified under both models.}
+\capfig{agreement}{.9}{Each mark represents one of 98 matched texts. Blue squares show shared negatives, the red square a shared positive and red circles the four disagreements. A negative can still contain one of the two themes.}
+\cols
+\sub{5.\quad Counting positives}
+We matched Gemini and Qwen3.5-4B (Q4\_K\_M) by Spotify ID and identical lyric hash. Each of these 98 texts occurs once. This separate audit draws from the overlapping model archives. We preferred catalogue texts to quality-checked alternatives, excluded ambiguous IDs and required 26 valid scores. It does not sample European tracks at random.
+
+The models agreed on 94 decisions (95.92\%). To focus on what they found, we count a shared positive twice and divide by the total number of positive calls. Gemini made one, Qwen five. Positive agreement was $2/(1+5)=33.33\%$. The equivalent measure for negatives was 97.89\%.
+
+Qwen gave the same score on all 26 dimensions for 13 texts. Removing them left 81 agreements in 85 decisions and the same single shared positive. With so few positives, changing one decision matters greatly (Appendix B).
+\columnbreak
+\sub{When people read the lyrics}
+Seven readers contributed 118 current reviews of 77 items, each covering 26 dimensions. On the Gemini selection, readers shared 20 items. These yielded 43 pairs of readings. Readers differed on the objectification score in 25 pairs and on the joint decision in nine.
+
+Two readers shared ten items on the Qwen selection. Neither reader marked any of those ten positive under the joint rule. We cannot measure positive agreement there.
+
+Misogyny warrants particular caution. In 78 Gemini comparisons, readers made seven positive calls and Gemini made none. None of the seven survived the requirement of confirmed identity and no reported prior exposure to model answers. In 40 Qwen comparisons, readers made two positive calls and the model made eleven. They shared one.
+\done
+{\color{red}\hrule}
+\sub{Why we keep the samples separate}
+The models faced different selections in the human audit. We retained the latest review for each reader and item, excluding 47 superseded reviews. Thirty Gemini reviews followed exposure to model answers. Differences in text versions can also change the decision. These data show where readings diverge, but they cannot establish which model more accurately represents the European repertoire.
+\head{06\quad MUSICAL CIRCULATION}{Ten hits changed the picture in 2020}
+\lead{In 20 of 24 markets the category took a larger share of plays than of tracks. Once we removed ten IDs from every chart, only four markets still fit that description.}
+\capfig{hits}{1}{Left, the number of markets where the stream share exceeded the ID share, before (blue) and after (red) removing the leaders. Right, the ten leaders' share of category streams (red dots). The pale bands contain the middle 95\% of 2,000 simulated shares per year. Blue marks indicate medians.}
+\cols
+\sub{6.\quad Following the leaders}
+Each year we pooled streams across Europe and selected the ten most played qualifying IDs. We then removed those IDs wherever they charted and recalculated both shares, including their denominators. The leaders can differ from one year to the next.
+
+In 2020, 909 of 15,230 rated IDs qualified. They attracted 3.29 billion chart streams. Seven of the ten leaders, including \emph{The Box}, \emph{Blueberry Faygo} and \emph{For The Night}, appeared in all 24 markets. Even the least widely distributed of the ten reached 19.
+
+The annual results reveal different patterns. In 2019 the count fell from nine to three. In 2021 four markets exceeded parity both before and after removal. Equal counts need not mean the same four markets.
+\columnbreak
+\sub{Was this unusual?}
+A category with many international hits has more opportunities to accumulate streams. To account for this, we grouped rated IDs by the exact number of markets they reached that year. Within each group we randomly reassigned the same number of positive labels without replacement, keeping each ID's streams intact.
+
+We selected the ten leaders afresh in each draw. In 2020, 446 of 2,000 draws matched or exceeded the observed 39.45\%. The middle 95\% ran from 25.20\% to 46.04\%. In 2019 the observed 21.96\% fell just below the lower bound of 22.06\%. In 2021 the observed 22.51\% also fell below the lower bound (24.07\%).
+
+The simulation matches size and reach. It leaves genre, release date and the identities of the markets free to vary. Large markets contribute more streams to the pool.
+\done
+{\color{blue}\hrule}
+\sub{What changes when a hit disappears?}
+Removing ten songs shows how much the 2020 result depends on a small part of the catalogue. The simulation answers a different question. Groups of songs with similar international reach often concentrate as many plays in ten hits. The charts give us little reason to attribute the concentration to sexual content itself.
+\head{07\quad INTERPRETATION}{From chart entries to representation}
+\cols
+\sub{7.\quad A contemporary check}
+The weekly Spotify archive dated 10 December 2026 contains 14,600 positions in 73 markets and 7,544 distinct IDs. Of those positions, 10,706 (73.33\%) match an eligible Qwen ID. The same ID can occupy many positions.
+
+This is a feasibility check for a replication. We still need to verify lyric versions and score the same texts with both models. A single week cannot establish an annual trend. A new study should align the chart frequency, markets and observation window before comparing periods.
+\sub{8.\quad Who is represented?}
+In the European panel, the clearest contrast lies between the groups with one label each. Objectification alone often accompanies a misogyny flag. Explicitness alone more often accompanies sexual agency. Combining the two under one heading obscures this difference.
+
+The charts cannot tell us whether a woman is speaking, being described or both. A future study could ask listeners to identify the speaker, explain how they read the other person's choices and say whether the scene makes them feel recognised or excluded.
+\columnbreak
+\sub{A test that could change the result}
+The next reading should include the tracks the model screened out. In particular, it should ask whether the 402 misogyny flags in the objectification-only group reflect a consistent treatment of women or a tendency to assign two labels to the same cue.
+
+We drew a pilot sample of 160 distinct European texts by hash, equally divided among the four groups in Figure 1. Appendix B sets out the six questions for three independent readers per text. All 480 readings remain pending. A separate review of the most influential hits would test whether classification changes alter the circulation result.
+\sub{9.\quad Conclusion}
+In these charts, the joint screen misses two in five of Gemini's misogyny flags. A few widely distributed recordings account for much of the 2020 pattern in streams. And two models that agree on almost every decision identify just one positive together.
+
+The international listing that follows makes the choice of definition visible. Its most useful role is to show which conclusions change when we ask a different question of the same songs.
+\done
+{\color{blue}\hrule}
+\sub{References and data sources}
+{\small\raggedright
+Betti, L., Abrate, C., \& Kaltenbrunner, A. (2023). \href{https://doi.org/10.1140/epjds/s13688-023-00384-8}{Large scale analysis of gender bias and sexism in song lyrics}. \emph{EPJ Data Science}, 12, 10.\par
+Dave, D. \href{https://www.kaggle.com/datasets/dhruvildave/spotify-charts}{Spotify Charts}. Kaggle. Historical chart archive used in Appendix A.\par
+Nussbaum, M. C. (1995). \href{https://doi.org/10.1111/j.1088-4963.1995.tb00032.x}{Objectification}. \emph{Philosophy \& Public Affairs}, 24, 249--291.\par
+Primack, B. A., et al. (2009). \href{https://doi.org/10.1016/j.amepre.2008.11.011}{Exposure to sexual lyrics and sexual experience among urban adolescents}. \emph{American Journal of Preventive Medicine}, 36, 317--323.\par
+Ramos, L., Jiménez-López, I., Angeles, Y., \& Kolesnikova, O. (2025). \href{https://ceur-ws.org/Vol-4098/MiSonGyny2025_paper9.pdf}{Sintax Squad at MiSonGyny 2025. Transformer models for misogyny detection in Spanish lyrics}. CEUR Workshop Proceedings, 4098.\par
+Rodrigo-Ginés, F.-J., \& Chamorro-Padial, J. (2026). \href{https://ceur-ws.org/Vol-4273/MiSonGyny2026_paper1.pdf}{OpenCódice at MiSonGyny 2026. Multilingual fine-tuning under agentic iteration for misogyny and stereotype detection in song lyrics}. CEUR Workshop Proceedings, 4273.\par
+Seufitelli, D. B., Oliveira, G. P., Silva, M. O., \& Moro, M. M. (2023). \href{https://doi.org/10.5281/zenodo.8086643}{MGD+. An enhanced music genre dataset with success-based networks}. Zenodo.\par}
+\head{A1\quad INTERNATIONAL ATLAS}{The 68-market ranking}
+\textbf{Ranks 1--34.} Each bar shows the share of rated IDs with both scores at least 2. R1 and R3 give ranks at thresholds 1 and 3. The final column reports the original 17-dimension index on a 0--100 scale. The historical window and chart sources differ from the European panel.
+\capfig{list0}{1}{Spotify Top 200 and Viral 50 archive, January 2017 to 13 March 2022, with Viral data through 2021. Each ID counts once per market. Coverage ranges from 59.72\% to 79.11\%. Markets are ordered by unrounded share. Joint gives the qualifying count.}
+\head{A2\quad INTERNATIONAL ATLAS}{How far can a market move?}
+\textbf{Ranks 35--68.} Brazil ranks 38th at the incidental threshold (16.35\%), 41st at the substantial threshold (5.82\%) and 15th at the central threshold (0.63\%). Its rank rises 26 places under the strictest definition even as its share falls.
+\capfig{list1}{1}{The same scale and definitions as Figure 5. R1 and R3 rank both scores at least 1 and both scores at least 3, respectively. The historical index also covers money and relationships. It measures a broader set of themes.}
+
+\head{A3\quad INTERNATIONAL ATLAS}{What the global count includes}
+\lead{Across 68 markets, 1,955 of the 5,210 IDs that Gemini flagged for misogyny fell outside the joint screen (37.52\%).}
+\cols
+\sub{The historical catalogue}
+We combined Spotify Top 200 and Viral 50 entries from the historical archive (MGD+ and Dave). Of 222,102 distinct IDs, 153,501 had scores (69.11\%). In this total each ID counts once regardless of how many markets it reached. Adding the rows of the ranking would count international hits repeatedly.
+
+Gemini flagged 11,037 IDs for explicitness and 8,985 for objectification. The joint count falls from 18,835 to 6,637 to 569 as the minimum rises from 1 to 2 to 3. The main threshold gives 4.32\% of rated IDs.
+
+The European panel overlaps this archive and uses a narrower period and chart definition. The two totals cannot serve as independent samples or as a direct comparison between Europe and the rest of the world.
+\columnbreak
+\sub{One text, several releases}
+The rated IDs correspond to 148,331 text hashes. Across 162 hashes, IDs sharing a text differ in at least one of the two scores. In 17 cases the difference changes the joint decision.
+
+Requiring every ID for a hash to qualify yields 6,436 positive hashes. Accepting any qualifying ID yields 6,453. A repeated text therefore makes little difference to the aggregate share, though the specific cases deserve inspection.
+
+The market ranking compares the available rated material. Titles and editions, catalogue coverage and the availability of texts differ by market. Neither an artist's nationality nor the listener's language follows from a chart location.
+\done
+\sub{Global distribution at the substantial threshold}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Screening group & Rated IDs & Misogyny & Within group & Agency\\\midrule
+Neither &140,116&864&0.62\%&4,266\\
+Explicitness only &4,400&134&3.05\%&2,175\\
+Objectification only &2,348&957&40.76\%&100\\
+Both &6,637&3,255&49.04\%&1,046\\\bottomrule
+\end{tabular*}\end{center}
+{\small Misogyny and agency columns give ID counts. Percentages refer to misogyny within each row. All four labels come from the same Gemini run archive.}
+\sub{How to reconstruct the historical index}
+For each ID, calculate the percentage of dimensions scoring at least 2 within each block. Average the four block percentages equally, then average over rated IDs in that market.
+\cols
+\textbf{Sexual content.} Explicitness, desire, innuendo, explicit acts and explicit anatomy.
+
+\textbf{Relationships.} Infidelity, transactional sex, casual sex and jealousy or possession.
+\columnbreak
+\textbf{Treatment of people.} Objectification, misogyny, status symbolisation and commodification.
+
+\textbf{Material status.} Money, materialism, conspicuous consumption and wealth as status.
+\done
+\head{B1\quad VALIDATION}{Where readers and models differ}
+We retained one current review per reader and item. The 118 reviews contain 3,068 scores. Gemini (G) has 47 items and Qwen (Q) has 30. Each human pair on an item counts once. Items with more readers contribute more pairs. H denotes a human reading.
+\sub{Joint decisions and variation in scores}
+\begin{center}\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Pair & $n$ & Same & Both $+$ & Pos.\ agr. & SD E & SD O & SD M\\\midrule
+G vs Q &98&94&1&33.3\%&.476&.487&.359\\
+G vs H &78&69&18&80.0\%&.693&.712&.481\\
+Q vs H &40&31&2&30.8\%&.747&1.145&1.114\\
+H vs H (G items)&43&34&11&71.0\%&.801&.924&.662\\
+H vs H (Q items)&10&10&0&---&.316&.000&.316\\\bottomrule
+\end{tabular*}\end{center}
+{\small SD is the sample standard deviation of paired differences on the 0--3 scale for explicitness (E), objectification (O) and misogyny (M). Human pairs follow reader-code order. The dash indicates no positive calls. The distances assume equally spaced categories.}
+\cols
+\sub{All seven readers}
+In reader order R1 to R7, Gemini review counts were 8, 3, 3, 13, 25, 6 and 20. R1 and R2 also supplied 11 and 29 Qwen reviews. The ten shared Qwen items are included in these totals.
+
+With confirmed text identity and no reported prior exposure, G and H agreed on 12 of 13 decisions, including two shared positives. Q and H agreed on 29 of 36, also with two shared positives. No pair of readers on a Gemini item remained under that filter.
+
+\sub{Association and reliability}
+Spearman correlations for E, O and M were .561, .279 and .285 for G vs Q, .839, .784 and .639 for G vs H, and .722, .402 and .347 for Q vs H. These correlations describe ordering. Two readers can order items similarly while using different thresholds.
+\columnbreak
+Krippendorff's ordinal alpha on multiply read Gemini items was .76 for E, .63 for O and .60 for M. We used pooled category midranks and weighted each item by its number of ratings. On the ten Qwen items, alpha was zero for E and M and undefined for O because scores did not vary.
+
+\sub{How stable is agreement?}
+We resampled items with replacement within each comparison 5,000 times, keeping all reviews of an item together. The middle 95\% of defined positive agreement estimates spanned 0--80\% for G vs Q, 61.5--91.3\% for G vs H and 0--61.5\% for Q vs H.
+
+In 36 G vs Q draws neither model flagged a positive. We excluded these undefined estimates. Resampling shows sensitivity to the selected texts. It cannot correct selection or prior exposure.
+\done
+\head{B2\quad PROPOSED REPLICATION}{A common reading protocol}
+\lead{The pilot sample has been selected. The readings, adjudication and matched model runs are future work.}
+\sub{Sampling and blinding}
+From the 37,757 European hashes we excluded eight whose IDs crossed the four screening groups. We chose the first ID in lexical order for each remaining hash, then sampled 40 hashes without replacement from each group (seed 423). A hash in a group of size $N$ had probability $40/N$ of selection. The unweighted pilot deliberately overrepresents rare labels.
+
+The custodian should verify that each archived text is complete, record its language and confirm its hash. Assign three fluent readers to each text. Keep the selection key separate. Supply identical texts with random codes and hide artist, market, rank, other readings and model outputs. Record recognition and language gaps. The draw does not balance languages.
+
+\sub{Six questions for each text}
+\cols
+\textbf{\color{red}01\quad Target.} Who is treated as an object? Code woman, man, multiple, another stated identity, unclear or none. Use textual evidence rather than the performer's identity.
+
+\textbf{\color{red}02\quad Fragmentation.} Does the narrator reduce a person to body parts? Mentioning a body part alone is insufficient.
+
+\textbf{\color{red}03\quad Instrumentality.} Does someone serve only as a means to another person's sexual satisfaction? Distinguish this from mutual desire.
+\columnbreak
+\textbf{\color{red}04\quad Agency.} Who expresses desire, chooses, refuses or changes their mind? Record whose choice the narrative recognises.
+
+\textbf{\color{red}05\quad Framing.} Does the voice endorse, criticise, mock or simply describe the treatment? Allow mixed or unclear readings.
+
+\textbf{\color{red}06\quad Linkage.} Do explicitness and objectification concern the same person in the same scene? Code yes, no, unclear or inapplicable.
+\done
+\sub{Before drawing conclusions}
+Score explicitness, objectification, misogyny, fragmentation, instrumentality and agency from 0 to 3 using the anchors on page 2. Flag incomplete texts separately. Keep a brief scene reference and the actor for each judgment. Preserve all individual answers before adjudication. Record consent, safeguards for sensitive material and applicable ethics review before recruitment.
+
+Freeze both model prompts and apply them to exactly the same text versions. Predefine language checks and exclusions. Report ordinal reliability for scores, nominal agreement for categories and both positive and negative agreement for the joint rule. Resample whole texts within strata. Use inverse inclusion probabilities for estimates about eligible hashes and treat high-impact hits as a separate audit. The pilot cannot by itself establish precision in each language.
+
+{\color{blue}\hrule}
+{\small\textbf{Materials.} The accompanying files contain aggregate results, analysis code and three blank forms. The linkage key stays with the study team. No lyric texts are distributed.}
+\end{document}
