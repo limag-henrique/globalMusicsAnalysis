@@ -1,20 +1,28 @@
-# O que mudou na pesquisa para a VISTA & EVS 2027
+# Shared Songs, Shared Stories? Cultural Commonality across 24 European Music Markets
 
-**Título para o formulário**
+[Resumo em inglês, 265 palavras](abstract.txt) · [Artigo de oito páginas](../vista-evs-2027/paper.pdf) · [Fonte LaTeX](paper.tex) · [Ficha de leitura independente](leitura.html)
 
-How Far Does Heartbreak Travel? Shared Songs and Shared Stories across 24 European Markets
+O [formulário](https://forms.gle/wMXT9foJt7JZFVuZ6) recebe título e resumo em campos separados. Consulte o [edital](https://www.vistavalues.eu/events/vista-general-meeting-and-evs-conference-2027/). Não houve envio.
 
-[Resumo em inglês, 267 palavras](abstract.txt) · [Artigo de 16 páginas](../vista-evs-2027/paper.pdf) · [Atlas interativo](atlas.html) · [Ficha de leitura independente](leitura.html) · [Versão anterior de 24 mercados](europe-24/paper.pdf)
+## Reprodução da versão de submissão
 
-Os Países Baixos são a referência para comparar Romênia, Suécia, Alemanha, Itália e Espanha. A Bélgica entra como vizinha dos Países Baixos e o Brasil como referência externa. A questão é se a presença de uma mesma narrativa nas paradas corresponde à circulação das mesmas gravações.
+Nesta pasta, execute os comandos abaixo com NumPy, pandas, PyArrow e Tectonic. O PDF utiliza também a figura existente selection.pdf. O script lê apenas [o arquivo de gravações](recordings.parquet). As tabelas do artigo são transcritas, portanto confira os números se alterar a base. A auditoria histórica dos modelos é separada e usa models.py.
 
-**Minha recomendação é submeter como apresentação oral.** A opção de pôster depende da disponibilidade dos autores. O [formulário](https://forms.gle/wMXT9foJt7JZFVuZ6) pede o título e o resumo separadamente. O [evento](https://www.vistavalues.eu/events/vista-general-meeting-and-evs-conference-2027/) recebe propostas até 22/12/2026 às 17h CET, 13h de Brasília. Não houve envio.
+~~~powershell
+../../.venv/Scripts/python.exe conference.py
+tectonic paper.tex --outdir ../vista-evs-2027
+~~~
 
-A página 7 apresenta a análise de sensibilidade. O script sensitivity.py reconstrói os resultados dos 276 pares, enumera os 134.596 grupos de seis países e recalcula a sobreposição após remover sucessos por número de gravações e por participação nas reproduções. A pasta de publicação contém exclusivamente o PDF.
+- [Experimentos](conference.py) e [resultados anuais](conference-results.tsv). T indica afeto e desilusão e R indica as demais gravações avaliadas. As medidas de sobreposição estão em porcentagem e as distâncias em pontos percentuais. O gerador NumPy usa o ano como semente.
+- [Combinações de temas](conference-topics.tsv) com pelo menos mil gravações no ano. A diferença compara cada combinação ao próprio complemento.
+- [Dez líderes por ano e grupo](conference-hits.tsv). As duas últimas colunas são frações de 0 a 1 relativas às reproduções e à contribuição absoluta para a sobreposição. A revisão humana independente permanece em aberto na seção 7 do LaTeX.
+- [Atlas do estudo amplo](atlas.html) e [versão histórica](../historical/vista-evs-drafts/europe-24/paper.pdf).
 
-## Parecer de adequação à VISTA e à EVS
+## Histórico da versão anterior de 16 páginas
 
-[Comparador Vertex e Qwen](models.html) · [76 perfis e denominadores](model-markets.csv) · [Concordância por tema](matched-models.csv) · [Leituras humanas](human-models.csv) · [Comparações anuais](pairwise.csv) · [Casos e referências](selected.csv)
+A numeração de páginas e os apêndices abaixo pertencem à versão anterior. Os CSV citados são saídas locais dos scripts de pesquisa.
+
+[Comparador Vertex e Qwen](models.html) · 76 perfis e denominadores (model-markets.csv) · Concordância por tema (matched-models.csv) · Leituras humanas (human-models.csv) · Comparações anuais (pairwise.csv) · Casos e referências (selected.csv)
 
 **Decisão editorial.** Manter o título e a pergunta sobre referências culturais compartilhadas no resumo. O texto adota a hierarquia da primeira versão, com título centralizado, resumo, palavras-chave, seções numeradas, tabelas compactas e apêndices. O ranking de conteúdo sexual está no apêndice B porque traz uma pergunta diferente, com outro universo de músicas. O edital pede um resumo de até 300 palavras. Não colar o título no corpo do resumo.
 
@@ -49,7 +57,7 @@ A página 7 apresenta a análise de sensibilidade. O script sensitivity.py recon
 | 5. Músicas e categorias | Página 8 e atlas. Entre gravações que passaram nos dois critérios em 2021, preservamos todos os empates em dias. Heat Waves liderou ou empatou em 20 mercados e Hawái em 15. A dúvida sobre quem pode falar pelos sentimentos de uma ex-parceira mostra o que se perde ao reduzir a narrativa a duas notas. O apêndice B discute “pornografia musical” e apresenta dois critérios observáveis. Desejo, descrição explícita e objetificação são dimensões separadas. |
 | 6. Produção cultural | Páginas 8 e 11. Bourdieu orienta a pergunta sobre formação do gosto e seleção cultural. Peterson e Anand ajudam a situar organizações e tecnologias. Título, artista, repetição e circulação são observáveis. Gravadora, investimento, playlist e perfil de quem ouve não foram medidos no recorte. |
 | 7. Público e regressões | Removemos explicações de preferência, aprovação, identidade de ouvintes e causalidade. Não substituímos regressões por análise de correspondência múltipla. As proporções são contínuas e criar faixas arbitrárias descartaria informação. A comparação usa denominadores diretos, com repartição do crescimento segundo circulação internacional. |
-| 8. Letras e notas | Páginas 2 e 8–11. [Instrução histórica](prompt.txt), [contrato de resposta](contract.txt), [26 conceitos para revisão](rubrica.csv) e [pareceres elegíveis](review.csv). Há verificação parcial, sem validação positiva da combinação. |
+| 8. Letras e notas | Páginas 2 e 8–11. [Instrução histórica](prompt.txt), [contrato de resposta](contract.txt), 26 conceitos para revisão (rubrica.csv) e pareceres elegíveis (review.csv). Há verificação parcial, sem validação positiva da combinação. |
 | 9. Pesos | Cada mercado tem o mesmo peso nas médias temáticas e cada par tem o mesmo peso no cálculo da sobreposição. O índice de quatro blocos aparece no apêndice B. |
 | Acesso da pesquisadora | O atlas pode ser aberto localmente em português. A ficha de avaliação permite registrar 26 decisões sem mostrar notas do modelo e exportar o resultado sem a letra. A pessoa que prepara a amostra deve fornecer versões autorizadas e sem identificação. A ficha não garante cegamento se o avaliador já consultou o atlas. |
 
@@ -86,8 +94,8 @@ O trecho final do anexo descreve outra campanha de coleta. Esta entrega revisa o
 
 ## Arquivos e reprodução
 
-- [world.csv](world.csv) lista 249 países e territórios da ISO 3166-1 e marca os ausentes. [geography.csv](geography.csv) identifica os 67 observados. Ausência de dados não significa presença temática zero.
-- [markets.csv](markets.csv) inclui dias, totais, cobertura, taxas e testes por ano. [winter.csv](winter.csv) limita as datas a 1º de janeiro–13 de março e exclui 29 de fevereiro. [regions.csv](regions.csv) mantém a composição territorial fixa. [pairwise.csv](pairwise.csv) traz 900 observações anuais de pares, incluindo 72 com o Brasil. Os prefixos theme e rest distinguem a dupla temática das demais gravações classificadas. Sem prefixo, o cálculo inclui também as gravações sem nota.
-- [topics.csv](topics.csv) traz contagens e rankings pelos 26 temas e pela combinação. [leaders.csv](leaders.csv) separa presença diária de intensidade. Em empates, o critério de dias usa identificador crescente. O de intensidade ordena nota, dias e identificador. Para a dupla, as duas notas aparecem em colunas próprias. [cases.csv](cases.csv) preserva todos os empates por dias da dupla.
-- [recordings.parquet](recordings.parquet) permite conferir identificadores, títulos, artistas, posições, notas e presença anual, sem letras. Versões com título divergente usam a primeira grafia em ordem alfabética para o mesmo identificador. [annual-2026.csv](annual-2026.csv) e [youtube-2026.csv](youtube-2026.csv) são inventários.
+- world.csv (world.csv) lista 249 países e territórios da ISO 3166-1 e marca os ausentes. geography.csv (geography.csv) identifica os 67 observados. Ausência de dados não significa presença temática zero.
+- markets.csv (markets.csv) inclui dias, totais, cobertura, taxas e testes por ano. winter.csv (winter.csv) limita as datas a 1º de janeiro–13 de março e exclui 29 de fevereiro. regions.csv (regions.csv) mantém a composição territorial fixa. pairwise.csv (pairwise.csv) traz 900 observações anuais de pares, incluindo 72 com o Brasil. Os prefixos theme e rest distinguem a dupla temática das demais gravações classificadas. Sem prefixo, o cálculo inclui também as gravações sem nota.
+- topics.csv (topics.csv) traz contagens e rankings pelos 26 temas e pela combinação. leaders.csv (leaders.csv) separa presença diária de intensidade. Em empates, o critério de dias usa identificador crescente. O de intensidade ordena nota, dias e identificador. Para a dupla, as duas notas aparecem em colunas próprias. cases.csv (cases.csv) preserva todos os empates por dias da dupla.
+- [recordings.parquet](recordings.parquet) permite conferir identificadores, títulos, artistas, posições, notas e presença anual, sem letras. Versões com título divergente usam a primeira grafia em ordem alfabética para o mesmo identificador. annual-2026.csv (annual-2026.csv) e youtube-2026.csv (youtube-2026.csv) são inventários.
 - Na raiz, executar `.venv\Scripts\python.exe -X utf8 artigo/vista-evs-research/analyse.py` com pandas, Polars, PyArrow, NumPy, SciPy, Matplotlib e pycountry. São necessários os arquivos locais de pesquisa, os dados normalizados e o histórico Git. Depois, nesta pasta, executar `tectonic paper.tex --outdir ../vista-evs-2027`. Conferir novamente números escritos em prosa se a base mudar. Os arquivos em ../historical/vista-evs-drafts/europe-24 preservam a análise anterior, com a saída do script redirecionada à própria pasta.
