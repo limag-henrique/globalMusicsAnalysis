@@ -1,0 +1,99 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pornografia musical global · Atlas das paradas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182b36;background:#f8f6f0;font:16px/1.48 system-ui,sans-serif;--ink:#153945;--blue:#245581;--teal:#11756e;--rust:#a44922}
+main{max-width:1180px;margin:auto;padding:28px 4vw 52px}header{border-top:5px solid var(--ink);padding-top:13px}header div,nav,.line,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.eyebrow,th,label{font-size:12px;letter-spacing:.055em;font-weight:650;text-transform:uppercase}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;color:var(--ink)}
+h1{font-size:clamp(36px,5.35vw,74px);letter-spacing:-.045em;margin:22px 0 16px}
+h2{font-size:clamp(23px,2.8vw,34px);margin:21px 0 9px}header p{max-width:810px;font-size:17px}
+nav{justify-content:start;margin-top:25px;border-bottom:1px solid #b7c7c6;gap:26px}button,select,input{font:inherit;color:inherit;border:1px solid #acbcb9;background:white;border-radius:4px;padding:10px;max-width:100%}
+button,select{cursor:pointer}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){color:var(--teal)}nav button{border:none;padding:10px 0;background:none;border-radius:0;border-bottom:3px solid transparent;font-weight:600}nav button[aria-pressed=true]{border-color:var(--rust);color:var(--rust)}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:20px 0}label{flex:auto;min-width:135px}
+label>*{display:block;font-size:15px;letter-spacing:normal;font-weight:400;width:100%;margin-top:5px}
+#intro{padding:18px 0 20px;border-top:1px solid #acbcb9;border-bottom:1px solid #acbcb9;display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+#intro h2{margin-top:4px}#intro small{color:var(--rust)}
+#intro aside{display:flex;justify-content:space-around;align-items:center}
+aside span{font-size:13px;text-align:center;max-width:135px}aside b{display:block;font:31px Georgia;color:var(--teal);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:15px}
+td,th{padding:12px 9px;border-bottom:1px solid #d4dbd8}th{white-space:normal;color:#435b62}td:nth-child(2),th:nth-child(2){text-align:left}
+td:first-child{color:#60777c}td:nth-child(2){font-weight:630}td:nth-child(2) small{font-weight:400;display:block;text-transform:none;color:#45616a;letter-spacing:0;font-size:13px}tr:hover td{background:#e8eee9}
+td.bar{width:30%;min-width:160px}td.bar div{display:flex;gap:10px;align-items:center}i{background:var(--teal);display:block;height:11px}
+td.bar strong{width:72px;text-align:right;margin-left:auto}tr.home td{color:var(--rust);background:#f5eadd}tr.home i{background:var(--rust)}
+td button{border:0;border-bottom:1px dotted;background:none;padding:0;border-radius:0;font-weight:620}
+.pager{margin:15px 0}details{padding:16px 0;border-top:1px solid #b6c5c5}summary{cursor:pointer;font-weight:650}details p{margin:12px 0;max-width:890px}a{color:var(--blue)}.note{color:#445d64;font-size:14px;margin:10px 0}footer{margin-top:22px}#download{font-weight:550;font-size:14px}
+@media(max-width:720px){main{padding:16px}#intro{grid-template-columns:1fr;gap:10px}nav{gap:14px}#intro aside{justify-content:space-between}aside b{font-size:25px}td,th{padding:10px 7px}label{min-width:146px}header p{font-size:15px}}
+[hidden]{display:none!important}
+</style>
+<main><header><div class="eyebrow"><span>Atlas das paradas &nbsp; / &nbsp; Spotify</span><span>2017 – 13 mar 2022</span></div>
+<h1>Pornografia musical global?</h1><p>Em quais mercados a descrição sexual explícita e a objetificação aparecem juntas nas letras que chegam às paradas? Compare os critérios e explore as gravações que dão origem à classificação.</p></header>
+<nav><button id="markets" aria-pressed="true">Mercados</button><button id="songs" aria-pressed="false">Gravações</button><button id="methods" aria-pressed="false">Método e validação</button></nav>
+<section id="explore">
+<div class="filters">
+<label>Período<select id="year"><option value="0">Todo o período</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option value="2022">2022 · até 13/03</option></select></label>
+<label id="criterion">Critério<select id="rule"><option value="dual_pct">Explicitude e objetificação</option><option value="explicit_pct">Explicitude sexual</option><option value="object_pct">Objetificação</option><option value="index">Índice original de quatro blocos</option></select></label>
+<label id="location" hidden>Mercado<select id="market"><option value="">Todos os mercados</option></select></label>
+<label>Busca<input id="search" type="search" placeholder="País ou código" autocomplete="off"></label>
+<button id="download">Baixar CSV</button></div>
+<div id="intro" aria-live="polite"></div><p class="note" id="tip"></p>
+<div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span id="count"></span><div><button id="back">← Anterior</button> <button id="next">Próxima →</button></div></div></section>
+<section id="about" hidden>
+<h2>O que significa o título?</h2>
+<p>A expressão “pornografia musical” é a pergunta de pesquisa. O critério principal exige duas notas de pelo menos 2 na mesma letra, uma para explicitude sexual e outra para objetificação. É possível descrever sexo explicitamente sem reduzir alguém a objeto, e também objetificar sem descrição explícita. O título não atribui uma classificação jurídica a uma obra nem descreve a moral de um país.</p>
+<h2>Como ler as posições</h2>
+<p>Contamos cada ID do Spotify uma vez por mercado no período escolhido, reunindo Top 200 e Viral 50. A taxa divide o número de gravações que passam no critério pelo total de IDs avaliados. A cobertura divide os avaliados por todos os IDs observados. Não há peso por dias, posição ou streams. Empates recebem a mesma posição. Os mercados identificam onde a gravação circulou, não a origem dos artistas.</p>
+<h2>O índice do primeiro artigo</h2>
+<p>O índice de 0 a 100 é a média simples dos quatro blocos abaixo. Cada bloco é a média dos percentuais de faixas com nota 2 ou 3 em cada dimensão. Uma pontuação alta pode refletir temas que não são sexuais. Por isso, o índice não representa uma porcentagem de músicas pornográficas.</p>
+<ol><li>Expressão sexual — explicitude, desejo, insinuação, ato e anatomia.</li><li>Relações — infidelidade, sexo transacional, sexo casual e ciúme ou posse.</li><li>Gênero e status — objetificação, misoginia, simbolização de status e mercantilização.</li><li>Status material — dinheiro, materialismo, consumo ostensivo e riqueza como status.</li></ol>
+<h2>O que os sete leitores verificaram</h2>
+<p>Há 118 pareceres vigentes sobre 77 textos. Para o critério duplo, nos 78 pareceres comparados ao Vertex, os leitores marcaram 20 positivos e o modelo 25. Houve 18 positivos em comum, com concordância positiva de 80,0%. Em 30 pareceres o leitor já havia consultado a resposta da IA. Entre os 13 com identidade confirmada, mesmo texto e sem exposição declarada, houve dois positivos comuns e um positivo apenas do modelo.</p>
+<p>Nos 40 pareceres do Qwen, houve dois positivos humanos e 11 do modelo, com dois em comum (30,8% de concordância positiva). Nos 98 textos pareados entre os modelos, apenas um positivo foi comum. As amostras são pequenas, selecionadas e distintas. Não validam cada posição desta lista. O ranking usa os rótulos históricos do Vertex, sem misturar os acervos.</p>
+<h2>Fontes e limites</h2>
+<p>Spotify via MGD+ e Kaggle (Dhruvil Dave), de janeiro de 2017 a 13 de março de 2022. A fonte Viral 50 termina em 2021. A cobertura difere entre mercados e anos. Os 153.501 IDs avaliados na janela completa receberam notas de 0 a 3 no arquivo histórico do Gemini 3.8 Flash. O 0 indica ausência, 1 presença incidental, 2 substancial e 3 central. Não foram analisados áudio, intenção do artista ou efeitos sobre os ouvintes. Erros de classificação, versões divergentes e letras incompletas podem alterar as posições.</p></section>
+<footer class="note">Pesquisa exploratória · 68 mercados no conjunto histórico · Dados locais, sem envio de consultas</footer></main>
+<script>
+const places=__MERCADOS__, tracks=__FAIXAS__;
+const $=id=>document.getElementById(id), regions=new Intl.DisplayNames(['pt-BR'],{type:'region'}),nameOf=x=>regions.of(x),fmt=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let tab='markets',page=0,csv=[],size=20;
+places.filter(x=>!x.year).sort((a,b)=>nameOf(a.market).localeCompare(nameOf(b.market),'pt')).forEach(x=>$('market').add(new Option(nameOf(x.market),x.market)));
+function choose(t){tab=t;for(const id of ['markets','songs','methods'])$(id).setAttribute('aria-pressed',String(id===t));$('about').hidden=t!=='methods';$('explore').hidden=t==='methods';$('criterion').hidden=t==='songs';$('location').hidden=t!=='songs';$('search').placeholder=t==='songs'?'Título ou artista':'País ou código';$('search').value='';if(t==='markets')$('market').value='';page=0;draw()}
+function draw(){
+ if(tab==='methods')return;
+ const y=+$('year').value,k=$('rule').value,q=norm($('search').value),m=$('market').value, area=places.filter(x=>x.year===y), pct=k!=='index';
+ let all,list,title,desc,stats,head,row;
+ if(tab==='markets'){
+ all=area.sort((a,b)=>b[k]-a[k]);let first=all[0],br=all.find(x=>x.market==='BR'),suffix=pct?'%':' pts',metric=$('rule').selectedOptions[0].textContent;
+ title=nameOf(first.market)+' · '+fmt(first[k],2)+suffix;
+ desc=pct?fmt(first[k.split('_')[0]])+' de '+fmt(first.rated)+' gravações avaliadas atendem ao critério de '+metric.toLowerCase()+'.':'O índice agrega 17 dimensões de conteúdo em quatro blocos de mesmo peso.';
+ stats=[[fmt(all.length),'mercados'],[br?br['rank_'+k]+'º':'—','Brasil'],[br?fmt(br[k],2)+suffix:'—','resultado brasileiro']];
+ list=all.filter(x=>norm(nameOf(x.market)+' '+x.market).includes(q));
+ head=['Pos.','Mercado',pct?'Taxa':'Índice',...(pct?['Positivas']:['Sexo','Relações','Gênero','Material']), 'Avaliadas','Cobertura'];
+ row=x=>'<td>'+x['rank_'+k]+'</td><td><button data-place="'+x.market+'">'+nameOf(x.market)+'</button></td><td class="bar"><div><i style="width:'+x[k]/first[k]*67+'%"></i><strong>'+fmt(x[k],2)+(pct?'%':'')+'</strong></div></td>'+(pct?'<td>'+fmt(x[k.split('_')[0]])+'</td>':[0,1,2,3].map(j=>'<td>'+fmt(x['b'+j],1)+'</td>').join(''))+'<td>'+fmt(x.rated)+'</td><td>'+fmt(x.rated/x.total*100,1)+'%</td>';
+ csv=[['posição','mercado','critério','resultado','avaliadas','total','código'],...list.map(x=>[x['rank_'+k],nameOf(x.market),metric,fmt(x[k],4),x.rated,x.total,x.market])];
+ $('tip').textContent='Barras relativas ao maior valor do período. Selecione um mercado para ver as gravações que atendem ao critério duplo. A cobertura varia entre mercados.'+(y===2022?' Em 2022 há apenas Top 200 até 13 de março.':'');
+ }else{
+ all=tracks.map(x=>({...x,areas:y?x.presence[y]||[]:[...new Set(Object.values(x.presence).flat())]})).filter(x=>x.areas.length&&(!m||x.areas.includes(m))).sort((a,b)=>b.areas.length-a.areas.length||a.track_title.localeCompare(b.track_title));
+ all.forEach((x,i)=>x.pos=i&&all[i-1].areas.length===x.areas.length?all[i-1].pos:i+1);
+ list=all.filter(x=>norm(x.artist+' '+x.track_title+' '+x.id).includes(q));
+ title=m?nameOf(m):'Circulação internacional';
+ desc='Gravações com notas de 2 ou 3 tanto em explicitude sexual quanto em objetificação. A posição mede em quantos mercados cada ID apareceu.';
+ stats=[[fmt(all.length),'gravações'],[fmt(all.filter(x=>x.areas.length>1).length),'em vários mercados'],[fmt(all[0]?.areas.length||0),'alcance máximo']];
+ head=['Pos.','Gravação e artista','Mercados','Explicitude','Objetificação'];
+ row=x=>'<td>'+x.pos+'</td><td><a target="_blank" rel="noopener" href="https://open.spotify.com/track/'+encodeURIComponent(x.id)+'">'+esc(x.track_title)+'</a><small>'+esc(x.artist)+'</small></td><td title="'+esc(x.areas.map(nameOf).join(', '))+'">'+x.areas.length+'</td><td>'+x.explicitness+'</td><td>'+x.objectification+'</td>';
+ csv=[['posição','id','título','artista','explicitude','objetificação','alcance','mercados'],...list.map(x=>[x.pos,x.id,x.track_title,x.artist,x.explicitness,x.objectification,x.areas.length,x.areas.join(' ')])];
+ $('tip').textContent='A lista mostra apenas o critério duplo. O filtro de mercado mantém o alcance internacional no período. Abra uma gravação no Spotify pelo título.';
+ }
+ $('intro').innerHTML='<div><small>'+(tab==='markets'?'Liderança no período':'Explicitude e objetificação')+'</small><h2>'+title+'</h2><p>'+desc+'</p></div><aside>'+stats.map(x=>'<span><b>'+x[0]+'</b>'+x[1]+'</span>').join('')+'</aside>';
+ $('head').innerHTML='<tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr>';
+ $('rows').innerHTML=list.slice(page*size,(page+1)*size).map(x=>'<tr class="'+(x.market==='BR'?'home':'')+'">'+row(x)+'</tr>').join('');
+ $('count').textContent=list.length?(page*size+1)+'–'+Math.min(list.length,(page+1)*size)+' de '+fmt(list.length):'Sem resultados para esta busca';
+ $('back').disabled=!page;$('next').disabled=(page+1)*size>=list.length;
+}
+for(const id of ['markets','songs','methods'])$(id).onclick=()=>choose(id);
+for(const id of ['search','year','rule','market'])$(id).oninput=()=>{page=0;draw()};
+$('rows').onclick=e=>{if(e.target.dataset.place){$('market').value=e.target.dataset.place;choose('songs')}};
+for(const id of ['next','back'])$(id).onclick=()=>{page+=id==='next'?1:-1;draw();$('tip').scrollIntoView()};
+$('download').onclick=()=>{const text=csv.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}));a.download='atlas-'+tab+'-'+$('year').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+draw();
+</script></html>

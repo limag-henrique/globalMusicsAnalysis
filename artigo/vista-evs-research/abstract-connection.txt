@@ -1,0 +1,11 @@
+Can European music markets share more songs while their repertoires grow less alike? Listeners might connect across borders by recognising the same recording or by recognising a familiar experience in a different song.
+
+We analysed daily Spotify charts in 24 European markets from 2019 to 2021. Automated lyric ratings identified substantial romantic affection and heartbreak together in 4,077 of 38,579 rated tracks. Across 276 market pairs, we measured how many qualifying tracks appeared in both markets, their share of the combined repertoire, and overlap in the distribution of chart streams.
+
+Under the original classification, the mean number of shared tracks rose from 67.2 to 69.1 as the combined repertoire expanded from 235.7 to 292.2. The mean shared fraction fell from 30.5% to 25.1%. In 2021, ten tracks accounted for 61.7% of stream overlap within this category, close to the 60.6% median in catalogues matched for size and geographic reach.
+
+Seven readers provided 118 reviews of 77 items. Within this audit, two readers assessed the same ten tracks, eight of which matched influential chart entries. Applying either reader's classifications to those entries erased the increase in shared counts. The shared fraction declined under every classification examined.
+
+After removing all shared tracks in 2021, 29 pairs differed by at most one percentage point in thematic prevalence. Among the remaining Dutch and Romanian tracks, 10.55% and 10.28% respectively met both criteria. These distinct repertoires still require independent validation.
+
+A cross-border listening study could test whether recognising similar experiences in different songs fosters perceived similarity in values and a sense of belonging as effectively as recognising the same recording.

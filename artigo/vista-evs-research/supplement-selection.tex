@@ -16,7 +16,7 @@ For each of the $\binom{24}{6}=134{,}596$ six-market subsets we average the 15 p
 \subsection*{Reconstructing the comparisons}
 The script \texttt{conference.py} reads \texttt{recordings.parquet} and seeds NumPy's default random generator once per year with that year. For each side of each pair we draw 2,000 hypergeometric counts. We then draw 1,000 size-matched catalogues followed by 1,000 catalogues matched for both size and reach. The latter preserve the exact count of IDs at each reach from one to 24 markets.
 
-For each matched catalogue, rank its IDs by mean within-market stream share, including zeros. Sum each leader's pairwise minimum shares across all 276 pairs. Divide the sum for the ten leaders by the corresponding sum for the full draw. This is a ratio of totals. The same draws supply both matched distributions in Table 7.
+For each matched catalogue, rank its IDs by mean within-market stream share, including zeros. Sum each leader's pairwise minimum shares across all 276 pairs. Divide the sum for the ten leaders by the corresponding sum for the full draw. This is a ratio of totals. The same draws supply both matched distributions in Table A7.
 
 \subsection*{Source records}
 \textbf{Charts.} Seufitelli et al. (2023), MGD+, \href{https://doi.org/10.5281/zenodo.8086643}{Zenodo record 8086643}. We checked the deposited \texttt{MGDplus.zip} against Zenodo's MD5 and compared regional CSVs by SHA-256. Each of the 72 regional CSV entries in the ZIP matched a checksum in the local normalisation manifest. All 69 local regional CSVs also matched the manifest. File counts are distinct from the 24 markets retained for analysis.
@@ -81,7 +81,7 @@ Qwen / Reader 2 & .436 & .399--.483 & .434\\
 Reader 1 / Reader 2 & .649 & .627--.712 & .629\\\bottomrule
 \end{tabular}
 \end{center}
-The eight IDs accounted for 54.7\% of the original thematic overlap. Keeping the four joint positives and enumerating all assignments of the other four yielded top-ten fractions from 61.71\% to 65.68\%. The leading ten were selected again after each change. These are local substitutions, not estimates from a fully rescored catalogue. The matched simulations in Table 7 refer to the original labels.
+The eight IDs accounted for 54.7\% of the original thematic overlap. Keeping the four joint positives and enumerating all assignments of the other four yielded top-ten fractions from 61.71\% to 65.68\%. The leading ten were selected again after each change. These are local substitutions, not estimates from a fully rescored catalogue. The matched simulations in Table A7 refer to the original labels.
 
 A different text hash can reflect formatting, transcription or content. No exact four-source text match was available. We cannot attribute disagreements solely to model quality or estimate population precision, recall or specificity. A broader audit should sample positives and negatives across languages and reach, supply identical verified texts, and adjudicate after independent scoring.
 
@@ -123,7 +123,199 @@ The de-identified score table \texttt{audit-scores.tsv} contains one row per tra
 
 \textbf{Agreement.} The subset column gives the number of tracks. Read the scale column before interpreting a coefficient. The all and focal rows pool 26 and two scores per track respectively. The affection and heartbreak rows use one ordinal score each. The joint row uses one binary outcome. Empty correlation fields denote constant inputs. For example, every matched Vertex heartbreak score is 3.
 
-\textbf{Scenarios.} We change only the named subset of IDs in the 2021 panel. We recompute both denominators, market shares, pairwise overlap, the top ten and the exclusion distances. A requirement that both readers endorse a track is a sensitivity rule, not adjudication. The four digits following each resolution label indicate which disputed IDs, sorted by Spotify ID, retain a positive label. A one denotes inclusion.
+\textbf{Scenarios.} We propagate each replacement to every year containing that ID. We recompute both denominators, market shares, pairwise overlap, the top ten and the exclusion distances. A requirement that both readers endorse a track is a sensitivity rule, not adjudication. The four digits following each resolution label indicate which disputed IDs, sorted by Spotify ID, retain a positive label. A one denotes inclusion.
 
 \textbf{Text alignment.} The optional export check compares the original JSON and CSV scores and verifies text hashes against the historical native-ID archive. The public score table omits personal metadata. Results from the ten tracks should remain separate from the 98 historical matches and the older human reviews because the selection and text matching rules differ.
+
+\newpage
+{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill Temporal and structural checks}\par\hrule
+\section*{Which comparisons change when the labels change?}
+\textbf{Table S6.} A label follows its Spotify ID into every year in which it charted. None of the eight audited IDs occurred in 2019, four occurred in 2020 and eight in 2021. All other labels are fixed. Counts are means across 276 pairs. Stream overlap is for qualifying tracks. The gap subtracts overlap for the other rated tracks, in percentage points.
+\begin{center}\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Year & Rule & Intersection & Union & Jaccard & Streams & Gap\\\midrule
+2019 & All rules &67.19&235.73&30.54\%&37.26\%&7.61\\\midrule
+2020 & Vertex &68.48&263.69&28.17\%&42.04\%&11.46\\
+& Reader 1 &67.48&262.69&27.88\%&39.15\%&7.97\\
+& Reader 2 &67.64&262.69&27.94\%&41.92\%&11.31\\
+& Both required &66.64&261.69&27.66\%&39.00\%&7.79\\
+& Qwen &65.59&260.07&27.42\%&39.00\%&7.78\\\midrule
+2021 & Vertex &69.11&292.23&25.10\%&39.52\%&10.18\\
+& Reader 1 &67.11&290.23&24.56\%&37.87\%&8.14\\
+& Reader 2 &67.19&290.23&24.59\%&37.72\%&7.96\\
+& Both required &65.19&288.23&24.05\%&35.88\%&5.73\\
+& Qwen &62.19&285.23&23.21\%&29.52\%&$-1.73$\\
+& Only \emph{Heat Waves} negative$^*$ &68.11&291.23&24.83\%&37.25\%&7.39\\\bottomrule
+\end{tabular}
+\end{center}
+$^*$ Only this ID changes from the Vertex baseline. The scenario reflects interpretive uncertainty, distinct from the reader's uncertainty about recording identity. The 16 possible resolutions of four disputes have no probability weights. Their frequencies are descriptive.
+
+\subsection*{Holding the pattern of shared tracks fixed}
+We permute binary labels within annual strata defined by the exact number of markets reached, keeping one label per ID across all markets. This preserves each market's repertoire, all pairwise intersections of rated tracks and the number of positives per reach stratum. It allows each market's thematic prevalence to change.
+
+\textbf{Table S7.} Change in median absolute prevalence distance after excluding shared tracks, in points. Each draw subtracts its own baseline median. The final column counts draws at least as large as the observed change.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Year & Observed & Simulated median & Central 95\% & At least observed\\\midrule
+2019 &1.26&0.35&0.11--0.64&0/10,000\\
+2020 &1.66&0.33&0.12--0.57&0/10,000\\
+2021 &1.67&0.30&0.12--0.51&0/10,000\\\bottomrule
+\end{tabular}
+\end{center}
+The statistic uses the unrounded medians. These simulations describe hypothetical relabellings under exchangeability within reach strata. Language, geography and systematic classification errors could all violate that assumption. The result cannot identify a platform effect.
+
+\textbf{Follow-up sample.} We drew 40 tracks without replacement in each market by predicted-label stratum from the disjoint 2021 repertoires. Dutch strata contained 113 positives and 958 negatives, Romanian strata 81 and 707. Both readers should independently score the same 160 verified versions before adjudication, without seeing strata or model scores. Weight each stratum by its population share. No results from this proposed review enter the paper.
+
+\newpage
+{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill All seven readers}\par\hrule
+\section*{What the complete review archive adds}
+We reconciled four pairs of JSON and CSV exports by review ID and dimension. The Vertex export of 16 December 2026 contains 78 current reviews of 47 items by seven readers. The Qwen exports of 18, 19 and 20 December contain 17, 20 and 40 current reviews respectively. Each earlier set is included in the next. We retained 40 current reviews of 30 items by two of the same seven readers. The two archives share no reviewed lyric hashes.
+
+The 118 reader--item decisions cover 77 distinct stored texts. The ten items on page 2 account for 20 of the 40 Qwen reviews. The other 20 were each read once. We retain 46 superseded Vertex ratings and one superseded Qwen rating in the audit trail only. Nine reflection events contain no additional score vectors. No earlier save contributes a second vote.
+
+\textbf{Table S8.} All current reviews by reader and archive. Exposure counts prior consultation of the AI answer. Eligible requires confirmed identity, a matching archived text hash and no reported exposure. Spearman's $\rho$ pools 26 ordinal scores per review. The final three columns use the binary love and loss rule. H+ and M+ count human and model positives. Matches include agreement on negatives.
+\begin{center}\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}\toprule
+Model & Reader & Reviews & Exposed & Eligible & $\rho$ & H+ & M+ & Matches\\\midrule
+Vertex & R1&8&2&3&.479&1&1&8\\
+& R2&3&1&0&.612&1&1&3\\
+& R3&3&0&3&.699&0&0&3\\
+& R4&13&6&5&.852&2&4&11\\
+& R5&25&21&1&.867&3&4&24\\
+& R6&6&0&0&.634&1&1&6\\
+& R7&20&0&1&.692&3&4&19\\
+& All&78&30&13&.795&11&15&74\\\midrule
+Qwen & R1&11&0&11&.464&8&2&3\\
+& R2&29&0&25&.382&10&9&18\\
+& All&40&0&36&.365&18&11&21\\\bottomrule
+\end{tabular}
+\end{center}
+Vertex and readers agreed on 11 positives and 63 negatives (positive agreement 84.6\%). Qwen and readers agreed on five positives and 16 negatives (34.5\%). Each review counts once, so tracks with several readers contribute more weight. In the eligible subsets, Vertex had 13/13 matches, all negative, and Qwen had 19/36, including five positives. These selected samples cannot rank model accuracy.
+
+\subsection*{Human agreement on the same text}
+Twenty Vertex items had multiple readers. Ten had two, nine had three and one had four. Their 43 unordered reader pairs agreed 38 times, including five joint positives. The ten Qwen pairs agreed five times, all positive. Items with four readers contribute six comparisons. The pairs share tracks and people and cannot be treated as independent observations.
+
+\textbf{Replication.} Run \texttt{all\_readers.py} with \texttt{all-reviews.tsv} for the full archive. The file uses study codes and excludes names, free text, timestamps and song identifiers. The per-reader outputs also report the separate explicitness and objectification rule used for the global catalogue. The two rules answer different research questions.
+\newpage{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill Numerical appendix}\par\hrule
+\section*{Circulation and repertoire exclusion}
+\textbf{Table A1.} Annual circulation. The first counts cover all 24 markets. Intersection, union and Jaccard refer to qualifying IDs and are pair means. The last column counts pairs with higher stream overlap for love and loss.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+& \multicolumn{1}{c}{Panel IDs} &\multicolumn{3}{c}{Love and loss IDs} &\multicolumn{3}{c}{Stream overlap} &\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Year & Qualifying / rated & Shared & Union & Jaccard & Both & Other & Gap (pp) & Pairs\\\midrule
+2019 & 1,371 / 13,634 &67.19&235.73&30.54\%&37.26\%&29.65\%&7.61&215\\
+2020 & 1,617 / 15,230 &68.48&263.69&28.17\%&42.04\%&30.58\%&11.46&260\\
+2021 & 1,850 / 16,167 &69.11&292.23&25.10\%&39.52\%&29.34\%&10.18&242\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table A2.} Decomposing 2021 overlap without changing denominators. Components are rounded separately. The last column divides the leaders' contribution by total overlap.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Group & Top ten streams & Total overlap & Top ten (pp) & Rest (pp) & Top ten / total\\\midrule
+Love and loss &33.88\%&39.52\%&24.39&15.13&61.71\%\\
+Other rated &9.66\%&29.34\%&7.39&21.94&25.20\%\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table A3.} Absolute differences in prevalence, in percentage points. Observed columns report medians across pairs. The random column averages 2,000 simulated medians per year.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Year & Original & Random removal & Shared IDs removed & Wider gaps\\\midrule
+2019 & 2.41 & 2.62 & 3.67 & 231/276\\
+2020 & 2.68 & 2.77 & 4.34 & 240/276\\
+2021 & 2.43 & 2.64 & 4.10 & 261/276\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table A4.} The Netherlands and Romania in 2021. Numerators count love and loss recordings.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Market & Original & Share & Exclusive to this side & Share\\\midrule
+Netherlands &183 / 1,551&11.80\%&113 / 1,071&10.55\%\\
+Romania &151 / 1,268&11.91\%&81 / 788&10.28\%\\\bottomrule
+\end{tabular}
+\end{center}
+With both ratings required to reach 1, the median distance increased from 4.92 to 7.57 points after exclusion in 2021. At threshold 3 it increased from 0.51 to 0.84 points. These gaps compare the prevalence of the themes. Table A6 instead compares stream distributions.
+\newpage{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill Numerical appendix}\par\hrule
+\section*{Alternatives and catalogue composition}
+\textbf{Table A5.} Mean stream overlap within four mutually exclusive groups. An exclusive category means that the other dimension scores below 2. Each column has its own stream denominator.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Year & Both & Affection only & Heartbreak only & Neither\\\midrule
+2019&37.26\%&34.24\%&32.36\%&28.16\%\\
+2020&42.04\%&35.54\%&31.45\%&28.97\%\\
+2021&39.52\%&35.30\%&41.00\%&24.90\%\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table A6.} Stream overlap gap in percentage points when both scores must reach the indicated minimum. Ranks refer only to the substantial threshold.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Year & Incidental (1) & Substantial (2) & Central (3) & Rank / eligible\\\midrule
+2019&3.19&7.61&4.67&1 / 20\\
+2020&7.75&11.46&$-0.18$&7 / 28\\
+2021&10.89&10.18&29.10&1 / 30\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table A7.} Stream overlap and the fraction contributed by the ten leaders (\%). Simulated medians appear with empirical 2.5th and 97.5th percentiles. Both matched columns use the same draws.
+\begin{center}\small\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Stream overlap}&\multicolumn{2}{c}{Top ten / overlap}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Year & Observed & Size alone & Size and reach & Observed & Size and reach\\\midrule
+2019 &37.26&29.29 [18.78, 40.53]&39.07 [31.74, 46.22]&49.75&62.10 [49.70, 72.78]\\
+2020 &42.04&30.11 [18.93, 41.92]&38.87 [30.61, 46.74]&66.97&66.80 [54.99, 76.10]\\
+2021 &39.52&28.47 [20.25, 37.75]&35.44 [29.15, 42.07]&61.71&60.62 [49.65, 69.79]\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table A8.} Sensitivity to market composition. The last column gives the range of the 24 means obtained by leaving out one market and its 23 pairs. All gaps are in percentage points.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Year & Six markets & All markets & Groups at or below six & Leave one out\\\midrule
+2019&2.10&7.61&9,604&6.76--8.53\\
+2020&4.64&11.46&2,400&10.48--12.46\\
+2021&1.82&10.18&691&9.37--11.36\\\bottomrule
+\end{tabular}
+\end{center}
+\newpage{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill Numerical appendix}\par\hrule
+\section*{Removal and validation}
+\textbf{Table A9.} Mean overlap after removal and renormalisation in 2021. Gaps use unrounded shares.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Removed from each group & Love and loss & Other rated & Gap (pp)\\\midrule
+Five leaders &28.67\%&26.31\%&2.36\\
+Ten leaders &23.53\%&24.37\%&$-0.84$\\
+First 10\% of streams &34.54\%&24.03\%&10.50\\
+First 20\% of streams &30.42\%&18.69\%&11.73\\
+First 30\% of streams &25.57\%&13.28\%&12.29\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table A10.} Eight common IDs. Spearman correlations across all 26 scores per track (208 cells) and across affection and heartbreak alone (16 cells). Exact counts and linearly weighted Cohen's $\kappa$ use all 208 cells. The last column compares joint classifications on eight tracks.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Pair & $\rho$ all & $\rho$ focal & Exact & $\kappa_w$ & Joint agreement\\\midrule
+Vertex / Qwen & .450 & .656 & 172 & .416 & 1/8\\
+Vertex / Reader 1 & .834 & .303 & 183 & .708 & 6/8\\
+Vertex / Reader 2 & .712 & .575 & 186 & .738 & 6/8\\
+Qwen / Reader 1 & .509 & .148 & 172 & .432 & 3/8\\
+Qwen / Reader 2 & .436 & .441 & 180 & .462 & 3/8\\
+Reader 1 / Reader 2 & .649 & $-.069$ & 179 & .557 & 4/8\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table A11.} 2021 pair means after replacing only the eight labels. We reassign failures to the comparison group and recompute shares. Gap is the stream difference in points. Table S6 extends the same rules to earlier years.
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Rule & Shared & Union & Jaccard & Streams & Other & Gap\\\midrule
+Vertex &69.11&292.23&25.10\%&39.52\%&29.34\%&10.18\\
+Reader 1 &67.11&290.23&24.56\%&37.87\%&29.74\%&8.14\\
+Reader 2 &67.19&290.23&24.59\%&37.72\%&29.76\%&7.96\\
+Both required &65.19&288.23&24.05\%&35.88\%&30.15\%&5.73\\
+Qwen &62.19&285.23&23.21\%&29.52\%&31.24\%&$-1.73$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Atlas and genre sources}
+For each market the mean residual gap averages the absolute post-exclusion prevalence difference over its 23 partners. Regions use the \href{https://unstats.un.org/unsd/methodology/m49/}{UN M49} geographical grouping. Annual prevalence divides qualifying tracks by rated tracks in that market and year.
+
+We link MGD+ song IDs to the first listed artist ID and pool that artist's 2021 tags across the panel's regional artist files. The six largest tag groups overlap. A track enters each applicable group once. The untagged 876 tracks remain in every non-genre comparison. Labels describe artists and cannot establish language, nationality or a genre effect. The archived ID-to-tag mapping accompanies the analysis.
+
+Run \texttt{visual\_article.py} using \texttt{genre-tags.tsv} and \texttt{europe-geo.csv}. The optional metadata refresh requires the full MGD+ song and artist directories. Run \texttt{reach\_permutations.py} for Table S7 with annual seed $10{,}000 + \mathrm{year}$ and seed 20211220 for the follow-up sample.
 \end{document}

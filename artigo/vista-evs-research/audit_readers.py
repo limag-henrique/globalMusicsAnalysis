@@ -129,7 +129,9 @@ def compare(frame, subset, raters):
 def scenario(panel, labels):
     x = panel.pivot(index="id", columns="market", values="streams").fillna(0)[markets]
     base = panel.drop_duplicates("id").set_index("id").loc[x.index, "both"].astype(bool)
-    assert base.loc[labels.index].all()
+    year = int(panel.year.iloc[0])
+    eligible = labels.index.intersection(base.index)
+    assert base.loc[eligible].all()
     present = (x.to_numpy() > 0).astype(int)
     n = present.sum(0)
     shared = (present.T @ present)[left, right]
@@ -144,9 +146,11 @@ def scenario(panel, labels):
             col = "resolution_" + "".join(map(str, bits))
             labels[col] = labels.both_readers
             labels.loc[disputed, col] = np.array(bits, dtype=bool)
+        labels["heat_only"] = labels.Vertex
+        labels.loc["02MWAaffLxlfxAUY7c5dvx", "heat_only"] = False
     for key in labels:
         flags = base.copy()
-        flags.loc[labels.index] = labels[key]
+        flags.loc[eligible] = labels.loc[eligible, key]
         g = x.to_numpy()[flags]
         ov, top = matched_metrics(g)
         rest = overlap(x.to_numpy()[~flags])
@@ -161,7 +165,11 @@ def scenario(panel, labels):
             dict(
                 scenario=key,
                 n_ids=len(labels),
-                retained=int(labels[key].sum()),
+                year=year,
+                available=len(eligible),
+                retained=int(labels.loc[eligible, key].sum()),
+                intersection=common.mean(),
+                union=(h[left] + h[right] - common).mean(),
                 overlap=ov * 100,
                 other=rest * 100,
                 gap=(ov - rest) * 100,
@@ -181,6 +189,7 @@ def main():
     args = parser.parse_args()
     d = pd.read_parquet(ROOT / "recordings.parquet")
     panel = d[(d.year == 2021) & d.market.isin(markets) & d.both.notna()]
+    annual = d[d.year.between(2019, 2021) & d.market.isin(markets) & d.both.notna()]
     if args.exports:
         extract(args.exports, panel)
     scores = pd.read_table(ROOT / "audit-scores.tsv")
@@ -199,7 +208,8 @@ def main():
         assert len(labels) == count
         labels["both_readers"] = labels.R1 & labels.R2
         labels["either_reader"] = labels.R1 | labels.R2
-        sensitivities += scenario(panel, labels)
+        for year in [2021, 2019, 2020]:
+            sensitivities += scenario(annual[annual.year == year], labels)
         print(count, labels.sum().to_dict(), hits[hits.id.isin(labels.index)].contribution.sum())
     results = pd.DataFrame(correlations)
     for table, name in [(results, "agreement"), (pd.DataFrame(sensitivities), "scenarios")]:
@@ -211,7 +221,7 @@ def main():
     )
     scenarios = pd.DataFrame(sensitivities)
     resolutions = scenarios[scenarios.scenario.str.startswith("resolution_")]
-    assert len(resolutions) == 16
+    assert len(resolutions) == 48
     print(resolutions.iloc[:, 2:].agg(["min", "max"]).round(5))
     reference = pd.read_table(ROOT / "conference-results.tsv").set_index("year").loc[2021]
     for col, ref in {

@@ -1,0 +1,92 @@
+18343 98
+atlas 222102 148331 {'n': 153501, 'e': 11037, 'obj': 8985, 'dual': 6637, 'mis': 5210, 'agency': 7587}
+coverage min    0.597204
+max    0.791081
+dtype: float64
+        dual  rated  total
+market                    
+RO       704   5867   7798
+DO       670   5723   7859
+US      1161  11296  14934
+CA      1011  10296  13784
+BG       486   5078   7230 dual      418.0
+rated    7186.0
+total    9619.0
+Name: BR, dtype: float64
+threshold [(1, 18835), (2, 6637), (3, 569)]
+cases {'n': 6637, 'e': 6637, 'obj': 6637, 'dual': 6637, 'mis': 3255, 'agency': 1046} {'n': 5210, 'e': 3389, 'obj': 4212, 'dual': 3255, 'mis': 5210, 'agency': 177}
+qwen {'n': 18343, 'e': 2979, 'obj': 2546, 'dual': 1902, 'mis': 714, 'agency': 2107} 1039 13
+shape: (3, 4)
+┌──────────────────────────┬────────────┬────────────┬─────────┐
+│ provider                 ┆ date       ┆ last       ┆ country │
+│ ---                      ┆ ---        ┆ ---        ┆ ---     │
+│ str                      ┆ date       ┆ date       ┆ u32     │
+╞══════════════════════════╪════════════╪════════════╪═════════╡
+│ KWORB_SPOTIFY_WEB        ┆ 2017-08-05 ┆ 2026-12-13 ┆ 75      │
+│ KAGGLE_ASANICZKA_WEB     ┆ 2023-10-18 ┆ 2025-06-11 ┆ 72      │
+│ KWORB_SPOTIFY_WEEKLY_WEB ┆ 2020-07-02 ┆ 2026-12-10 ┆ 76      │
+└──────────────────────────┴────────────┴────────────┴─────────┘
+European amplification year
+2019     9
+2020    20
+2021     4
+dtype: int64
+recent min      1
+max    200
+Name: rank, dtype: int32 72 2026-12-13 00:00:00 2026-12-13 00:00:00 14265 7609 10176 4799
+1 ['DO', 'PA', 'PY'] 38.0
+2 ['RO', 'DO', 'US'] 41.0
+3 ['RO', 'DO', 'IS'] 15.0
+text 162 98
+2019 {'n': 13634, 'e': 1245, 'obj': 1129, 'dual': 800, 'mis': 690, 'agency': 644} 0.0661278232245869 0.07066158087833609
+2020 {'n': 15230, 'e': 1443, 'obj': 1286, 'dual': 909, 'mis': 789, 'agency': 682} 0.07730821958633843 0.08505500673418091
+2021 {'n': 16167, 'e': 1409, 'obj': 1202, 'dual': 873, 'mis': 754, 'agency': 754} 0.05710579417699625 0.05377200788109589
+eu {'n': 38579, 'e': 3609, 'obj': 3169, 'dual': 2289, 'mis': 2004, 'agency': 1736}
+Qwen all overlap 10 10 {('R1', 'R2'): 10}
+Qwen strict overlap 9 9 {('R1', 'R2'): 9}
+Vertex all overlap 20 43 {('R4', 'R5'): 8, ('R4', 'R6'): 1, ('R4', 'R7'): 8, ('R5', 'R6'): 3, ('R5', 'R7'): 20, ('R6', 'R7'): 3}
+           pair           topic  n  mean1  mean2   sd1   sd2  delta  sd_delta   mae  exact  yes1  yes2  both  positive
+            V-Q    explicitness 98  0.092  0.235 0.382 0.639 -0.143     0.476 0.163     86     3     9     3     0.500
+            V-Q objectification 98  0.082  0.184 0.310 0.544 -0.102     0.487 0.184     83     1     5     1     0.333
+            V-Q            dual 98  0.010  0.051 0.101 0.221 -0.041     0.199 0.041     94     1     5     1     0.333
+ V-Q nonuniform    explicitness 85  0.106  0.259 0.409 0.675 -0.153     0.500 0.176     74     3     9     3     0.500
+ V-Q nonuniform objectification 85  0.094  0.200 0.332 0.573 -0.106     0.512 0.200     71     1     5     1     0.333
+ V-Q nonuniform            dual 85  0.012  0.059 0.108 0.237 -0.047     0.213 0.047     81     1     5     1     0.333
+     Qwen-H all    explicitness 40  0.875  0.450 1.223 0.932  0.425     0.747 0.475     26    11     6     6     0.706
+     Qwen-H all objectification 40  1.025  0.175 1.230 0.549  0.850     1.145 0.900     21    14     3     2     0.235
+     Qwen-H all            dual 40  0.275  0.050 0.452 0.221  0.225     0.423 0.225     31    11     2     2     0.308
+   H-H Qwen all    explicitness 10  0.000  0.100 0.000 0.316 -0.100     0.316 0.100      9     0     0     0       NaN
+   H-H Qwen all objectification 10  0.000  0.000 0.000 0.000  0.000     0.000 0.000     10     0     0     0       NaN
+   H-H Qwen all            dual 10  0.000  0.000 0.000 0.000  0.000     0.000 0.000     10     0     0     0       NaN
+  Qwen-H strict    explicitness 36  0.806  0.444 1.215 0.939  0.361     0.723 0.417     25     9     5     5     0.714
+  Qwen-H strict objectification 36  0.972  0.194 1.230 0.577  0.778     1.124 0.833     20    12     3     2     0.267
+  Qwen-H strict            dual 36  0.250  0.056 0.439 0.232  0.194     0.401 0.194     29     9     2     2     0.364
+H-H Qwen strict    explicitness  9  0.000  0.111 0.000 0.333 -0.111     0.333 0.111      8     0     0     0       NaN
+H-H Qwen strict objectification  9  0.000  0.000 0.000 0.000  0.000     0.000 0.000      9     0     0     0       NaN
+H-H Qwen strict            dual  9  0.000  0.000 0.000 0.000  0.000     0.000 0.000      9     0     0     0       NaN
+   Vertex-H all    explicitness 78  1.295  1.308 1.280 1.209 -0.013     0.693 0.397     50    26    38    26     0.812
+   Vertex-H all objectification 78  0.897  0.910 0.975 1.083 -0.013     0.712 0.397     51    27    22    19     0.776
+   Vertex-H all            dual 78  0.321  0.256 0.470 0.439  0.064     0.336 0.115     69    25    20    18     0.800
+ H-H Vertex all    explicitness 43  1.814  1.791 1.139 1.013  0.023     0.801 0.535     22    27    30    24     0.842
+ H-H Vertex all objectification 43  1.349  1.186 1.173 1.118  0.163     0.924 0.674     18    19    15    12     0.706
+ H-H Vertex all            dual 43  0.395  0.326 0.495 0.474  0.070     0.457 0.209     34    17    14    11     0.710
+Vertex-H strict    explicitness 13  0.923  0.846 1.256 1.345  0.077     0.494 0.231     10     3     4     3     0.857
+Vertex-H strict objectification 13  0.615  0.615 0.870 1.121  0.000     0.707 0.308     10     3     2     2     0.800
+Vertex-H strict            dual 13  0.231  0.154 0.439 0.376  0.077     0.277 0.077     12     3     2     2     0.800
+      markets  weeks  positions   ids   matched
+year                                           
+2020        1      1        200   200  0.880000
+2021        1      1         58    58  0.965517
+2022        1      1        200   200  0.770000
+2026       73      1      14600  7544  0.733288
+2019 0.21957672609124496 3
+2020 0.3945004800485133 4
+2021 0.2250784361774088 4
+cross misogyny                       False  True 
+explicitness objectification               
+False        False            139252    864
+             True               1391    957
+True         False              4266    134
+             True               3382   3255
+conflict dual 17
+shared labels 0

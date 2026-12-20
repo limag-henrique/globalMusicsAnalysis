@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm,top=17mm,bottom=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,xcolor,amsmath,multicol,booktabs}
+\usepackage{hyperref}
+\definecolor{blue}{HTML}{245581}
+\definecolor{orange}{HTML}{B4521C}
+\definecolor{teal}{HTML}{12766D}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Shared Songs, Shared Stories? Cultural Commonality across 24 European Music Markets}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{7mm}
+\setlength{\multicolsep}{7pt}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\pagehead}[2]{\newpage\noindent{\footnotesize\textsc{Shared Songs, Shared Stories?}\hfill #1}\par\hrule\medskip\refstepcounter{section}\noindent{\Large\bfseries\thesection.\quad #2}\par\medskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent{\bfseries\color{blue}#1}\par\nobreak}
+\newcommand{\captext}[1]{\par\refstepcounter{figure}\noindent{\small\textbf{Figure \thefigure.} #1}\par}
+\newcommand{\plot}[2]{\par\noindent\makebox[\linewidth]{\includegraphics[width=#2\linewidth]{#1.pdf}}\par}
+\newcommand{\cols}{\begin{multicols}{2}\raggedcolumns}
+\newcommand{\donecols}{\end{multicols}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Shared Songs, Shared Stories?\par}
+{\Large Cultural Commonality across 24 European Music Markets\par}
+\medskip
+{\small The Value(s) of Connection \quad VISTA \& EVS Conference, Tilburg, 2027}
+\end{center}
+\medskip\hrule\medskip
+\noindent\begin{minipage}[t]{.478\linewidth}
+{\large\bfseries Abstract}\par
+
+Can European music markets share more songs while their repertoires grow less alike? Listeners might connect across borders by recognising the same recording or by recognising a familiar experience in a different song.
+
+We analysed daily Spotify charts in 24 European markets from 2019 to 2021. Automated lyric ratings identified substantial romantic affection and heartbreak together in 4,077 of 38,579 rated tracks. Across 276 market pairs, we measured how many qualifying tracks appeared in both markets, their share of the combined repertoire, and overlap in the distribution of chart streams.
+
+Under the original classification, the mean number of shared tracks rose from 67.2 to 69.1 as the combined repertoire expanded from 235.7 to 292.2. The mean shared fraction fell from 30.5\% to 25.1\%. In 2021, ten tracks accounted for 61.7\% of stream overlap within this category, close to the 60.6\% median in catalogues matched for size and geographic reach.
+
+Seven readers provided 118 reviews of 77 items. Within this audit, two readers assessed the same ten tracks, eight of which matched influential chart entries. Applying either reader's classifications to those entries erased the increase in shared counts. The shared fraction declined under every classification examined.
+
+After removing all shared tracks in 2021, 29 pairs differed by at most one percentage point in thematic prevalence. Among the remaining Dutch and Romanian tracks, 10.55\% and 10.28\% respectively met both criteria. These distinct repertoires still require independent validation.
+
+A cross-border listening study could test whether recognising similar experiences in different songs fosters perceived similarity in values and a sense of belonging as effectively as recognising the same recording.
+
+\medskip\noindent{\small\textbf{Keywords} \quad cultural circulation, belonging, popular music, lyrics, Europe}
+\end{minipage}\hfill\begin{minipage}[t]{.478\linewidth}
+\refstepcounter{section}{\large\bfseries 1. Introduction}\par
+
+In 2021, \emph{Heat Waves} by Glass Animals spent 317 days on the Dutch Spotify chart and 355 on the Romanian chart. A listener in either market could recognise the same voice singing about a summer night. Suppose instead that the two listeners had heard different songs. Would they still recognise the experience of missing someone?
+
+Boer et al. (2011) found that young people used musical preferences as cues to others' values. Perceived similarity in values helped explain social attraction. That mechanism requires people to interpret one another's tastes. Charts show which references were available for such an exchange. Whether the exchange happened remains an open question.
+
+Bello and Garcia (2021) document divergence across national charts. Artists' visibility and cultural distance help shape which recordings cross borders (Verboord and Brandellero, 2018). Wohlrabe and Wolf (2026) distinguish shared titles from acoustic similarity among different titles. We ask a related question about lyrics. How similar is the frequency of a particular story once we set aside every recording two markets share?
+
+We distinguish four aspects of cultural commonality. How many tracks do two markets share? What fraction of their combined repertoires do these tracks represent? How much of the distribution of chart streams do they share? Finally, how often do similar themes recur in the tracks unique to each side? These measures can move in different directions as repertoires expand.
+
+\sub{Why the distinction matters}
+Consider two sets of local charts. Both can add international hits while adding even more tracks heard on only one side of the border. A listener can then recognise more of a neighbour's music even as the fraction they share falls. A second listener might recognise a story of loss in a song whose title, voice and melody are all unfamiliar.
+\end{minipage}
+
+\par\bigskip\hrule\medskip
+\noindent{\large\itshape Can Europeans recognise something of themselves in one another's music, even when they listen to different songs?}
+
+\pagehead{The fixed panel}{The European musical landscape}
+\noindent In 2021, nearly one in five rated tracks in Spain carried both romantic affection and heartbreak. In France it was closer to one in fourteen. Yet the two markets tell us little about the rest of Europe. The atlas shows how the same themes recur across 24 repertoires.
+\medskip
+\plot{atlas24}{.94}
+\captext{The 2021 panel. The first three columns give percentages of rated tracks. Streams gives the percentage of rated chart streams going to tracks with both themes. Darker shading indicates larger values. Gap measures the mean absolute difference in prevalence from the other 23 markets after removing shared tracks, in points. Each small line starts at its own 2019 baseline and uses the same vertical scale. Teal ends above baseline and orange below.}
+\cols
+\sub{Change within markets}
+The joint share rose between 2019 and 2021 in 16 markets. Portugal gained 2.70 points, while Latvia lost 1.94. Even neighbours could follow different paths. The Dutch share rose from 9.55\% to 11.80\% while Belgium's rose from 10.96\% to 11.26\%.
+\sub{From tracks to streams}
+The Netherlands and Romania had similar proportions of qualifying tracks. These tracks accounted for 18.93\% of Dutch streams and 16.10\% of Romanian streams. Counting titles and weighting them by listening answer different questions.
+\donecols
+
+\pagehead{Measures and data}{Data and methodology}
+\cols
+\sub{From charts to repertoires}
+We sum daily regional Spotify Top 200 chart streams from MGD+ (Seufitelli et al., 2023) by market, year and Spotify track ID. A market locates a chart. We cannot identify individual listeners. A track counts once per year in each market, even if it charted on hundreds of days. Different releases can have distinct IDs.
+
+Each market had at least 350 observed days, 300 rated tracks and 50\% rating coverage in each year from 2019 to 2021. Of 50,359 IDs, 38,579 (76.61\%) had ratings, covering 98,927 of 133,155 market--track--year rows. All thematic denominators use rated tracks. Unrated tracks attracted more streams on average (Table S5).
+
+\sub{Which stories count?}
+Gemini 3.8 Flash on Vertex AI rated 26 dimensions from absent (0) through incidental (1) and substantial (2) to central (3). We selected affection and heartbreak after exploring the catalogue. Both must score at least 2. We call these tracks \emph{love and loss}. All other rated tracks form the comparison group.
+\columnbreak
+\sub{How much do two markets share?}
+Let $R_i$ be market $i$'s rated tracks in a year and $T_i$ the qualifying subset. The shared count is $|T_i\cap T_j|$. The Jaccard fraction divides this by $|T_i\cup T_j|$. We average the 276 pairwise fractions directly.
+
+For each group, let $p_{ir}$ be recording $r$'s share of group streams in market $i$, or zero if absent. Stream overlap is
+\[
+O_{ij}=\sum_r\min(p_{ir},p_{jr}).
+\]
+Shares of 8\% and 3\% contribute three points. Identical distributions yield 100\%. We subtract mean overlap for other tracks from mean love and loss overlap to obtain the stream gap.
+
+\sub{What happens without common tracks?}
+Prevalence is $q_i=|T_i|/|R_i|$. The distance is $100|q_i-q_j|$ points. We remove $C=R_i\cap R_j$ from both sides and recompute prevalence as $|T_i\setminus C|/|R_i\setminus C|$ and likewise for $j$. Tracks unique to one side can chart elsewhere.
+
+Pairs share markets. We weight each pair equally and report descriptive comparisons. Restricting the panel to six illustrative markets yields a 2021 stream gap of 1.82 points. Only 691 of 134,596 subsets had a gap that small or smaller (Figure S1).
+\donecols
+\sub{A worked example \quad The Netherlands and Romania in 2021}
+\medskip
+\noindent\begin{minipage}[t]{.31\linewidth}
+{\Large\color{blue}\bfseries 1,551 and 1,268}\par
+Rated tracks on the two charts. Of these, 183 and 151 met both thematic criteria.
+\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}
+{\Large\color{teal}\bfseries 480 in common}\par
+Seventy of the shared tracks carried both themes. The qualifying union contained 264 tracks.
+\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}
+{\Large\color{orange}\bfseries 1,071 and 788}\par
+Tracks left on each side after exclusion. Of these, 113 and 81 still met both criteria.
+\end{minipage}
+
+\par\bigskip\hrule\smallskip
+\cols
+\sub{How to read the example}
+The Jaccard fraction here is $70/264=26.52\%$. This counts only tracks carrying both themes. For prevalence we instead use every rated track in each market as the denominator. Removing only the 70 qualifying tracks would leave 410 shared tracks in those denominators.
+\sub{How the labels were produced}
+We use stored scores from the 11 October 2026 database snapshot. The model was \texttt{gemini-3.8-flash} with taxonomy version 1 and prompt version 2. We did not run new inference. The supplement details text identity, coverage and checks against human readings.
+\donecols
+\pagehead{Circulation and concentration}{Shared music across borders}
+\noindent Under the original labels, the mean pair gained nearly two common tracks between 2019 and 2021 while its combined repertoire gained more than 56. The shared fraction fell by 5.44 percentage points. The apparent growth in the count depends on the labels assigned to a handful of hits, as we show in Section 7.
+\medskip
+\plot{circulation}{.98}
+\captext{Panel A counts qualifying tracks. The dark part is the intersection inside the union. Panel B compares the Jaccard fraction for qualifying tracks with stream overlap for those tracks and the remainder. Averages give each market pair equal weight.}
+\cols
+\sub{A narrower share of a larger pool}
+The qualifying repertoire across all markets expanded from 1,371 to 1,850 tracks. Mean Jaccard similarity declined each year. Stream overlap peaked in 2020 and ended 2.25 points above its 2019 level. In 2021, 242 of 276 pairs had higher stream overlap for love and loss than for the comparison group.
+\sub{Which recordings carry the overlap?}
+Within each group we rank tracks by their average share of streams across all markets, counting absence as zero. We add the ten leaders' contributions to pairwise overlap and divide by the full group's overlap. The original and the remix of \emph{Save Your Tears} count separately.
+\donecols
+\plot{leaders-share}{.90}
+\captext{Shares of 2021 stream overlap contributed by the ten leaders (dark) and all remaining tracks (light). The third bar shows the median across 1,000 comparison catalogues matching both size and geographic reach.}
+\cols
+The ten leaders attracted 33.88\% of love and loss streams but supplied 24.39 of the 39.52 overlap points. A track can contribute heavily only when it commands substantial shares in both markets.
+The contrast with 25.2\% among other tracks looks large. In catalogues of comparable size and reach, however, the median was 60.6\%. The next question is what remains when no recording can contribute to both sides.
+\donecols
+
+\pagehead{Exclusive repertoires}{Shared stories beyond shared songs}
+\noindent The Dutch and Romanian charts started 0.11 points apart. Removing every shared track left a gap of 0.27 points. Across the panel, only seven pairs had an equally small or smaller residual gap. This pair ranked 96th in 2019 (2.20 points) and 52nd in 2020 (1.56).\par
+\medskip
+\noindent\begin{minipage}[t]{.465\linewidth}\vspace{0pt}
+\plot{exclusive-bars}{1}
+\captext{Love and loss as a share of rated tracks in 2021. The Dutch and Romanian charts retained similar proportions even after exclusion.}
+\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\vspace{0pt}
+\plot{exclusion}{1}
+\captext{Each point represents one pair. The 261 above the diagonal grew further apart. The diamond marks the Dutch--Romanian pair.}
+\end{minipage}
+\medskip
+\plot{distances24}{.78}
+\captext{Absolute differences in 2021 after exclusion. Dark blue indicates smaller gaps. White dots mark gaps of at most one point. Gold outlines identify the Dutch--Romanian pair. The matrix is symmetric, with markets grouped as in Figure 1.}
+\cols
+Of 58 pairs initially within one point, 26 stayed there. Three entered the range, bringing the final count to 29 (10.51\%). Austria and the Netherlands were closest at 0.05 points.
+Median gaps were 3.74 points within regions (67 pairs) and 4.14 across regions (209). Even a close pair can span regions. These summaries do not isolate geographic effects.
+\donecols
+
+\pagehead{Interpretation}{What explains cultural commonality?}
+\cols
+\sub{The arithmetic of sharing}
+When two repertoires have equal size, shared tracks enter both with the same labels and mechanically narrow the prevalence gap. Excluding them raised the median gap from 2.43 to 4.10 points in 2021. Could smaller samples alone account for this increase?
+
+For each pair we sampled each side independently without replacement, retaining exactly the number left after exclusion. Across 2,000 simulations the median gap averaged 2.64 points, well below 4.10.
+
+We then kept every track's markets fixed and shuffled thematic labels among tracks reaching equally many markets. Each ID kept a single label across markets. In 10,000 draws, the median increase was 0.30 points (central 95\% range 0.12--0.51), compared with 1.67 observed. The location of the qualifying tracks matters beyond reach alone. Language, genre and classification errors could all contribute (Table S7).
+
+\sub{Why reach matters for hits}
+We sampled 1,000 catalogues each year without replacement within each draw from other rated tracks. Matching size alone placed 2021 overlap above the simulated range. Matching the count of tracks reaching each of one to 24 markets in 1,000 further draws brought both overlap and concentration inside the ranges in all three years. We ranked the leaders anew for each draw (Table A7).
+
+Removing ten leaders per group and recalculating shares reversed the 2021 stream gap to $-0.84$ points. Removing whole tracks until each group lost at least 20\% of streams left a positive 11.73-point gap. Holding constant the number of hits and holding constant the volume of listening ask different questions.
+\columnbreak
+\sub{Could repertoire composition matter?}
+\plot{genres}{1}
+\captext{Share meeting both criteria in the six most frequent first-artist tags in 2021. Overlapping groups range from 696 to 1,154 tracks.}
+
+MGD+ supplies artist tags for 15,291 of 16,167 rated tracks. The proportion ranged from 3.4\% for \emph{rap francais} to 21.3\% for \emph{italian pop}. Group composition could contribute to differences between markets. Artist tags cannot establish the language of a lyric or an artist's nationality.
+
+\sub{Would other stories travel as far?}
+In 2021, heartbreak without substantial affection had 41.00\% overlap, above the combination's 39.52\%. The combination ranked first among the four mutually exclusive groups in the preceding years. Across other exploratory pairs, the 2021 gap was $+3.16$ points for affection with reciprocity and $-13.43$ for money with materialism. The screen required 1,000 qualifying IDs to limit small groups dominated by single hits (Tables A5--A6).
+
+\sub{Hearing different kinds of loss}
+In \emph{Heat Waves}, the narrator imagines that someone absent might be happier without him. A listener might hear romantic separation. Dave Bayley linked the song to losing his best friend, whose birthday fell in June, and welcomed different interpretations (Bayley, 2021, p.~4). In Maluma's \emph{Hawái}, the narrator questions a former partner's apparent happiness. Recognising a song tells us little about whose experience a listener hears in it.
+\donecols
+
+\pagehead{Human and model assessments}{Robustness and measurement validity}
+\noindent Seven readers contributed 118 current reviews of 77 stored texts, each scored on 26 dimensions. Readers and models agreed on the joint rule in 74 of 78 Vertex reviews and 21 of 40 Qwen reviews. Thirty Vertex reviews followed exposure to model answers. The different selections and exposure histories prevent a direct ranking of model accuracy (Table S8).
+\medskip
+\plot{robust}{.98}
+\captext{Replace only the eight matched labels. Panel A compares 2021 mean intersections with the 2019 reference (dashed). Panel B compares love and loss stream overlap with that of the other tracks. Negative values favour the comparison group. Both required retains a positive label only if both readers endorsed it.}
+\cols
+\sub{A small group with disproportionate reach}
+Two readers each scored ten tracks without reported exposure. Eight Spotify IDs matched leaders among Vertex positives. \emph{Where Are You Now} had a different ID and \emph{Wasted Love} a different artist. The eight tracks represented 0.43\% of the qualifying repertoire yet supplied 54.7\% of its 2021 overlap. A random sample could easily miss them. The readers and Qwen shared stored text hashes, all different from Vertex's. Differences can reflect text versions as well as interpretation.
+
+Across 208 scores, the readers' Spearman correlation was .649. Of 179 exact matches, 171 were shared zeros. For the two focal themes alone, the correlation fell to $-.069$. The readers agreed on four joint positives, split on four tracks and jointly rejected none. Their binary $\kappa=-.33$ concerns this small selection of Vertex positives. It cannot estimate reliability across the catalogue (Table A10).
+
+\sub{The shared fraction falls under every rule}
+None of the eight IDs appeared in 2019. Four appeared in 2020. Applying each label wherever its ID occurred yielded 2021 intersections of 67.11 and 67.19 under the two readers, against 67.19 in 2019.
+\columnbreak
+Across the 16 resolutions of four disagreements, five implied an increase, three a tie and eight a decrease. Jaccard similarity fell under every resolution. The combined repertoire expanded even when the shared count fell (Table S6).
+
+\sub{One track can change the conclusion}
+The 2021 stream gap stayed positive across the 16 resolutions (5.73--10.18 points). Both readers classified \emph{Heat Waves} as positive. Treating it alone as negative reduced the gap to 7.39 points. Qwen substitutions for all eight gave $-1.73$ points. Keeping the Vertex label for \emph{Heat Waves}, whose identity one reader questioned, and changing the other seven gave $+1.97$.
+
+\sub{What the audit could not test}
+Seven tracks charted in every market and \emph{traitor} in 23. Only 23 residual gaps could change. Exclusion removed the audited tracks from the other 253 pairs (91.7\%), including the Netherlands and Romania. The stable median of 4.06--4.10 points therefore provides little evidence about the remaining tracks. A separate stratified sample of 160 exclusive tracks awaits independent review.
+\donecols
+
+\pagehead{Cultural recognition}{Discussion and conclusion}
+\cols
+\sub{How much common ground is there?}
+The Dutch and Romanian charts tell two stories about connection. A single recording could appear almost daily in both markets. Once we removed that recording and every other shared ID, the proportions of tracks about attachment and loss still differed by less than a third of a point. Few pairs were this close. The example gives a reason to ask listeners what they recognise in unfamiliar music.
+
+Three annual observations support a narrower conclusion about diversity. Combined repertoires grew while the fraction of tracks held in common fell. Whether the absolute count grew depended on how readers classified four contested hits. Future comparisons of music, books or films should report both counts and fractions, then ask which works have the most influence on each measure.
+
+\sub{From music charts to a listening study}
+Schiefer and van der Noll (2017) distinguish social relationships, identification and concern for the common good. Charts cannot measure any of these directly. They can help select contrasting experiences for a test of how listeners infer common values.
+
+In a cross-border school exchange, students could bring songs about loss from their own communities alongside a shared hit. Randomly assign pairs to the same recording, different recordings with similar themes, or unrelated songs. Record each listener's interpretation privately. Then ask partners to exchange interpretations and measure perceived value similarity and closeness before and after.
+\columnbreak
+The critical comparison is between students who recognise a common experience in different songs and students who hear the same recording but understand the loss differently. It would test whether shared interpretation can play the role that shared musical preferences played in Boer et al. (2011).
+
+\sub{Scope and next steps}
+Promotion, language and distribution can create common references without mutual recognition. Three chart years cannot identify a long-term trend or a recommendation effect. A future comparison with weighted European Values Study profiles would require comparable survey dates and items, controls for geography and language, and joint permutations of market rows and columns. We used no survey responses.
+
+The priority is independent reading of the exclusive tracks, including predicted negatives. The potential for recognition across borders rests on what people hear in those songs. A familiar experience can travel even when the recording does not.
+
+\sub{Data and reproducibility}
+The MGD+ release dates to 27 June 2023. The supplement documents the 11 October 2026 database snapshot, 118 reviews, track matching and sensitivity checks. The replication archive contains anonymised scores, analysis inputs and scripts. We distribute no lyric texts.
+\donecols
+\sub{References}
+\begingroup\footnotesize\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\begin{multicols}{2}
+
+Bayley, D. (2021, March 10). Glass Animals, \emph{Heat Waves}. \emph{Song Exploder}, episode 204. \href{https://songexploder.net/transcripts/glass-animals-transcript.pdf\#page=4}{Interview transcript, p.~4}.
+
+Bello, P., \& Garcia, D. (2021). Cultural divergence in popular music: The increasing diversity of music consumption on Spotify across countries. \emph{Humanities and Social Sciences Communications}, 8, 182. \href{https://doi.org/10.1057/s41599-021-00855-1}{doi:10.1057/s41599-021-00855-1}
+
+Boer, D., Fischer, R., Strack, M., Bond, M. H., Lo, E., \& Lam, J. (2011). How shared preferences in music create bonds between people: Values as the missing link. \emph{Personality and Social Psychology Bulletin}, 37, 1159--1171. \href{https://doi.org/10.1177/0146167211407521}{doi:10.1177/0146167211407521}
+
+Seufitelli, D. B., Oliveira, G. P., Silva, M. O., \& Moro, M. M. (2023). \emph{MGD+: An Enhanced Music Genre Dataset with Success-based Networks} [Data set]. Zenodo. \href{https://doi.org/10.5281/zenodo.8086643}{doi:10.5281/zenodo.8086643}.
+
+Schiefer, D., \& van der Noll, J. (2017). The essentials of social cohesion: A literature review. \emph{Social Indicators Research}, 132, 579--603. \href{https://doi.org/10.1007/s11205-016-1314-5}{doi:10.1007/s11205-016-1314-5}
+
+Verboord, M., \& Brandellero, A. (2018). The globalization of popular music, 1960--2010: A multilevel analysis of music flows. \emph{Communication Research}, 45, 603--627. \href{https://doi.org/10.1177/0093650215623834}{doi:10.1177/0093650215623834}
+
+Wohlrabe, K., \& Wolf, G. (2026). The sound of streaming: Globalization and acoustic convergence in popular music markets. CESifo Working Paper 12843. \href{https://doi.org/10.65864/vo0g3bb8aw}{doi:10.65864/vo0g3bb8aw}
+
+\noindent Recordings discussed: Glass Animals, \href{https://open.spotify.com/track/02MWAaffLxlfxAUY7c5dvx}{\emph{Heat Waves}}, and Maluma, \href{https://open.spotify.com/track/1yoMvmasuxZfqHEipJhRbp}{\emph{Hawái}}.
+
+\end{multicols}
+\endgroup
+\end{document}

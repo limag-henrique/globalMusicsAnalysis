@@ -1,8 +1,20 @@
 # Shared Songs, Shared Stories? Cultural Commonality across 24 European Music Markets
 
-[Resumo em inglês, 275 palavras](abstract.txt) · [Artigo de oito páginas](../vista-evs-2027/paper.pdf) · [Fonte LaTeX](paper.tex) · [Ficha de leitura independente](leitura.html)
+[Resumo em inglês, 265 palavras](abstract.txt) · [Artigo de oito páginas](../vista-evs-2027/paper.pdf) · [Fonte LaTeX](paper.tex) · [Ficha de leitura independente](leitura.html)
 
 O [formulário](https://forms.gle/wMXT9foJt7JZFVuZ6) recebe título e resumo em campos separados. Consulte o [edital](https://www.vistavalues.eu/events/vista-general-meeting-and-evs-conference-2027/). Não houve envio.
+
+## Auditoria completa e atlas visual
+
+[Pacote de reprodução em pasta independente](replication-vista.zip) · [Mapa de calor](distances24.pdf) · [Matriz de 24 mercados](atlas24.pdf)
+
+[Suplemento de nove páginas](supplement-selection.pdf) · [118 pareceres atuais](review-register.tsv) · [Resultados por avaliador](all-review-results.tsv) · [Atlas de 24 mercados](europe-atlas.tsv) · [Permutações por alcance](reach-permutations.tsv)
+
+Os sete leitores forneceram 118 pareceres vigentes em 77 textos. A tabela S8 apresenta todos os leitores. A tabela A10 detalha apenas a interseção de oito IDs entre os dez itens lidos por R1 e R2 e os líderes europeus. Em [all-reviews.tsv](all-reviews.tsv), current indica a versão vigente. As 47 versões superadas não somam votos. A opção --exports de [all_readers.py](all_readers.py) confere as quatro duplas CSV/JSON e exige o arquivo histórico local. O cálculo habitual usa apenas as notas sem nomes.
+
+A nova amostra de 160 faixas exclusivas ainda não foi avaliada. Entregue separadamente cópias de [ficha 1](exclusive-reader-1.tsv) e [ficha 2](exclusive-reader-2.tsv). Preserve os originais em branco, pois o script os regenera. Não compartilhe a chave exclusive-key.tsv nem os arquivos de notas com os leitores antes da entrega. Confirme a versão e o hash, usando a mesma letra autorizada em ambas as leituras. A escala de 0 a 3 significa ausência, incidência, presença substancial e centralidade. Mantenha dúvidas registradas antes da adjudicação e estime cada mercado usando os pesos dos estratos.
+
+A [listagem global de explicitude e objetificação](../ranking-global/ranking.html) é uma entrega separada e usa a união de Top 200 e Viral 50.
 
 ## Reprodução da versão de submissão
 
@@ -11,6 +23,9 @@ Nesta pasta, execute os comandos abaixo com NumPy, pandas, SciPy, PyArrow e Tect
 ~~~powershell
 ../../.venv/Scripts/python.exe conference.py
 ../../.venv/Scripts/python.exe audit_readers.py
+../../.venv/Scripts/python.exe all_readers.py
+../../.venv/Scripts/python.exe reach_permutations.py
+../../.venv/Scripts/python.exe visual_article.py
 tectonic supplement-selection.tex
 tectonic paper.tex --outdir ../vista-evs-2027
 ~~~
