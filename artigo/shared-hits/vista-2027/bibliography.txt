@@ -1,0 +1,16 @@
+Achterberg, P., Heilbron, J., Houtman, D. & Aupers, S. (2011). A cultural globalization of popular music? American, Dutch, French, and German popular music charts (1965 to 2006). American Behavioral Scientist.|10.1177/0002764211398081
+Artstein, R. & Poesio, M. (2008). Inter-coder agreement for computational linguistics. Computational Linguistics, 34, 555-596.|10.1162/coli.07-034-R2
+Betti, L., Abrate, C. & Kaltenbrunner, A. (2023). Large scale analysis of gender bias and sexism in song lyrics. EPJ Data Science, 12, 10.|10.1140/epjds/s13688-023-00384-8
+Boer, D. et al. (2011). How shared preferences in music create bonds between people: Values as the missing link. Personality and Social Psychology Bulletin, 37, 1159-1171.|10.1177/0146167211407521
+Bosa, I. et al. (2022). Response to COVID-19: Was Italy (un)prepared? Health Economics, Policy and Law, 17, 1-13.|10.1017/S1744133121000141
+Chan, J., To, H.-P. & Chan, E. (2006). Reconsidering social cohesion: Developing a definition and analytical framework for empirical research. Social Indicators Research, 75, 273-302.|10.1007/s11205-005-2118-1
+Dekker, D., Krackhardt, D. & Snijders, T. A. B. (2007). Sensitivity of MRQAP tests to collinearity and autocorrelation conditions. Psychometrika, 72, 563-581.|10.1007/s11336-007-9016-1
+Nussbaum, M. C. (1995). Objectification. Philosophy & Public Affairs, 24, 249-291.|10.1111/j.1088-4963.1995.tb00032.x
+Schiefer, D. & van der Noll, J. (2017). The essentials of social cohesion: A literature review. Social Indicators Research, 132, 579-603.|10.1007/s11205-016-1314-5
+Seufitelli, D. B., Oliveira, G. P., Silva, M. O. & Moro, M. M. (2023). MGD+: An enhanced music genre dataset with success-based networks. Zenodo.|10.5281/zenodo.8086643
+Simon, W. & Gagnon, J. H. (1986). Sexual scripts: Permanence and change. Archives of Sexual Behavior, 15, 97-120.|10.1007/BF01542219
+Spivack, S. et al. (2019). Who remembers the Beatles? The collective memory for popular music. PLOS ONE, 14, e0210066.|10.1371/journal.pone.0210066
+Star, S. L. & Griesemer, J. R. (1989). Institutional ecology, 'translations' and boundary objects: Amateurs and professionals in Berkeley's Museum of Vertebrate Zoology, 1907-39. Social Studies of Science, 19, 387-420.|10.1177/030631289019003001
+Verboord, M. & Brandellero, A. (2018). The globalization of popular music, 1960-2010: A multilevel analysis of music flows. Communication Research, 45, 603-627.|10.1177/0093650215623834
+Way, S. F., Garcia-Gathright, J. & Cramer, H. (2020). Local trends in global music streaming. Proceedings of ICWSM, 14.|10.1609/icwsm.v14i1.7336
+Weitzer, R. & Kubrin, C. E. (2009). Misogyny in rap music: A content analysis of prevalence and meanings. Men and Masculinities, 12, 3-29.|10.1177/1097184X08327696

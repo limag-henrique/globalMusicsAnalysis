@@ -1,14 +1,16 @@
-"""Build vector plates and insert them before section 6 of the supplied PDF."""
+"""Rebuild the figures, inputs and LaTeX article."""
 
-import os, json, hashlib
-from revision import edit, decomposition, table
+import os, json
+from revision import decomposition
+from article import build
+from verify import validate
 from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.patches import Rectangle
-import pymupdf as pdf
+
 
 os.chdir(Path(__file__).parent)
 blue, red = "#21468B", "#AE1C28"
@@ -244,129 +246,7 @@ assert np.allclose(
     regional.loc[[4, 5], ["before", "after"]].values, [[0.561, 0.321], [0.441, 0.201]], atol=0.0005
 )
 summary = decomposition(pairs)
+validate(regional, summary)
 
 
-# Keep the typeset source and add three analytical pages before the discussion.
-doc = pdf.open("source.pdf")
-assert len(doc) == 6
-toc = doc.get_toc()
-edit(doc)
-links = [l["uri"] for l in doc[5].get_links()]
-doc[5].add_redact_annot(pdf.Rect(290, 798, 305, 815))
-doc[5].apply_redactions()
-
-
-def footer(page, n):
-    page.insert_text((294.91, 807.87), str(n), fontname="tiro", fontsize=10.91)
-
-
-footer(doc[5], 9)
-
-
-def page(n, title):
-    global pg, ypos
-    pg = doc.new_page(pno=n - 1, width=595.28, height=841.89)
-    footer(pg, n)
-    pg.insert_text((70.866, 76.16), f"5.{n - 4}     " + title, fontname="tibo", fontsize=12)
-    toc.insert(-1, [2, title, n])
-    ypos = 88
-
-
-def paragraph(text, size=10.91, gap=9):
-    global ypos
-    space = pg.insert_textbox(
-        pdf.Rect(70.866, ypos, 524.414, 779),
-        text,
-        fontname="tiro",
-        fontsize=size,
-        align=3,
-        lineheight=1.25,
-    )
-    assert space >= 0, (space, text)
-    ypos = 779 - space + gap
-
-
-def plate(name, height):
-    global ypos
-    fig = pdf.open(name + ".pdf")
-    w = min(453, height * fig[0].rect.width / fig[0].rect.height)
-    h = w * fig[0].rect.height / fig[0].rect.width
-    pg.show_pdf_page(pdf.Rect(297.64 - w / 2, ypos, 297.64 + w / 2, ypos + h), fig, 0)
-    ypos += h + 8
-
-
-page(6, "How much do these hits contribute to overall overlap?")
-paragraph(
-    "To place the ten leaders in context, we divide each track's streams by all rated streams in its market. We sum the smaller shares for each pair, then average over pairs. Each group's contribution is its mean overlap on this common scale divided by mean overlap across all rated tracks.",
-    gap=6,
-)
-ypos = table(pg, ypos, summary)
-paragraph(
-    "In 2020, the joint category supplied 12.88% of overlap across the rated repertoire. Its ten leaders alone supplied 9.81%. We now return to the joint category to ask what remained after removing those hits.",
-    gap=6,
-)
-plate("evidence-map", 355)
-paragraph(
-    "Figure 5. Mean overlap within the category with each market's 23 partners in 2020, after removing the ten leaders and recalculating stream shares. Grey marks territories outside the panel. Natural Earth boundaries, 1:50m, Lambert azimuthal equal-area projection.",
-    9.85,
-    9,
-)
-paragraph(
-    "Mean overlap fell from 56.1% to 32.1% for the 67 pairs within the same European subregion and from 44.1% to 20.1% for the 209 pairs across subregions. The gap remained close to twelve percentage points. These descriptive comparisons use four regions and cannot separate language, distribution and audience preferences."
-)
-print("page 6", ypos)
-page(7, "Which pairs account for the pattern?")
-paragraph(
-    "The ten leaders contributed to a broad pattern. In 2020 overlap fell in all 276 pairs after removal, compared with 256 pairs in 2019 and 276 in 2021. The size of the change differed substantially across pairs."
-)
-plate("pair-heatmap", 436)
-paragraph(
-    "Figure 6. Pairwise heatmap of within-category stream overlap in 2020. Read above the diagonal for the full category and below it for the same pair after removal. Both triangles use a 0 to 85% scale. The maximum is 83.5%. White lines separate Eastern, Northern, Southern and Western Europe. Grey bars give the share of all chart streams with ratings. Red outlines mark the two examples below.",
-    9.85,
-    13,
-)
-paragraph(
-    "Austria and Germany shared 83.5% of their within-category stream distributions. After removing the leaders they still shared 75.0%, the highest remaining overlap in the panel. Markets in different regions also retained common hits. Finland and Hungary reached 70.9% after removal."
-)
-paragraph(
-    "The Netherlands and Romania illustrate a different relationship. Their charts shared 64 of the 275 distinct qualifying IDs in their combined repertoire. Stream overlap fell from 34.8% to 18.0%. Which songs were shared and how much attention they received are separate questions."
-)
-print("page 7", ypos)
-page(8, "What does the market profile add?")
-paragraph(
-    "A market can devote a large share of its chart streams to a category while sharing little of that category's repertoire with other markets. The atlas puts the distribution of individual ratings alongside the joint screen and the two measures of stream prominence."
-)
-plate("market-atlas", 430)
-paragraph(
-    "Figure 7. European market atlas. Cells show percentages on a common 0 to 35% scale. Casual sex, misogyny and sexual agency each use the cutoff of 2 among rated IDs. The middle columns require both explicitness and objectification. Joint is their share of rated streams before removal. Overlap is the mean after removal shown in Figure 5. The rows follow Figure 6.",
-    9.85,
-    12,
-)
-paragraph(
-    "Spain and Hungary had similar proportions of qualifying IDs in 2020 (8.3% and 8.0%). The category attracted 13.6% of rated streams in Spain and 9.6% in Hungary. Yet their mean overlap with other markets after removing the ten European leaders was 0.7% and 34.1%, respectively. Similar prevalence can coexist with very different repertoires."
-)
-paragraph(
-    "We can also remove every rated ID common to a pair, including those below the threshold. For the Netherlands and Romania this excludes 501 IDs on each side. The qualifying shares move from 118 of 1,633 and 221 of 1,240 to 54 of 1,132 and 157 of 739, respectively. Across all pairs the mean absolute gap widens from 2.70 to 4.04 percentage points."
-)
-print("page 8", ypos)
-toc[-1][2] = 9
-doc.set_toc(toc)
-target = "Shared_hits_VISTA_2027_atlas.pdf"
-doc.save(target, garbage=4, deflate=True)
-check = pdf.open(target)
-assert len(check) == 9
-assert " ".join(Path("abstract.txt").read_text().split()) in " ".join(check[0].get_text().split())
-assert "9.6% in Hungary" in " ".join(check[7].get_text().split())
-assert "9.81%" in check[-1].get_text()
-assert [l["uri"] for l in check[-1].get_links()] == links
-assert all(check[i].get_text() == pdf.open("source.pdf")[i].get_text() for i in range(1, 5))
-assert np.allclose(regional.lower, [256, 64, 192, 276, 67, 209, 276, 67, 209])
-assert np.allclose(
-    [after.at["AT", "DE"], after.at["FI", "HU"], before.at["RO", "NL"], after.at["RO", "NL"]],
-    [0.749514, 0.709055, 0.348413, 0.180245],
-    atol=0.00001,
-)
-Path("../../../tmp").mkdir(exist_ok=True)
-for i in [0, 5, 6, 7, 8]:
-    check[i].get_pixmap().save("../../../tmp/vista-" + str(i) + ".png")
-print(target, hashlib.sha256(Path("source.pdf").read_bytes()).hexdigest())
+build(summary, regional)

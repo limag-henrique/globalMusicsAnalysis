@@ -1,33 +1,81 @@
-# A handful of shared hits? • edição com atlas e decomposição
+# Common ground without consensus?
+## Sexual scripts, shared hits and regional divides in 24 European music markets
 
-O artigo final é Shared_hits_VISTA_2027_atlas.pdf. O arquivo abstract.txt tem 285 palavras, conferidas por separação em espaços e por correspondência com o texto extraído do PDF. A montagem usa como base source.pdf, cópia da edição de seis páginas recebida. O arquivo paper.tex na pasta superior do repositório pertence a uma versão anterior.
+O [artigo de 12 páginas](Shared_hits_VISTA_2027_atlas.pdf) inclui o [abstract de 288 palavras](abstract.txt). O nome do PDF foi mantido para preservar os links. O [manuscrito LaTeX](Shared_hits_VISTA_2027_atlas.tex) é a fonte da edição atual. O PDF antigo permanece localmente como registro e não integra o novo pacote. O LaTeX da pasta superior é de outra versão.
 
-## Revisão
+## Apêndice A · Índice por mercado
 
-A introdução e a conclusão articulam a concentração dentro da categoria, o peso no repertório completo e a persistência regional. A Tabela 5 explicita o denominador. O dado húngaro de streams foi corrigido para 9,6%. O percentual de IDs é 8,0%.
+As páginas 10 a 12 trazem o índice exploratório de temas nas letras. O [recorte europeu](index-europe.csv) cobre os mesmos 24 mercados de 2019–2021 do artigo. O [ranking global](index-global.csv) cobre os 68 mercados do arquivo histórico, reunindo Top 200 e Viral 50 de janeiro de 2017 a 13 de março de 2022. A série Viral 50 termina em 2021. Cada ID conta uma vez por mercado em cada recorte. A cobertura varia entre mercados e modelos.
 
-- Figura 5, página 6. Mapa da média de sobreposição de cada mercado com os outros 23 após retirar os líderes. Contornos [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) de domínio público, recortados e simplificados a 0,035 grau em outlines.json. A projeção é azimutal equivalente de Lambert.
-- Figura 6, página 7. Matriz composta de 24 por 24, com escala de 0 a 85%, máximo de 83,5%. A metade superior mostra a categoria completa e a inferior os mesmos pares após retirada e renormalização. As barras mostram a cobertura em streams. A ordem é por região e código.
-- Figura 7, página 8. Atlas com escala de 0 a 35%. As três primeiras colunas representam perfis individuais, as três seguintes a prevalência anual do filtro conjunto entre IDs avaliados. As últimas mostram a participação nos streams e a sobreposição residual.
+O cálculo preserva os 17 temas e quatro grupos do índice de ranking-global/construir.py. Cada nota de 2 ou 3 indica presença. Cada grupo vale 20 unidades, divididas igualmente entre seus temas. Para cada modelo, 100 vezes a soma de unidades dividida por 80 vezes o número de IDs avaliados dá a nota de 0 a 100. A coluna combined é a média simples das duas notas de mercado. A posição usa valores sem arredondamento. A coluna casual_pct mostra separadamente a média das porcentagens de faixas que abordam sexo casual. O índice também capta dinheiro e status. As notas não permitem inferir comportamento sexual, oposição a normas locais ou valores da população.
 
-## Cálculo
+O modelo da Vertex AI é Gemini 3.8 Flash. Para Qwen3.5-4B-Q4_K_M, o arquivo local kworb-kaggle-20261215 fornece avaliações já realizadas. A seleção mantém posições aceitas, prioriza catalog_checkpoint e exige compatibilidade de duração e revisão automatizada aprovada para lyric_candidate. Excluímos IDs ambíguos no nível escolhido e notas inválidas. Nenhuma letra ou identificador individual está no arquivo de agregados.
 
-components.csv registra 276 pares por ano. Para cada ID, em cada mercado, a fração de streams usa todos os títulos avaliados ou apenas a categoria. Para cada par, somamos os mínimos das duas frações por ID. rated é a soma usando todos os títulos avaliados. joint_full e leaders_full usam a mesma normalização, somando só as contribuições dos IDs da categoria ou de seus dez líderes. joint e leaders_joint restringem a normalização ao volume da categoria.
+Os modelos cobrem repertórios diferentes. Na amostra global, 1.630 IDs foram avaliados pelos dois modelos, dos quais 94 têm o mesmo hash de letra. Na Europa, são 747 e 19. As colunas v_n e q_n informam os denominadores e same_text registra as correspondências de texto por mercado. A média entre modelos é uma escolha exploratória. Para testar a sensibilidade, one_id usa o conjunto de IDs sem duplicatas. Somamos as unidades Vertex, as unidades de IDs exclusivos do Qwen e metade da diferença Qwen menos Vertex nos textos idênticos. Nos demais IDs comuns preservamos Vertex para manter a versão do estudo principal. Dividimos pelo máximo possível nessa união e multiplicamos por 100.
 
-decomposition.csv contém as médias anuais de rated e as razões entre médias de joint_full/rated, leaders_full/rated e leaders_joint/joint. As barras indicam divisão depois da média, não médias de razões individuais. Os dez líderes são os mesmos nas duas decomposições. Seus valores já integram os da categoria. Nenhuma parcela é diretamente uma fração do total de streams ou uma medida de recepção.
+A partir de index-inputs.csv, execute python country_index.py para gerar os dois rankings e as tabelas ou python atlas.py para reconstruir todo o artigo. Para refazer os agregados a partir dos arquivos locais originais, execute python index_inputs.py antes de atlas.py. Essa etapa requer Polars e acesso aos arquivos históricos fora do pacote. As tabelas publicadas não dependem de chamadas a serviços externos.
 
-regions.csv agrega pares uma única vez, por ano e grupo. Em 2020 são 67 pares intrarregionais e 209 inter-regionais. A diferença entre médias passa de 11,96 para 12,05 pontos percentuais. O agrupamento descritivo não isola efeitos de idioma, distribuição ou distância. atlas.csv registra as medidas por mercado.
+## Correções finais
+
+- A seção 2.4 distingue as 48 leituras sem exposição declarada do subconjunto de 13 com identidade confirmada. Neste último, houve dois acordos positivos, dez negativos e um positivo exclusivo do Gemini.
+- O painel tem ao menos 350 dias em cada mercado de 2019 a 2021. Em 2022 há 72 dias por mercado. A data 11/10/2026 identifica a extração congelada, não uma data uniforme de avaliação. O registro individual de classificação existe em 32 das 78 leituras, entre 27/09 e 11/10 de 2026. As datas individuais de todo o painel não estavam disponíveis no arquivo de análise e o serviço local de banco de dados não respondeu à consulta.
+- A série mensal de 2020 atinge o máximo de 17,6% em julho. O percentual conjunto de janeiro e fevereiro, 15,7%, evidencia uma alta anterior às restrições generalizadas. A Itália já tinha restrições locais em fevereiro, conforme [Bosa e colaboradores](https://doi.org/10.1017/S1744133121000141). A comparação não atribui a alta à pandemia. As parcelas usam o denominador de cada período, sem médias simples dos meses.
+- O novo capítulo 6 separa denominador completo, mapa residual, matriz e atlas. O percentual de agência de 20,1% na Espanha e as taxas de misoginia de 1,1% na Espanha e 17,1% na Romênia usam todos os IDs avaliados. Entre os IDs simultaneamente explícitos e objetificantes, a agência aparece em 47 de 93 na Espanha e em 12 de 221 na Romênia.
+- A análise de cobertura é conservadora para a sobreposição do repertório total em cada ano observado. A direção do viés por categoria não pode ser identificada. O abstract termina com a aplicação à pesquisa de recepção e à educação midiática e não promete uma etapa EVS.
+
+## Decisões após o parecer
+
+- A pergunta passou a ser em que medida referências culturais comuns podem coexistir com divergências sobre intimidade e autonomia. O artigo distingue circulação, reconhecimento e concordância. O conceito de objeto de fronteira é uma hipótese interpretativa. Não há observação de interações entre ouvintes. A definição de coesão segue [Chan, To e Chan](https://doi.org/10.1007/s11205-005-2118-1) e Schiefer e van der Noll.
+- A Figura 2 compara a estabilidade relativa da sobreposição geral com a mudança de sua composição. A Figura 7 mantém os perfis de mercado. A seção 2.3 identifica a similaridade de Bray-Curtis para vetores normalizados e a dependência entre pares. As análises são descritivas. Não há regressão, teste causal nem comparação de valores pessoais.
+- Na seção 5, 5.000 sorteios por ano, com semente igual ao ano e líderes recalculados por catálogo, reproduziram a referência da Figura 4. Em 2020 os 77,04% ficam entre 50,49% e 81,74%. A concentração é compatível com outros catálogos de alcance e tamanho semelhantes. A simulação não identifica a causa nem demonstra equivalência.
+- Na seção 6.2, a distância absoluta entre médias muda de 11,96 para 12,05 pontos. A razão entre as médias passa de 1,27 a 1,60. A retenção de 57,3% e 45,6% é calculada dividindo a média posterior pela anterior em cada grupo. A retirada usa os mesmos dez IDs europeus em todos os mercados. Os 67 pares internos e 209 entre regiões recebem pesos iguais dentro de cada grupo.
+- A comparação temporal usa o [contexto da pandemia](https://www.who.int/europe/emergencies/situations/covid-19) e os registros diários existentes. No primeiro bimestre de 2020 a categoria já representava 15,7% da sobreposição geral. Em março–maio foram 14,1%, em junho–agosto 16,4% e em setembro–dezembro 9,0%. As janelas diferem em duração e não identificam restrições locais. Não inferimos efeitos de confinamentos, redes sociais ou morte de artistas.
+- Na Tabela 3, nove de dez IDs listam primeiro um artista ligado à cena dos EUA. São seis artistas diferentes nesses nove créditos. Pop Smoke aparece três vezes e Travis Scott duas. As fontes biográficas de cada crédito estão em [credits.csv](credits.csv). A regra usa a trajetória documentada do primeiro nome, sem inferir cidadania, idioma, origem dos demais participantes ou do repertório europeu em geral. TKN tem ROSALÍA à frente e participação de Travis Scott. A discussão considera [Achterberg e colaboradores](https://doi.org/10.1177/0002764211398081) e [Way e colaboradores](https://doi.org/10.1609/icwsm.v14i1.7336).
+- A implicação prática é uma possibilidade para a educação midiática. Ficam de fora afirmações sobre composição demográfica jovem ou urbana, mecanismos de recomendação, violência e atitudes nacionais que os charts não identificam.
+
+## Validade e cobertura
+
+O arquivo original de avaliações permitiu verificar os 78 hashes, as 26 pontuações de cada registro e os identificadores gemini-3.8-flash, lyrics-classification-v1 e lyrics-classification-prompt-v2 contra o arquivo usado no artigo. A coincidência dos hashes não certifica que a letra represente a edição ouvida. As 78 leituras abrangem 47 textos e não são independentes.
+
+| Recorte histórico | Leituras | Positivos do leitor | Positivos Gemini | Ambos positivos | Só Gemini | Ambos negativos |
+|---|---:|---:|---:|---:|---:|---:|
+| Completo | 78 | 20 | 25 | 18 | 7 | 51 |
+| Sem exposição declarada | 48 | 8 | 12 | 6 | 6 | 34 |
+| Identidade confirmada e sem exposição declarada | 13 | 2 | 3 | 2 | 1 | 10 |
+
+A concordância positiva completa é 80%, mas cai a 60% na segunda linha. A terceira se apoia em só dois positivos comuns. Mantivemos contagens e ressalvas no artigo. As 30 leituras com exposição e a seleção dos itens tornam inadequado apresentar 90% de sensibilidade como desempenho independente. O recorte de 17 leituras Qwen citado no parecer difere do registro corrente de 40. Não o usamos para comparar modelos. A comparação de 98 textos usa o mesmo ID e hash nos dois modelos. Não atribuímos motivação moral às divergências.
+
+Não encontramos uma variável comparável de idioma da letra nas observações avaliadas e sem nota. Os registros MGD+, as tabelas de músicas e artistas e o arquivo de classificações não fornecem essa cobertura. O país da parada não substitui o idioma. A seção 3.3 compara as distribuições reais com e sem nota e a distribuição conjunta. Em 2020 a sobreposição foi 32,2%, 37,8% e 33,8%, respectivamente. Isso não corrige seletividade temática. Não há microdados EVS com pesos e documentação verificados nesta análise. Não foram feitas novas avaliações, inferências ou submissões.
 
 ## Reprodução
 
-Após extrair o ZIP, na raiz, com Python 3.12, pandas, NumPy, Matplotlib e PyMuPDF instalados, execute
+Para compilar apenas o manuscrito, na pasta deste README execute o comando abaixo com Tectonic. Os arquivos de tabelas, resumo, referências e gráficos estão incluídos.
+
+    tectonic Shared_hits_VISTA_2027_atlas.tex
+
+Para regenerar tudo, após extrair o ZIP, execute na raiz com Python 3.12, pandas, NumPy, Matplotlib, PyMuPDF e Tectonic no PATH
 
     python -B artigo/shared-hits/vista-2027/atlas.py
 
-O script importa revision.py, usa components.csv, outlines.json, abstract.txt, source.pdf, ../tables/markets.csv, ../tables/pairs.csv e ../../vista-evs-research/europe-geo.csv. Recria o artigo de nove páginas, três figuras em PDF e PNG, a Tabela 5 e os CSV derivados. O teste confere os números, o abstract, a manutenção das páginas 2 a 5 e os links das referências. A pasta tmp recebe prévias das páginas alteradas.
+O programa gera as sete figuras, as cinco tabelas principais e as duas tabelas do apêndice a partir dos agregados e compila as 12 páginas diretamente em LaTeX. Edite o corpo no arquivo principal .tex, o resumo em abstract.txt e a bibliografia em bibliography.txt. Edite o apêndice em index-appendix.tex. Os outros arquivos .tex são gerados. A base cartográfica é [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), escala 1:50m e projeção azimutal equivalente de Lambert. O script verify.py testa as estatísticas, a cobertura, os créditos e os recortes históricos. article.py confere a ordem de leitura da página 2, os links bibliográficos, o número de páginas e o texto do resumo. As imagens de revisão são geradas em tmp.
 
-Para gerar novamente components.csv desde os microdados, antes do comando acima execute no repositório local
+Para reconstruir também os agregados a partir das fontes locais, na pasta deste README, antes de executar atlas.py, use PyArrow e Polars além das dependências anteriores.
 
-    python -B artigo/shared-hits/vista-2027/decompose.py
+    python -B decompose.py
+    python -B benchmark.py
+    python -B checks.py "D:/Downloads/vertex 1.json"
 
-Essa etapa adicional requer PyArrow, o arquivo local artigo/vista-evs-research/recordings.parquet e ../tables/leaders.csv. O ZIP contém as contribuições agregadas e os líderes, sem o arquivo de microdados. As simulações da Figura 4 e os resultados históricos de concordância permanecem os da versão recebida. O pacote reproduz a revisão e as Figuras 5 a 7, sem gerar novas classificações.
+A opção sem caminho em checks.py refaz apenas os cálculos de cobertura e períodos. Os arquivos de origem restritos, inclusive o export individual dos leitores, ficam fora do ZIP.
+
+| Arquivo | Conteúdo |
+|---|---|
+| components.csv e decomposition.csv | Mínimos por par e razões de médias anuais. rated usa todas as faixas avaliadas. joint_full e leaders_full restringem as contribuições mantendo esse denominador. joint e leaders_joint normalizam dentro da categoria. |
+| periods.csv | Subperíodos por ano com denominadores e dez líderes próprios. A fração temática é a coluna category_fraction. |
+| coverage-check.csv | Sobreposição em cada universo e parcela do volume em IDs que aparecem em um único mercado do painel no ano. |
+| matched.csv | Fração observada e quantis 2,5%, 50% e 97,5% da referência por alcance. |
+| regions.csv e atlas.csv | Médias de pares e perfis por mercado. A média de cada mercado usa 23 parceiros. |
+| readings.csv e credits.csv | Totais anônimos e fontes biográficas dos primeiros créditos. |
+| monthly.csv e periods.csv | Janelas mensais e agrupadas, com novas parcelas calculadas em cada janela. |
+| dates.json e window.csv | Data da extração, intervalo dos registros verificáveis e cobertura em dias por ano. |
+| profiles-check.csv | Contagens por dimensão nos dois denominadores da seção 6.4. |
+| sensitivity.csv | Comparação em pares definidos antes e depois, com líderes recalculados. |
