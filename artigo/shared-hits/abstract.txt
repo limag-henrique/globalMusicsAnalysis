@@ -1,0 +1,9 @@
+How much of the sexual imagery circulating across European music markets travels through a handful of hits? Shared songs offer potential cultural reference points, even when listeners disagree about their meaning.
+
+We analysed daily Spotify Top 200 charts in 24 European markets from 2019 to 2021. Archived Gemini ratings covered 38,579 of 50,359 track IDs and 70.65% of chart streams. We distinguished sexual explicitness, casual sex, objectification, misogyny and sexual agency. We then compared the distribution of streams across tracks in each of 276 market pairs.
+
+Gemini rated 2,289 IDs as both sexually explicit and objectifying at a substantial or central level. Among IDs meeting only one criterion, misogyny ratings were more frequent with objectification than with explicitness (45.7% versus 4.4%). Sexual agency showed the reverse pattern (4.0% versus 41.5%).
+
+In 2020, ten hits drew 39.45% of streams in the joint category. They accounted for 36.21 percentage points of the 47.00% mean overlap between markets’ within-category stream distributions. Removing them and recalculating shares reduced overlap to 23.02%. The ten hits’ share of streams fell within the reference range for random catalogues matched on size and geographic reach. Overlap also fell after removing each year's leaders in 2019 and 2021.
+
+The same recordings can thus give European markets a common repertoire of sexual representations while much of their shared listening volume depends on a few titles. Chart circulation identifies opportunities for recognition. Whether listeners interpret these songs alike or draw a sense of belonging from them remains open.

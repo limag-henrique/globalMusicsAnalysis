@@ -1,0 +1,83 @@
+\input{layout.tex}
+\head{Supplement 1 \quad Which songs enter the comparison?}
+The table gives each selected ID's European chart year, number of markets reached, percentage of all rated European chart streams that year and archived Gemini scores. The five scores are explicitness (E), objectification (O), casual sex (C), misogyny (M) and sexual agency (A), in that order. A score of 2 or 3 qualifies. IDs appear beside artist credits.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{65mm}rrrl}
+\toprule
+Title and artist & Year & Reach & Share & E O C M A\\\midrule
+\csname @@input\endcsname examples.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Selection without interpretive coding}
+We ranked European ID-years by pooled chart streams, breaking ties by ID and then earlier year. We took the first four distinct joint hits, then the first unused ID for each of six contrasts. These were a paired disagreement, a paired agreement, explicitness alone with agency, objectification alone, casual sex below both cutoffs and a joint hit reaching at most three markets. We display each ID's largest year, sorted by streams. The criteria depend on the ID's ratings, except for the reach restriction. The selected low-reach entry also meets it in its displayed year.
+
+For \emph{Hecha Pa' Mi}, only Qwen passed the joint threshold. For \emph{Ur So F**kInG cOoL}, neither did. A blank alternative in the CSV means no eligible match. The market count gives no information about language, artist nationality or where the narrative takes place.
+\newpage
+\head{Supplement 2 \quad Circulation and concentration}
+For rated sets $R_i$ and qualifying subsets $T_i$, prevalence is $|T_i|/|R_i|$. Stream prevalence divides streams in $T_i$ by streams in $R_i$. Pairwise Jaccard is $|T_i\cap T_j|/|T_i\cup T_j|$. Within a category, $p_{ir}$ is ID $r$'s share of streams in $T_i$, zero if absent. Overlap is $\sum_r\min(p_{ir},p_{jr})$. For exclusive prevalence we subtract $R_i\cap R_j$ from numerator and denominator on each side before taking the absolute gap. Empty denominators yield missing values. Means use defined pairs.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+European profile, 2020 & IDs & Mean shared & Jaccard & Overlap\\\midrule
+Explicitness &1,443&68.4&29.2\%&44.4\%\\
+Objectification &1,286&60.9&28.5\%&40.7\%\\
+Both &909&49.6&31.5\%&47.0\%\\
+Casual sex &1,476&59.3&26.1\%&41.8\%\\
+Infidelity &372&18.5&30.8\%&36.3\%\\
+Misogyny &789&31.7&25.4\%&33.4\%\\
+Sexual agency &682&43.0&34.8\%&43.9\%\\
+Reciprocity &1,797&82.9&28.1\%&35.0\%\\\bottomrule
+\end{tabular}\end{center}
+Reciprocity has the largest shared count here. Sexual agency has a higher Jaccard despite fewer shared IDs. The profiles overlap and their sizes differ.
+
+\sub{Leaving hits out}
+Each year's ten leaders are selected by pooled qualifying streams, breaking ties by ID. We remove them from all market denominators. Among the 16 markets with at least 70\% ID coverage each year we retain the European leader list for the same intervention. In 2020 overlap there fell from 44.4 to 21.9\%. At cutoff 3, restricting both means to the same 253 defined pairs gives 5.62 and 6.39\%.
+
+Removing whole IDs through 10, 20 and 30\% of 2020 category streams took two, four and seven hits. Actual removals were 14.5, 23.0 and 32.5\%, leaving overlaps of 39.8, 34.2 and 28.4\%. The fixed ten removed 39.45\%. These are deterministic comparisons.
+
+\sub{Reference catalogues}
+Each year we draw 5,000 sets without replacement from all rated IDs of that year, first matching only size and separately matching counts at each reach from one to 24 markets. An ID carries all its streams and markets together. We reselect leaders within each draw. Market composition, popularity, genre and language may vary. The central 95\% ranges describe these draws. In 2019 and 2021 the observed top-ten shares (22.0 and 22.5\%) fell below even the reach-matched lower endpoints (22.1 and 24.2\%). The first difference is small relative to simulation precision.
+\newpage
+\head{Supplement 3 \quad Texts, models and missing ratings}
+{\raggedright The 11 October 2026 snapshot specifies \texttt{gemini-3.8-flash} on Vertex AI, taxonomy \texttt{lyrics-classification-v1} and prompt \texttt{lyrics-classification-prompt-v2}. The extraction selects the latest eligible matching record by document and native ID with current hash and archive identity exclusions. We cannot verify every request, language, translation or lyric edition. Matching hashes concern stored texts, not audio identity.\par}
+
+Among 37,757 European hashes, 263 vary on at least one of 26 dimensions across IDs. Two disagree on the joint decision. Keeping the first ID in lexical order within each scope gives 2,259 qualifying hashes. Requiring unanimity gives 2,257. In the historical atlas the corresponding range is 6,436 to 6,453 of 148,331 hashes. We keep separate IDs in stream analyses.
+
+\sub{Agreement without a gold standard}
+For Qwen3.5-4B-Q4\_K\_M we require an accepted non-global chart link, prefer a catalogue checkpoint and otherwise require automated and duration checks on a candidate. We discard ambiguous ID matches and require 26 valid scores. Of 18,343 eligible IDs, 98 match Gemini on ID and hash. Of those, 94 occur in the historical atlas and 19 in the European panel. These universes overlap. Qwen's stored profiles vary and identical prompting is unverified.
+
+For the joint screen, both models flagged one text, Gemini alone zero, Qwen alone four and neither 93. Positive agreement is twice the shared positives divided by the sum of both positive totals (33.3\%). Applying the same calculation to negatives gives 97.9\%. Removing vectors constant across all 26 scores on either side leaves 80 pairs and the same positive agreement. Constant scores can reflect genuine absence. We retain them in the main analysis.
+
+Following Artstein and Poesio (2008), we distinguish agreement from validity. The agreement table gives matrices with Gemini rows and Qwen columns in ascending order, Spearman correlations and linear weighted kappa using independent marginal frequencies for chance agreement. Linear penalties, mean differences (Gemini minus Qwen), sample standard deviations and mean absolute errors approximate adjacent steps as equally spaced. The joint matrix is binary.
+
+\sub{Coverage bounds}
+For rated fraction $c$ and observed rate $p$, assigning all missing cases first negative and then positive gives $[cp,cp+1-c]$. The same applies by stream mass. Romania in 2020 has 221 qualifying IDs among 1,240 rated out of 1,656. Its possible full rate spans 13.3--38.5\%. Bounds hold the stored ratings fixed.
+\newpage
+\head{Supplement 4 \quad Two global views}
+The balanced comparison covers 55 markets under the same daily Top 200 rules as the European analysis. Across these markets 3,087 of 57,113 distinct rated IDs passed the joint screen. The panel includes European IDs and markets. Its purpose is to show the reach of the measurement framework under comparable observation windows.
+
+The separate historical atlas combines regional MGD+ and Dhruvil Dave Spotify records from January 2017 through 13 March 2022. Viral 50 ends in 2021 and has no usable stream measure. We take unions by market and ID, pooling years only after deduplication. We never add the overlapping providers' streams. Of 222,102 IDs, 153,501 were rated. Across 68 markets coverage varied from 59.7 to 79.1\%.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Historical profile & IDs & Misogyny & Agency\\\midrule
+Neither &140,116&864&4,266\\
+Explicitness only &4,400&134&2,175\\
+Objectification only &2,348&957&100\\
+Both &6,637&3,255&1,046\\\bottomrule
+\end{tabular}
+\end{center}
+
+The historical intersection contains 18,835 IDs at cutoff 1 and 569 at cutoff 3. Romania moves from fifth at cutoff 1 to first at cutoff 2 while the Dominican Republic moves from first to second. Ranks use descending fractions among rated IDs, with tied markets sharing the minimum rank. The historical four-block index includes material status and is excluded from our definition.
+
+\sub{Reading the accompanying tables}
+\texttt{markets.csv} gives annual MGD+ denominators, positive counts, coverage, bounds, text rates and ranks within the balanced panel. The European and strict flags mark the two European panels. \texttt{sources.csv} separates provider and chart family. Size and sum count distinct IDs and rated IDs in the atlas membership file. Daily stream coverage comes from each provider's own Top 200 observations.
+
+\texttt{pairs.csv} and \texttt{circulation.csv} give individual pairs and annual means. Removal 0 is baseline, 10 denotes ten leaders and fractions give target mass. The top component always refers to the original leaders still present. \texttt{benchmark.csv} reports the 2.5th, 50th and 97.5th percentiles. All shares are fractions in the CSV files. \texttt{atlas.csv} gives market counts and ranks. \texttt{groups.csv} codes neither, explicitness alone, objectification alone and both as 0 through 3.
+\end{document}
+
+

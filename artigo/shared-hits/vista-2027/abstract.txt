@@ -1,0 +1,11 @@
+How much of the repertoire shared across European music markets is concentrated in a handful of hits? We examine songs rated as both sexually explicit and objectifying and ask whether regional patterns persist beyond the most widely streamed recordings.
+
+We analysed daily Spotify Top 200 charts in 24 European markets from 2019 to 2021. Archived Gemini ratings covered 38,579 of 50,359 track IDs and 70.65% of chart streams. Of these IDs, 2,289 met both criteria at a substantial or central level. For each of 276 market pairs, we summed the smaller of each recording's two stream shares, first within the category and then across all rated tracks.
+
+The two ratings captured a specific combination of portrayals. The joint screen missed 40.7% of tracks flagged for misogyny by the same model. In a separate audit of 98 identical texts, Gemini and Qwen agreed on 94 joint decisions but shared only one positive.
+
+In 2020, the ten most streamed tracks in the joint category accounted for 77.04% of mean overlap within that category and 9.81% of mean overlap across all rated tracks. Their share of overlap within the category fell inside the reference range for simulated catalogues matched on size and geographic reach.
+
+Removing those ten hits and recalculating stream shares reduced overlap within the category in every market pair. Mean overlap fell from 56.1% to 32.1% within European subregions and from 44.1% to 20.1% across subregions. The regional gap remained close to twelve percentage points.
+
+A few recordings gave European markets common cultural reference points while regional differences persisted in the songs that remained. Chart overlap captures opportunities for shared recognition. It cannot tell us whether listeners interpret sexual portrayals alike or feel represented by them.

@@ -1,0 +1,87 @@
+\input{layout.tex}
+{\huge\sffamily\bfseries\color{ink} A handful of shared hits?\\[4pt] Sexual explicitness and objectification\\across European music markets\par}
+\sub{Abstract}
+\input{abstract-body.tex}
+\sub{What can a shared hit connect?}
+In 2020, Roddy Ricch's \emph{The Box} appeared in all 24 markets in our European panel. It drew over 301 million chart streams. Regard's \emph{Ride It} reached the same markets. Both received substantial ratings for casual sex, but only \emph{The Box} met our joint threshold for explicitness and objectification. A count of songs about casual sex would put the two together. A study of how people are portrayed needs a finer distinction.
+
+We ask which sexual and relational portrayals coincide in the archived ratings, how much common ground across markets depends on individual hits, and which answers survive changes in measurement.
+\newpage
+\head{From sexual scripts to chart entries}
+Simon and Gagnon (1986) distinguish cultural scenarios from the ways people negotiate intimate encounters. Songs can supply scenarios. A chart tells us where those songs circulated. Recognition requires a further step, as illustrated by the listening tests of Spivack et al. (2019). Boer et al. (2011) connect shared musical preferences to perceived similarity in values and interpersonal attraction. Our evidence concerns the material available for such encounters.
+
+Research on international music flows traces how popular repertoires cross borders (Verboord and Brandellero, 2018). We bring a question from work on misogyny and gender bias in lyrics (Weitzer and Kubrin, 2009, Betti et al., 2023) to this literature. When markets share songs with particular portrayals, how evenly is their common ground distributed among those songs?
+
+\sub{What the ratings distinguish}
+The project's starting phrase, \emph{musical promiscuity}, conflates several questions. Explicitness concerns how directly sex is described. Casual sex concerns the relationship surrounding an encounter. Infidelity involves a breach of commitment. None implies that a participant lacks choice. Sexual agency concerns the expression of choice, while reciprocity concerns mutuality.
+
+Objectification includes treating a person as a means or denying autonomy (Nussbaum, 1995). We distinguish this from misogyny, understood here as gendered contempt or dehumanisation directed at women. These concepts guide interpretation of the archived dimensions. The scores cannot establish a speaker's endorsement, identify the target of objectification or locate two features in the same scene. We make no classification of pornography.
+
+\sub{Whose charts enter the analysis?}
+We aggregated daily regional Spotify Top 200 streams from MGD+ (Seufitelli et al., 2023) by market, Spotify track ID and year. Each market supplied at least 350 chart days, 300 rated IDs and 50\% ID coverage every year. Distinct editions retain their IDs. We count an ID once across Europe for the profile analysis and once in each market and year for circulation.
+
+The archived Gemini scores run from absent (0) through incidental (1) and substantial (2) to central (3). We use the existing cutoff of 2 to distinguish sustained content from passing references. Our joint screen requires both explicitness and objectification to reach that cutoff. We reuse a previously explored corpus and document this analysis as exploratory.
+
+Ratings cover 98,927 of 133,155 market--ID--year entries. We exclude unrated entries from both shares. Across the 72 market-years, rating coverage ranges from 63.0 to 81.6\% of IDs and 57.8 to 80.9\% of streams. Missing material could change the comparisons.
+\newpage
+\head{Sexual agency and misogyny separate the profiles}
+The archived classifier marked casual sex in 3,661 distinct IDs. Of these, 714 met neither the explicitness nor the objectification cutoff. Conversely, 332 IDs passed both cutoffs without a substantial casual sex score. The intersection therefore captures a particular combination of portrayals.
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Profile & IDs & Casual sex & Misogyny & Agency & Reciprocity\\\midrule
+Neither &34,090&714&355&911&3,857\\
+Explicitness only &1,320&736&58&548&460\\
+Objectification only &880&254&402&35&14\\
+Both &2,289&1,957&1,189&242&198\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Distinct rated European IDs, 2019--2021. Rows partition 38,579 IDs. The last four columns count overlapping labels within each row.}
+\fig{profiles}{\textbf{Figure 1.} Percentage of IDs in each row of Table 1 with each additional rating at 2 or 3. The two middle rows refer only to the dimensions defining the groups.}
+
+The sharpest contrast lies between the two single-label groups. For every hundred IDs with explicitness alone, roughly 42 also received a sexual agency flag and four a misogyny flag. With objectification alone, the corresponding figures were four and 46. The labels can coexist. Gemini assigned agency to 242 IDs that passed the joint screen.
+
+Restricting attention to the intersection would also leave out 815 of 2,004 misogyny flags. Of those missed, 402 carried objectification alone, 58 explicitness alone and 355 neither. These are associations among judgements from the same prompt. Shared wording or shared classification errors could contribute to them.
+\newpage
+\head{When a small repertoire draws many streams}
+For each market we divide the number of qualifying IDs by the number rated. We then divide their streams by all rated chart streams. The first share describes the range of tracks. The second gives more weight to repeated plays and longer chart runs. A play outside the daily Top 200 contributes to neither measure.
+\fig{markets}{\textbf{Figure 2.} Explicitness and objectification together in 2020. Each row uses its own rated denominator. Market codes and counts appear in the accompanying market table.}
+
+In 2020 the stream share exceeded the repertoire share in 20 markets. In Romania, for example, the two shares were 26.9\% and 17.8\%. The direction was much less common in 2019 (nine markets) and 2021 (four).
+
+Across the broader balanced panel, 43 of 55 markets showed amplification in 2020. The United States ranked fourth by repertoire share and second by stream share, trading places with the Dominican Republic. The panel includes Europe. It places the result in context without supplying an independent replication.
+\newpage
+\head{How much common ground do ten hits supply?}
+For every pair of markets, we compare the IDs qualifying in each. In 2020 a pair shared 49.6 such IDs on average. The mean fraction of the combined set shared by both markets (Jaccard similarity) was 31.5\%. A track near the bottom of both charts contributes as much to this count as a hit.
+
+To measure shared prominence, we express each ID's streams as a share of all qualifying streams in its market. We add the smaller share for each ID across the two markets. A track drawing 8\% in one and 3\% in the other adds three percentage points. We average over all 276 pairs equally. Pairs share markets, so these summaries describe the panel without treating pairs as independent observations.
+\fig{leaders}{\textbf{Figure 3.} Mean pairwise stream overlap within the joint category. For each year we remove the ten IDs with the most category streams pooled across Europe, then normalise the remaining streams separately in each market. All 276 pairs remain defined.}
+
+In 2020 the ten leaders supplied 36.21 of the original 47.00 overlap points. The remaining tracks contributed 10.79 points on the original scale. When those tracks receive the full weight in each market, their overlap reaches 23.02\%. The number of markets where the stream share exceeded the repertoire share fell from 20 to four. Pairs still shared 40.3 qualifying IDs on average.
+
+This concentration could arise simply because a small catalogue includes widely distributed hits. In random catalogues matching the number of IDs at each level of market reach, the middle 95\% of top-ten stream shares ran from 25.3 to 45.9\%. The observed 39.45\% lies inside that range. So does the leaders' contribution to overlap (reference range 15.1 to 38.9 points).
+
+\sub{What remains outside the shared repertoire?}
+Removing every rated ID common to each pair, including those below the cutoffs, widened the mean absolute prevalence gap in 2020 from 2.70 to 4.04 percentage points. Shared entries brought the two rates closer on average. Similar residual rates alone cannot tell us whether different songs tell equivalent stories.
+\newpage
+\head{Which conclusions travel across definitions?}
+Counting one ID per lyric hash changes the European joint rate from 5.93\% to 5.98\%. Changing the cutoff has much greater consequences. Accepting incidental references admits 6,577 IDs. Requiring centrality on both dimensions leaves just 165.
+\fig{sensitivity}{\textbf{Figure 4.} Mean overlap in 2020. Higher coverage retains 16 markets. Paired substitution replaces stored scores only on identical ID and text matches. The last two rows use cutoff 2. At cutoff 3 the post-removal mean covers 253 of 276 pairs.}
+
+The decline after removal persists at the lower threshold and in the higher-coverage panel. At cutoff 3, overlap starts near 5\% and the mean rises slightly after removal. Some markets lose their entire category. The two means then describe different sets of pairs. The broad finding about hits does not extend securely to portrayals rated central on both dimensions.
+
+Gemini and Qwen agreed on 94 of 98 matched texts, but only one agreement was positive. Just 19 matches belonged to the European panel. Substitution barely changed the 2020 overlap. With so few replacements this tells us little about how a full second classification would behave.
+
+\sub{Common recordings and the limits of shared meaning}
+The choice of category changes which cultural references we see. Explicitness alone often coincided with agency, while objectification alone more often coincided with misogyny. A single scale of sexual permissiveness would obscure that distinction.
+
+In all three years a relatively small group of songs sustained much of the overlap in the joint category. The peak year illustrates how this can happen even when concentration is ordinary for a catalogue of similar reach. A shared repertoire can be broad enough to include dozens of titles per pair and still depend heavily on a few for its prominence. This is one material condition for shared recognition. The charts leave open who recognises these songs, endorses a portrayal or feels included by it.
+\newpage
+\head{References}
+{\raggedright\input{references.tex}\par}
+\sub{Research materials}
+The accompanying supplement documents the archival filters, model comparison, global panels and sensitivity analyses. The CSV tables give market denominators, pairwise estimates and track identifiers. The analysis uses previously stored scores throughout. No new classifications or reader judgements were collected.
+\end{document}
+
+

@@ -1,0 +1,18 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{graphicx,booktabs,amsmath,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163D5B}
+\definecolor{accent}{HTML}{00766C}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} MUSIC AND CULTURAL CIRCULATION}
+\fancyhead[R]{\small\sffamily European Spotify charts \quad 2019--2021}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\head}[1]{{\Large\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{accent}#1\par}}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=.94\linewidth]{figures/#1.pdf}\end{center}{\small #2\par}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\raggedbottom
+\begin{document}
