@@ -1,6 +1,7 @@
 """Cross-check published values against aggregate exports, without private inputs."""
 
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -43,12 +44,17 @@ def validate(regional, summary):
     assert np.allclose(
         b.loc[2020, ["low", "median", "high"]], [0.5049, 0.6953, 0.8174], atol=0.00005
     )
+    audit = pd.read_csv("index-audit.csv").set_index("scope")
+    assert audit.loc["audit"].tolist() == [98, 98, 1, 93, 0, 4]
+    assert audit.loc["global"].tolist() == [94, 94, 1, 89, 0, 4]
+    assert audit.loc["europe"].tolist() == [19, 19, 1, 15, 0, 3]
     body = Path("abstract.txt").read_text(encoding="utf8").strip()
     assert len(body.split()) <= 300
     assert all(
         str(x) in body
         for x in [
-            "18 of the 20",
+            "The model assigned substantial or central ratings for both sexual "
+            "explicitness and objectification to 2,289 tracks.",
             "12 of 13",
             "77.0%",
             "9.8%",

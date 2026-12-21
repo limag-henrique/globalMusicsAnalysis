@@ -1,11 +1,11 @@
 \newpage
 \newcommand{\indextable}[1]{\par\begingroup
-\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrrr@{}}
+\centering\small\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrrrr@{}}
 \toprule
- & & \multicolumn{2}{c}{Rated tracks} & \multicolumn{3}{c}{Index (0--100)} & Casual & One ID\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-7}
-Rank & Market & Vertex & Qwen & Vertex & Qwen & Mean & sex & rank\\
+ & & \multicolumn{2}{c}{Rated IDs} & \multicolumn{2}{c}{Model scores} & \multicolumn{2}{c}{By track ID} & \multicolumn{2}{c}{Sensitivity}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Rank & Market & Vertex & Qwen & Vertex & Qwen & Index & Casual sex & Index & Rank\\
 \midrule
 \rows{#1}\bottomrule
 \end{tabular*}\par\endgroup}
@@ -15,30 +15,30 @@ We use the project's original four-part index as an exploratory measure of lyric
 The 17 themes fall into four groups. These cover sexual content (explicitness, desire, innuendo, acts and anatomy), relationships (infidelity, transactional sex, casual sex and jealousy or possession), power and status (objectification, misogyny, people as status symbols and commodification) and wealth (money, materialism, conspicuous consumption and wealth as status).
 
 \sub{A.1}{The 24 European markets in the study}
-We start with the same Spotify Top 200 charts as the article. Each track ID counts once per market across 2019--2021, however often it was played. We calculate a score for each model, then average the two scores. This appendix uses a broader set of themes than the article's measure of shared listening.
+We use the same Spotify Top 200 charts as the article. Each rated track ID counts once per market across 2019--2021. This keeps a small set of tracks rated by one model from carrying as much weight as a much larger set rated by the other.
 
-\captext{Table A1}{European markets ranked by the mean of Gemini 3.8 Flash on Vertex AI and Qwen3.5-4B. Casual sex gives the average of the two models' percentages of tracks featuring that theme. The final column shows how the rank changes when each track ID counts equally across models.}
+\captext{Table A1}{Markets ranked by the bold index (0--100), with equal weight per track ID. Casual sex uses the same weights. The last two columns show a sensitivity check that gives equal weight to the market scores from Gemini 3.8 Flash on Vertex AI and Qwen3.5-4B.}
 \indextable{index-europe-1}
 
-Spain ranks first when we give the two models equal weight. Yet Qwen covers only 310 tracks there, compared with 2,702 for Vertex. Giving each distinct track equal weight moves Spain to eleventh and Romania to first.
+Romania ranks first and Spain eleventh. Giving both models equal weight moves Spain to first, even though Qwen rated only 310 tracks there and Vertex rated 2,702.
 
-Of 50,359 track IDs across these markets, Vertex rated 38,579 and Qwen rated 1,044. Both rated 747 of the same IDs, but we could confirm identical lyrics for only 19. Differences between columns can therefore reflect which songs and versions each model saw as well as how it interpreted them.
+Of 50,359 IDs, Vertex rated 38,579 and Qwen rated 1,044. Both rated 747 IDs, but only 19 had confirmed identical lyrics. The scores can differ because the models saw different tracks or versions, as well as because they interpreted lyrics differently.
 
 \newpage
 \sub{A.2}{Global ranking across the 68 markets in the archive}
 The wider archive combines Spotify Top 200 and Viral 50 charts from January 2017 to 13 March 2022. Viral 50 ends in 2021. Markets differ in coverage. We count each ID once per market across both charts and all years. The wider period and additional chart mean that Table A1 and the global ranking answer different questions.
 
-\captext{Table A2}{Global ranks 1--34. The bold score gives each model half the weight. We rank unrounded scores and display two decimals to distinguish close results. The last column ranks the same 68 markets with one vote per track ID.}
+\captext{Table A2}{Global ranks 1--34. Each rated ID carries equal weight in the bold index (0--100) and the casual sex percentage. We rank unrounded scores. The last two columns show the index and rank when each model receives half the weight.}
 \indextable{index-global-1}
 
-The Dominican Republic ranks first under both rules. Panama moves from second to seventh and Paraguay from third to eighteenth when each ID counts equally. A difference of only one hundredth of a point separates Paraguay and Honduras in the displayed scores. Such small gaps offer little basis for distinguishing the two markets.
+The Dominican Republic ranks first under both rules. With equal weight per ID, Romania ranks second and the United States third. When we give each model equal weight, they move to seventeenth and thirteenth, respectively. The order therefore depends in part on how we handle uneven coverage.
 
 \newpage
 \sub{A.3}{Global ranking continued}
-\captext{Table A2 continued}{Global ranks 35--68. The bold score and casual sex percentage give the models equal weight. The final column gives each track ID equal weight.}
+\captext{Table A2 continued}{Global ranks 35--68. The main index gives each ID equal weight. The final two columns give each model equal weight as a sensitivity check.}
 \indextable{index-global-2}
 
 \sub{A.4}{How to read and reproduce the scores}
-A theme counts if it scores at least 2 out of 3. For each track we calculate the percentage of themes present in each group. Two out of five yield 40 points. Each model’s score averages the four groups equally, then averages over its rated tracks in the market.
+A theme counts if it scores at least 2 out of 3. For each track, we average the percentages of themes present in the four groups. We use the sole available score for IDs rated once. For shared IDs, we average the two scores when the lyrics match and retain Vertex otherwise. We then average over distinct IDs in each market.
 
-Across 222,102 IDs, Vertex rated 153,501 and Qwen rated 2,244. Of 1,630 IDs in both sets, only 94 had confirmed identical lyrics. For the one-ID ranking we average those matching ratings, keep Vertex for other shared IDs and use the sole available rating otherwise. The ranking is sensitive to Qwen's smaller sample.
+Of 222,102 IDs, Vertex rated 153,501 and Qwen rated 2,244. Both rated 1,630 IDs. The 94 with identical lyrics are the subset of the 98 matches in Section 2.4 that appear in these charts. The other four fall outside the 68 markets' chart sample.

@@ -114,6 +114,33 @@ def main():
     europe = europe[europe.year.between(2019, 2021) & europe.market.isin(markets)][
         ["market", "id"]
     ].drop_duplicates()
+    # The unrestricted text audit precedes either chart filter. Distinguish
+    # identical text from the separate question of model agreement.
+    domains = {
+        "audit": matched,
+        "global": matched.intersection(world.id),
+        "europe": matched.intersection(europe.id),
+    }
+    assert domains["europe"].difference(domains["global"]).empty
+    audit = []
+    for scope, keys in domains.items():
+        fields = ["explicitness", "objectification"]
+        left = v.loc[keys, fields].ge(2).all(axis=1)
+        right = q.loc[keys, fields].ge(2).all(axis=1)
+        audit.append(
+            dict(
+                scope=scope,
+                matched_ids=len(keys),
+                distinct_texts=v.loc[keys, "lyrics_hash"].nunique(),
+                agree_yes=(left & right).sum(),
+                agree_no=(~left & ~right).sum(),
+                vertex_only=(left & ~right).sum(),
+                qwen_only=(~left & right).sum(),
+            )
+        )
+    audit = pd.DataFrame(audit)
+    print(audit.to_string(index=False))
+    audit.to_csv(HERE / "index-audit.csv", index=False)
     names = pd.read_csv(VISTA / "geography.csv").set_index("market").name.to_dict()
     names.update(
         AD="Andorra",
@@ -154,6 +181,16 @@ def main():
                 extra_q=len(extra),
                 extra_units=qm.loc[extra, "units"].sum(),
                 matched_delta=qm.loc[pair, "units"].sum() - vm.loc[pair, "units"].sum(),
+            )
+            for key in [*BLOCKS, "casual"]:
+                row["extra_" + key] = qm.loc[extra, key].sum()
+                row["delta_" + key] = qm.loc[pair, key].sum() - vm.loc[pair, key].sum()
+            # Independent track-level check of the aggregate calculation.
+            union = pd.concat([vm, qm.loc[extra]]).astype(float)
+            union.loc[pair] = (vm.loc[pair] + qm.loc[pair]) / 2
+            assert union.index.is_unique
+            assert np.isclose(
+                union.units.sum(), vm.units.sum() + row["extra_units"] + row["matched_delta"] / 2
             )
             for model, data in [("v", vm), ("q", qm)]:
                 row[model + "_n"] = len(data)

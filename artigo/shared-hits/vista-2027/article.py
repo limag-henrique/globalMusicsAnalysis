@@ -1,11 +1,13 @@
 """Generate data-driven TeX inputs and vector graphics, compile and check reading order."""
 
+import re
+import subprocess
 from pathlib import Path
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pymupdf as pdf
-import matplotlib.pyplot as plt
-import subprocess, json, re
 from country_index import generate_index
 
 TITLE = [
@@ -22,6 +24,7 @@ def composition(s):
         ["mean_rated_overlap", "joint_share_of_rated"],
         ["Overlap of all rated tracks", "Category share of that overlap"],
         ["#21468B", "#AE1C28"],
+        strict=True,
     ):
         vals = s[k].values * 100
         ax.bar([0, 1, 2], vals, width=0.56, color=color)
@@ -87,7 +90,9 @@ def generate(summary):
         [
             [label, *[f"{v:,}" for v in r]]
             for label, r in zip(
-                labels, g[["n", "casual_sex", "misogyny", "sexual_agency", "reciprocity"]].values
+                labels,
+                g[["n", "casual_sex", "misogyny", "sexual_agency", "reciprocity"]].values,
+                strict=True,
             )
         ],
     )
@@ -189,7 +194,7 @@ def generate(summary):
         "rules",
         [
             [label, r.pairs, f"{r.before:.1%}", f"{r.after:.1%}"]
-            for label, r in zip(rules, sen.itertuples())
+            for label, r in zip(rules, sen.itertuples(), strict=True)
         ],
     )
     write_rows(
@@ -248,18 +253,21 @@ def build(summary, regional):
         ]
         positions = [text.index(t) for t in terms]
         assert positions == sorted(positions)
-        clean = lambda s: re.sub(
-            r"\s+",
-            "",
-            s.replace("ﬁ", "fi")
-            .replace("ﬂ", "fl")
-            .replace("ﬀ", "ff")
-            .replace("ﬃ", "ffi")
-            .replace("ﬄ", "ffl")
-            .replace("–", "-")
-            .replace("’", "'")
-            .replace("-\n", ""),
-        )
+
+        def clean(s):
+            return re.sub(
+                r"\s+",
+                "",
+                s.replace("ﬁ", "fi")
+                .replace("ﬂ", "fl")
+                .replace("ﬀ", "ff")
+                .replace("ﬃ", "ffi")
+                .replace("ﬄ", "ffl")
+                .replace("–", "-")
+                .replace("’", "'")
+                .replace("-\n", ""),
+            )
+
         assert clean(Path("abstract.txt").read_text(encoding="utf8")) in clean(doc[0].get_text())
         assert len({link.get("uri") for link in doc[8].get_links() if link.get("uri")}) == 16
         for sample, start, stop in [("europe", 9, 10), ("global", 10, 12)]:
@@ -267,9 +275,9 @@ def build(summary, regional):
             appendix = " ".join(" ".join(doc[i].get_text().split()) for i in range(start, stop))
             for row in rows.itertuples():
                 line = (
-                    f"{row.combined_rank} {row.country} {row.v_n:,} {row.q_n:,} "
-                    f"{row.v_index:.2f} {row.q_index:.2f} {row.combined:.2f} "
-                    f"{row.casual_pct:.1f}% {row.one_id_rank}"
+                    f"{row.one_id_rank} {row.country} {row.v_n:,} {row.q_n:,} "
+                    f"{row.v_index:.2f} {row.q_index:.2f} {row.one_id:.2f} "
+                    f"{row.one_id_casual_pct:.1f}% {row.combined:.2f} {row.combined_rank}"
                 )
                 assert line in appendix, line
         print("Verified abstract, reading order, bibliography links and 92 appendix rows.")
