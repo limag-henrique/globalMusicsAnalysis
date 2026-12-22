@@ -1,0 +1,198 @@
+\input{layout.tex}
+\begin{document}
+\mast{What counts as global musical promiscuity?}{Two ways to reach 17\% on Spotify’s charts}
+
+\topic{Abstract}
+A search for songs about casual sex and a search for sexually explicit songs return almost exactly the same share of Spotify chart streams. Across 55 markets in 2019–2021, the figures are 17.28\% and 17.23\% of streams with lyric ratings. Yet the choice of search determines whether 28.10 billion streams count at all. It even reverses the comparison between Belgium and the Netherlands. We trace the difference from two songs, “Miénteme” and “34+35”, to the decisions a language model makes about them. We then count recordings in a historical atlas of 68 markets. In Luxembourg the lists differ in length by three, but changing the search means removing 147 entries and adding 144. For a librarian deciding how to describe a collection, those last two numbers may be the most useful ones.
+
+\desc{Keywords \quad popular music, sexual scripts, Spotify, digital humanities, construct validity, language models}
+
+\topic{What happens in the morning?}
+
+There is a small argument tucked into “Miénteme” (TINI and Maria Becerra 2021). It concerns a word so ordinary that a reader looking for sexual references might pass straight over it. The refrain tells us that tomorrow the two people in the song will be friends. A second voice wants to know who said they were friends in the first place.
+
+On a first hearing, the refrain sets an expiry date on an invitation. Whatever happens tonight, there will be no obligations in the morning. But listen to the verse in which we learn what he calls her in public. Friendship begins to sound like a convenient story for the benefit of other people. If that is so, the arrangement may have been going on for some time.
+
+The joke in Ariana Grande’s “34+35” (2020) also takes a little time to unfold. The listener can do the arithmetic long before Grande spells out the answer. Her explanation settles what she has in mind for tonight. There is no corresponding punchline about the future of the relationship.
+
+We came to these two songs by sorting a table. Both had received the highest score for sexual agency. Then we compared two other columns. For casual sex and sexual explicitness, “Miénteme” scored three and zero. “34+35” scored zero and three. We had gone looking for a way to study global musical promiscuity. Before we could put a single dot on a map, we had to decide which column to use.
+
+\newpage
+\sectiontop{The evidence of a rumour}
+
+One difficulty with studying promiscuity is that someone else can supply the accusation. In their study of popular songs, Hobbs and Gallup (2011, table 1) group promiscuity with reputation and derogation. They code short-term encounters and infidelity separately. A malicious rumour can therefore qualify even if the event it alleges never occurred. A method that treats the rumour as a report of conduct has quietly taken the accuser’s side.
+
+Sexual script theory distinguishes cultural scenarios from interpersonal enactment and private desire (Simon and Gagnon 1986, 97–99). Song adds a further complication. Different performers can inhabit the same role, dispute it or leave the audience to decide who is speaking. The refrain of “Miénteme” gives one answer to the question of friendship and a verse unsettles it. Counting an instance of casual sex can erase precisely the exchange that makes the song interesting.
+
+Merlyn (2020) separates sexuality from other relationship themes in a study of 100 reggaetón songs. Rospocher and Eksir (2023) distinguish several reasons a lyric might be deemed explicit. Sticco (2026) uses language models to score suggestiveness and explicitness separately in 1,259 songs by 12 reggaeton artists. How, then, does a change of definition affect what we say about circulation? Can two searches recover the same proportion of chart streams while describing different kinds of intimacy?
+
+\topic{Two searches}
+
+A historian of sexual reputations might start with the insults in a lyric. A historian of intimacy might begin with the terms one person offers another. We take the second approach. Our first search uses a model’s judgement that a song depicts casual sex. Our second uses its judgement that the description is sexually explicit. We use neither Spotify’s explicit-content badge nor a count of partners. The archive has no such count.
+
+We expect the choice of question to change the selection in both directions. An indirect song can specify a temporary arrangement. Conversely, a graphic song can leave the relationship open or depict an established one. We therefore count separately what each search gains and loses. Subtracting the losses from the gains gives the change in the total. Adding them tells us how much of the collection changes. Even perfect agreement on the total cannot establish that either search measures the intended concept (Jacobs and Wallach 2021).
+
+This exploratory analysis draws on a corpus previously studied for sexual imagery, objectification, affection and shared hits. We chose the contrast and the examples after inspecting the archive. Because songs recur across dates and markets, the same score enters many comparisons. We therefore report descriptive results without treating the chart entries as independent observations.
+
+\newpage
+\sectiontop{What “global” covers}
+
+The main series comes from the MGD+ archive of daily Spotify Top 200 charts (Seufitelli et al. 2023). We exclude the worldwide chart, retain regional records for 2019–2021 and collapse duplicate combinations of market, date, rank, track identifier and stream count. Each qualifying market has at least 350 chart dates, 300 rated identifiers and ratings for at least half its identifiers in each of the three years. This rule keeps the market list fixed while allowing its music to change.
+
+The 55 markets include 24 in Europe, 17 in the Americas, 11 in Asia, two in Oceania and one in Africa. A continental comparison would leave South Africa to represent a whole continent. We therefore use the term “global” to question the reach of the archive. In the pooled estimate, each market contributes in proportion to its rated chart streams. Places outside the archive disappear altogether.
+
+We verified all 250,021 annual market–track records against 11,727,909 daily entries. Counting each identifier once across the panel yields 77,171 IDs. Of those, 57,113 have a complete set of 26 archived lyric ratings. They account for 321.00 billion of 457.78 billion chart streams. The share of streams covered ranges from 51.21\% to 78.99\% across markets.
+
+\topic{The unit changes the question}
+
+Bello and Garcia (2021, figure 1) find that most titles in their international Spotify sample appeared in just one or two markets. A large hit can therefore be one entry in a catalogue and a substantial part of several charts. We count each ID once for repertoire and add its reported chart streams across dates and markets for circulation. An ID can recur in many markets, and a song can have several IDs. These counts leave listening below the chart threshold unobserved.
+
+The 11 October 2026 classification snapshot records Gemini 3.8 Flash on Vertex AI, taxonomy version 1 and prompt version 2. The archived template survives, although the exact prompt and language handling for every request cannot be verified. The instructions distinguish depiction from endorsement and call for caution with irony. A score of zero means absent, one incidental, two substantial and three central. We apply the existing cutoff of two to each dimension independently. Every appearance of an ID inherits the same scores, regardless of language community, date or local interpretation.
+
+\plate{Table 1. Which recordings each question selects}
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Selection & Track IDs & Share of IDs & Streams (billions) & Stream share\\
+\midrule
+Both & 3,851 & 6.74\% & 41.32 & 12.87\%\\
+Casual sex alone & 1,443 & 2.53\% & 14.13 & 4.40\%\\
+Explicitness alone & 1,237 & 2.17\% & 13.97 & 4.35\%\\
+Neither & 50,582 & 88.56\% & 251.57 & 78.37\%\\
+\bottomrule
+\end{tabular*}\tabfinish
+\desc{All four rows use the rated panel. “Alone” refers only to the two criteria under comparison. Other themes can coexist. Rounded entries may not add to the totals.}
+
+\newpage
+\sectiontop{Where the lists part company}
+
+Among 6,531 IDs selected by at least one criterion, changing the question drops 1,443 and brings in 1,237. The two rules thus disagree on 41.04\% of the union. Switching criteria also changes the kinds of relationships a reader encounters. Gemini marked romantic affection in 272 of the 1,443 casual-only IDs (18.8\%) and 454 of the 1,237 explicit-only IDs (36.7\%). These are associations within one model’s interpretations. The archive cannot tell us whether affection and explicitness concern the same couple.
+
+\plate{Figure 1. Nearly equal totals rest on different recordings}
+\includegraphics[width=\linewidth]{volumes.pdf}
+\desc{Both bars start with the same 41.32 billion streams. The coloured segments contain entirely different track IDs. Each percentage uses all rated chart streams as its denominator.}
+
+Together with the shared recordings, the two searches retrieve 55.46 and 55.29 billion streams respectively. The two exclusive groups differ by 163,538,009 streams, or 0.05 percentage points of rated volume. Yet together they account for 28,104,153,225 streams. That amounts to 8.76\% of all rated streams and 40.48\% of the streams selected by either search. The first percentage describes the chart as a whole. The second tells a curator how much of the selected repertoire would change, weighted by streams.
+
+Return to the opening pair. The ID for “Miénteme” contributed 258,829,726 streams across 15 charts. Removing just that ID puts explicitness ahead by 0.03 percentage points. Removing only Grande’s ID instead increases the lead for casual sex to 0.18 points. Sixteen individual IDs can each reverse the direction when removed alone. This exercise shows how much one hit can influence the result. We keep every hit in the main analysis.
+
+\topic{Casual sex and infidelity}
+
+Of the 5,294 IDs that pass the casual-sex threshold, 726 also pass the infidelity threshold. The remaining 4,568 fall below it. Equating a temporary encounter with a broken promise would erase that distinction. The corresponding objectification count is 3,011. Constructing a single scale in which casual sex, betrayal and objectification all add points would decide in advance that they indicate the same thing.
+
+If a song describes an encounter and also disputes the nature of the relationship, can a catalogue preserve both readings? The question becomes especially urgent when the entry is used to compare places.
+
+\newpage
+\sectiontop{A view from Brussels}
+
+From Brussels it is tempting to begin with the neighbours. Which side of the Belgian–Dutch border has a larger share of chart streams for songs about casual sex? Figure 2 gives the Netherlands a lead of about one percentage point. Ask instead about explicit lyrics and Belgium moves ahead. We found 81 such reversals among 1,485 market pairs. Many are close calls. Requiring a margin of at least one point under both definitions leaves 11 reversals among 1,299 eligible pairs.
+
+\plate{Figure 2. Belgium and the Netherlands with and without a shared list}
+\includegraphics[width=\linewidth]{markets.pdf}
+\desc{Shares of rated streams in Belgium (BE, circles) and the Netherlands (NL, squares), 2019–2021. Each side uses the same vertical scale. The right panel recomputes the denominator in each market using only IDs present in both. Each line connects two definitions applied to the same period.}
+
+Of 3,626 rated IDs in Belgium and 4,129 in the Netherlands, 1,811 appeared in both. They account for 79.97\% of Belgium’s rated streams and 74.17\% of the Netherlands’. Keep only those IDs and each market now has the same 187 recordings flagged for casual sex and 192 for explicitness. The relative stream weights still differ. Belgium leads under both definitions.
+
+The recordings outside the shared list help explain the crossing. Among IDs charting in just one of these two markets, the explicitness shares are close at 10.49\% in Belgium and 10.48\% in the Netherlands. The corresponding casual-sex shares are 7.87\% and 13.22\%. These songs may circulate elsewhere. A recording absent from a neighbouring Top 200 could still be heard across the border.
+
+Across all markets, casual sex has the higher share in 23 and explicitness in 32. The widest margins in opposite directions are Brazil at 5.35 points for casual sex and the United States at 3.70 points for explicitness. Removing Brazil puts explicitness ahead by 0.47 points in the remaining pool. Removing the United States puts casual sex ahead by 0.90. Neither comparison allows a judgement about a population. Instead, each shows how much one set of chart entries contributes to the comparison.
+
+\newpage
+\sectiontop{Should a passing mention count?}
+
+A passing reference poses a familiar problem for anyone indexing a collection. Should a reader searching for a subject find a song that mentions it once? If the answer is yes, each search covers roughly a third of rated streams. If the subject must be central to the song, the shares fall to 5.01\% and 3.36\%. At that point the choice of search matters for more than half the streams in the selected repertoire.
+
+\plate{Table 2. The gap between shares and the volume that changes membership}
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Selection & Casual sex & Explicitness & Gap (pp) & Switch & Within union\\
+\midrule
+Incidental or higher & 33.36\% & 31.54\% & +1.82 & 10.39\% & 27.59\%\\
+Substantial or higher & 17.28\% & 17.23\% & +0.05 & 8.76\% & 40.48\%\\
+Central only & 5.01\% & 3.36\% & +1.65 & 3.41\% & 57.90\%\\
+\midrule
+2019 & 18.73\% & 17.21\% & +1.52 & 8.95\% & 39.87\%\\
+2020 & 17.92\% & 18.53\% & −0.62 & 8.25\% & 36.91\%\\
+2021 & 15.51\% & 16.03\% & −0.52 & 9.07\% & 44.64\%\\
+\bottomrule
+\end{tabular*}\tabfinish
+\desc{Annual rows use the substantial threshold. Gap is casual sex minus explicitness in percentage points, calculated before rounding. Switch uses all rated streams in the row. The final column divides the same switched streams by the volume selected under either rule.}
+
+The pooled gap combines years that point in opposite directions. Coverage also changes, from 66.80\% of streams in 2019 to 72.55\% in 2021. A story of changing sexual mores would have to explain who enters the rated sample as well as which recordings attract streams. Giving each market equal weight yields a gap of 0.07 points and a switched share of 8.61\%. Requiring at least 70\% ID coverage every year retains 32 markets, with a gap of 0.01 points and a switched share of 9.75\%.
+
+\topic{What the archive leaves out}
+
+Unrated songs account for 29.88\% of chart streams. Suppose the two searches agree on every one of them. The differences we have already observed would still cover 6.14\% of all chart streams. If the searches disagree on every missing song, that figure rises to 36.02\%. Both limits assume that the available ratings stand. A lead for explicitness of just 0.12 percentage points among unrated streams would overturn the small lead for casual sex in the rated sample.
+
+The gap also moves when the most influential titles change. Removing the ten most streamed rated IDs leaves a gap of 0.05 points. Removing the ten most streamed IDs selected by exactly one rule increases it to 1.12 points. Selecting influential songs by popularity alone would miss this distinction.
+
+\newpage
+\sectiontop{International Music Promiscuity Atlas}
+
+What happens if we give each recording equal weight? To answer this question, we broadened the search to 68 markets. The atlas combines Top 200 and Viral 50 entries from January 2017 to 13 March 2022. Viral ends in 2021 (Dave 2022, Seufitelli et al. 2023). Since the providers overlap and Viral lacks stream counts, we count each ID once per market and once across the atlas for the overall totals.
+
+Of 153,501 rated IDs, 14,329 meet at least one criterion and 6,165 meet only one (43.02\% of the selected IDs). The atlas shares 56,434 IDs with the stream panel. Among the remaining 97,067, the two searches disagree on 3,494 of 7,824 selected IDs (44.66\%).
+
+\plate{Figure 3. How much of the selected repertoire changes with the question?}
+\includegraphics[width=\linewidth]{atlas-map.pdf}
+\desc{Within each market, divide the number of rated track IDs selected by exactly one rule by the number selected by either. Each tile has equal area. Positions are schematic. Blank areas have no estimate. The companion atlas gives names, counts and coverage for all 68 codes.}
+
+\topic{The Luxembourg catalogue}
+
+In Luxembourg (LU), the two questions retrieve 582 and 579 IDs. They have 435 in common. The first search alone selects 147, the second alone 144. A curator switching the query would therefore change 291 of 726 entries (40.08\%). Belgium (BE) and the Netherlands (NL) yield 39.76\% and 40.58\% respectively. These percentages concern ID selection across the whole archive window, whereas Figure 2 concerned stream weights in three years.
+
+Across the 68 markets, disagreement ranges from 32.23\% in Romania (RO) to 58.51\% in Taiwan (TW). Five markets cross 50\%. Singapore (SG) offers an especially sharp case. Its two lists contain 377 and 376 IDs, but 255 of the 504 selected IDs occur in just one list. Language, transcription quality and the choice of chart can all affect such a comparison. The darker tiles identify places where a reader might profitably ask to see both lists.
+
+\newpage
+\sectiontop{What the readers heard}
+
+We applied a minimum of 30 current assessments per reader across the Gemini and Qwen rounds. Two readers qualified. Between them they reviewed 62 distinct texts, 32 and 30 respectively. We counted a recorded abstention as a completed assessment for participation and excluded it from every score comparison. This left 61 scored texts. The readers covered different songs, so their work cannot tell us how often they would agree with each other.
+
+Six assessments belong to the earlier Gemini round. Of the 56 in the Qwen round, 55 had scores and 49 also had a confirmed song match. None of those 49 recorded prior exposure to the model’s answers. Readers and Qwen agreed on both decisions for 34 of 49 songs (69.39\%). Including the six scored cases without a confirmed match gives 36 of 55 (65.45\%).
+
+\plate{Table 3. The 49 confirmed matches in the Qwen round}
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Qwen’s decision & \multicolumn{4}{c}{Readers’ decisions} & Total\\
+\cmidrule(lr){2-5}
+ & Neither & Explicit only & Casual only & Both & \\
+\midrule
+Neither & 27 & 0 & 0 & 0 & 27\\
+Explicit only & 2 & 0 & 0 & 2 & 4\\
+Casual only & 1 & 0 & 0 & 0 & 1\\
+Both & 8 & 2 & 0 & 7 & 17\\
+\bottomrule
+\end{tabular*}\tabfinish
+\desc{Each cell counts distinct lyric texts. A score of two or three qualifies. Each song received one human reading.}
+
+The last row is worth reading closely. Of the 17 songs Qwen placed on both lists, readers kept seven on both, put two on the explicit list alone and dropped eight altogether. The human rubric gives a reason to hesitate. Desire or romance without commitment is insufficient on its own to establish casual sex.
+
+If participation required 30 scores, the reader who abstained once would fall short. The remaining reader agreed with Qwen in 19 of 25 confirmed cases (76\%). Since each reader had different songs, we cannot separate differences in interpretation from differences in repertoire.
+
+\topic{Can we apply that result to the charts?}
+
+Only three Gemini reviews combined a confirmed match with no reported exposure to the scores. All three agreed on both decisions. None of the 49 Qwen texts matched the archived Gemini lyrics exactly. We therefore keep the two comparisons separate and leave the chart estimates unchanged.
+
+We also checked duplication in that panel. Its 57,113 rated IDs correspond to 55,719 distinct stored texts. Counting each text once leaves between 2,633 and 2,644 texts on just one list, depending on how we resolve conflicting scores across IDs. The exchange survives this check.
+
+\topic{Materials and disclosure}
+Aggregate tables, input checksums and scripts document the reanalysis. The anonymous copy withholds the project repository link, restricted lyric texts and individual reviews. A generative AI assistant helped develop the analysis, write and check code, and draft this article.
+
+\newpage
+\sectiontop{What should a public chart publish?}
+
+Zhao, Siro and Hollink (2026) found that figurative language and speaker intent complicated annotation in Dutch heritage texts. For songs, we would ask two readers of the original language to identify the speaker and the person addressed before scoring the same edition independently. The sample should include all four groups in Table 1, especially the songs a model places on both lists.
+
+Imagine a visitor asking a librarian in Luxembourg what happened to the old list. The honest answer would take a little longer than reporting that it had shrunk by three songs. The visitor might have come looking for one of the 147 that disappeared.
+
+It would cost very little to keep those titles alongside the revised catalogue and explain why each one moved. The classifications already exist. We used them again here, although we lack the electricity and water records needed to estimate what we saved by doing so. The harder task is deciding what evidence would persuade us to change a reading.
+
+In the case of “Miénteme”, a reader might point out that it matters who is present when the word “friends” is used. A catalogue ought to have somewhere to put that observation. Otherwise, the next person who opens it will find a three, a zero, and no trace of the argument between the singers.
+
+\refs
+\input{article-references.tex}
+\closerefs
+\input{credit.tex}
+\end{document}

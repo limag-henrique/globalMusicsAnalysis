@@ -1,0 +1,161 @@
+{
+  "sources": {
+    "avaliacoes-comparadas-com-ia-2026-12-22T01-02-21-720Z.json": "06633c6a903e92fff8485b3316b4d44f4a3072389c3697b604a0ef28a3d5193f",
+    "avaliacoes-comparadas-com-ia-2026-12-22T01-02-20-781Z.csv": "bd8f24233cb588deb9c52ecc6c3e17b80a15823ec0a311d51c07ab9d3bda9afe",
+    "avaliacoes-comparadas-com-ia-2026-12-20T21-45-07-157Z.json": "3161602f7b8edfd39b9046ad3e8e28599e14108eb0321d24e2fbeb7b4129dff1",
+    "vertex 1.json": "774a5e6cd85a89a2422a58341bad952d5a9302b1719ec186803f4d2e5cd0e8bf"
+  },
+  "csv_rows": 1924,
+  "eligibility_current_across_rounds": [
+    32,
+    30
+  ],
+  "vertex_current": 6,
+  "vertex_confirmed_unexposed": 3,
+  "vertex_agree": 3,
+  "current": 56,
+  "scored": 55,
+  "abstentions": 1,
+  "archive_previous_versions": 7,
+  "archive_previous_current": 40,
+  "archive_retained": 39,
+  "readers": 2,
+  "same_lyrics_in_native_archive": 0,
+  "matrix_key": "Qwen rows, reader columns. neither, explicitness only, casual sex only, both.",
+  "samples": [
+    {
+      "sample": "confirmed",
+      "reviews": 49,
+      "texts": 49,
+      "agree": 34,
+      "agreement_pct": 69.38775510204081,
+      "equal_text_pct": 69.38775510204081,
+      "both_to_neither": 8,
+      "qwen_both": 17,
+      "matrix": [
+        [
+          27,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          2,
+          0,
+          7
+        ]
+      ],
+      "distinct_text_matrix": [
+        [
+          27,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          2,
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "sample": "all scored",
+      "reviews": 55,
+      "texts": 55,
+      "agree": 36,
+      "agreement_pct": 65.45454545454545,
+      "equal_text_pct": 65.45454545454545,
+      "both_to_neither": 9,
+      "qwen_both": 19,
+      "matrix": [
+        [
+          29,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          2,
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "sample": "30 scored threshold",
+      "reviews": 25,
+      "texts": 25,
+      "agree": 19,
+      "agreement_pct": 76.0,
+      "equal_text_pct": 76.0,
+      "both_to_neither": 3,
+      "qwen_both": 7,
+      "matrix": [
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          3
+        ]
+      ]
+    }
+  ]
+}

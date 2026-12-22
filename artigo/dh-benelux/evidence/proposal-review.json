@@ -1,0 +1,77 @@
+{
+  "snapshot": {
+    "created_utc": "2026-10-11T23:39:18.461204+00:00",
+    "model": "gemini-3.8-flash",
+    "taxonomy": "lyrics-classification-v1",
+    "prompt": "lyrics-classification-prompt-v2"
+  },
+  "thresholds": [
+    {
+      "threshold": 1,
+      "casual_pct": 33.36041440098163,
+      "explicit_pct": 31.53685733461462,
+      "gap_points": 1.8235570663670115,
+      "switched_streams": 33342793923,
+      "union_streams": 120830756258,
+      "weighted_distance_pct": 27.59462487498288,
+      "switched_ids": 4992,
+      "union_ids": 14321,
+      "equal_id_distance_pct": 34.85790098456812
+    },
+    {
+      "threshold": 2,
+      "casual_pct": 17.27644095160011,
+      "explicit_pct": 17.225494158720174,
+      "gap_points": 0.05094679287993668,
+      "switched_streams": 28104153225,
+      "union_streams": 69427277441,
+      "weighted_distance_pct": 40.47998749322007,
+      "switched_ids": 2680,
+      "union_ids": 6531,
+      "equal_id_distance_pct": 41.035063543102126
+    },
+    {
+      "threshold": 3,
+      "casual_pct": 5.0132595388976835,
+      "explicit_pct": 3.363696678789212,
+      "gap_points": 1.6495628601084718,
+      "switched_streams": 10955830746,
+      "union_streams": 18922831764,
+      "weighted_distance_pct": 57.89741663741402,
+      "switched_ids": 830,
+      "union_ids": 1382,
+      "equal_id_distance_pct": 60.05788712011577
+    }
+  ],
+  "atlas_overlap": {
+    "shared": 56434,
+    "panel_only": 679,
+    "panel_only_market": "HK",
+    "atlas_only": 97067
+  },
+  "geography": {
+    "pairs": 1485,
+    "reversed": 81,
+    "reversed_with_one_point_margins": 11
+  },
+  "direct_gemini": {
+    "eligible": 6,
+    "exact_confirmed": 3,
+    "agrees_at_two": 3,
+    "exact_ordinal": 2,
+    "positive_under_either": 1,
+    "in_primary_panel": 0,
+    "in_atlas": 3
+  },
+  "qwen": {
+    "exact": 34,
+    "confirmed": 49,
+    "jointly_negative": 27,
+    "any_selected": 22,
+    "exact_given_any_selected": 7,
+    "pct_given_any_selected": 31.818181818181817,
+    "exclusive_opportunities": 7,
+    "archived_gemini_matching_ids": 13,
+    "archived_gemini_matching_id_and_text": 0
+  }
+}

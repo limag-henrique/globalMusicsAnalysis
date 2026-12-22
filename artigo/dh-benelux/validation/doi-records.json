@@ -1,0 +1,100 @@
+[
+  {
+    "doi": "10.1057/s41599-021-00855-1",
+    "url": "https://api.crossref.org/works/10.1057/s41599-021-00855-1",
+    "title": "Cultural Divergence in popular music: the increasing diversity of music consumption on Spotify across countries",
+    "authors": [
+      "Bello",
+      "Garcia"
+    ],
+    "year": 2021,
+    "pages": null
+  },
+  {
+    "doi": "10.1177/147470491100900309",
+    "url": "https://api.crossref.org/works/10.1177/147470491100900309",
+    "title": "Songs as a Medium for Embedded Reproductive Messages",
+    "authors": [
+      "Hobbs",
+      "Gallup"
+    ],
+    "year": 2011,
+    "pages": "390-416"
+  },
+  {
+    "doi": "10.1145/3442188.3445901",
+    "url": "https://api.crossref.org/works/10.1145/3442188.3445901",
+    "title": "Measurement and Fairness",
+    "authors": [
+      "Jacobs",
+      "Wallach"
+    ],
+    "year": 2021,
+    "pages": "375-385"
+  },
+  {
+    "doi": "10.14198/fem.2020.35.11",
+    "url": "https://api.crossref.org/works/10.14198/fem.2020.35.11",
+    "title": "Dime lo que escuchas y te diré quién eres. Representaciones de la mujer en las 100 canciones de reggaetón más populares en 2018",
+    "authors": [
+      "Merlyn"
+    ],
+    "year": 2020,
+    "pages": null
+  },
+  {
+    "doi": "10.3390/info14030159",
+    "url": "https://api.crossref.org/works/10.3390/info14030159",
+    "title": "Assessing Fine-Grained Explicitness of Song Lyrics",
+    "authors": [
+      "Rospocher",
+      "Eksir"
+    ],
+    "year": 2023,
+    "pages": "159"
+  },
+  {
+    "doi": "10.5281/zenodo.8086643",
+    "url": "https://api.datacite.org/dois/10.5281/zenodo.8086643",
+    "title": "MGD+: An Enhanced Music Genre Dataset with Success-based Networks",
+    "authors": [
+      "Seufitelli, Danilo B.",
+      "Oliveira, Gabriel P.",
+      "Silva, Mariana O.",
+      "Moro, Mirella M."
+    ],
+    "year": 2023
+  },
+  {
+    "doi": "10.1007/BF01542219",
+    "url": "https://api.crossref.org/works/10.1007/BF01542219",
+    "title": "Sexual scripts: Permanence and change",
+    "authors": [
+      "Simon",
+      "Gagnon"
+    ],
+    "year": 1986,
+    "pages": "97-120"
+  },
+  {
+    "doi": "10.48550/arXiv.2608.08885",
+    "url": "https://api.datacite.org/dois/10.48550/arXiv.2608.08885",
+    "title": "Towards an LLM-based method for quantifying the sexual content in song lyrics",
+    "authors": [
+      "Sticco, Ignacio M."
+    ],
+    "year": 2026
+  },
+  {
+    "doi": "10.63317/3dhy55mxo9zb",
+    "url": "https://api.crossref.org/works/10.63317/3dhy55mxo9zb",
+    "title": "LLMs as Annotators: Evaluating Model–Human Alignment in Detecting Contentious Language in Historical Corpora",
+    "authors": [
+      "Zhao",
+      "Siro",
+      "Hollink"
+    ],
+    "year": 2026,
+    "pages": "10883-10896"
+  }
+]

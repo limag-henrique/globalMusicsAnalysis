@@ -1,0 +1,36 @@
+\input{layout.tex}
+\hypersetup{pdftitle={International Music Promiscuity Atlas}}
+\newcommand{\lookup}[2]{%
+\sectiontop{#1}
+\desc{Coverage shows the percentage of chart IDs with ratings. C selects casual sex and E selects explicitness. To read the map, divide the number of IDs selected by just one rule by the number selected by either rule. The last column gives that percentage.}
+\begingroup\sffamily\fontsize{10}{12}\selectfont\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+Code & Market & Rated & Coverage \% & C & E & Both & One & Either & One / either \%\\
+\midrule
+\input{#2}
+\end{tabular*}\par
+\endgroup
+\desc{Each Spotify ID counts once per market across the entire window. A recording can appear in several markets. Adding the rows would count it several times. Bold type identifies Belgium, Luxembourg and the Netherlands.}
+}
+\begin{document}
+\mast{International Music Promiscuity Atlas}{How much of a list changes when the question changes?}
+
+One search selects songs about casual sex. The other selects sexually explicit lyrics. Among the track IDs found by either search, what percentage appear in just one list? Darker tiles show where changing the question replaces more of the repertoire. The map measures how the lists differ. It cannot tell us how listeners behave.
+
+\includegraphics[width=\linewidth]{atlas-map.pdf}
+\desc{Each tile represents one Spotify market. Positions are schematic. Find a code and its exact percentage on pages 2–3. Blank areas have no estimate.}
+
+\topic{A list gets shorter by three songs}
+Of 5,135 rated IDs in Luxembourg, 582 qualify for casual sex and 579 for sexual explicitness. The two lists share 435 IDs. Changing the search drops 147 and adds 144. The total falls by three, yet 291 of 726 selected IDs change membership (40.08\%).
+
+\topic{How to read the collection}
+The atlas combines Top 200 and Viral 50 entries from January 2017 to 13 March 2022. Viral ends in 2021. Dates and coverage differ across markets. For both searches, we include songs that Gemini rated two or three on a scale of zero to three. Across 68 markets we observe 222,102 IDs and ratings for 153,501. Of the 14,329 IDs selected anywhere, 6,165 change membership (43.02\%). The range across markets runs from 32.23\% in Romania to 58.51\% in Taiwan.
+
+\desc{Sources include \rec{https://doi.org/10.5281/zenodo.8086643}{Seufitelli et al., MGD+ (2023)}, \rec{https://www.kaggle.com/datasets/dhruvildave/spotify-charts}{Dave, Spotify Charts (2022)} and archived lyric ratings [project link withheld]. This historical catalogue counts IDs. The separate 55-market study weights chart streams in 2019–2021.}
+\newpage
+\lookup{Andorra to Latvia}{lookup-1.tex}
+\newpage
+\lookup{Lithuania to Vietnam}{lookup-2.tex}
+\end{document}

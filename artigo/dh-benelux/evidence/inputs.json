@@ -1,0 +1,22 @@
+{
+  "sha256": {
+    "artigo/vista-evs-research/markets.csv": "ccf7faba6540770bf6820f83c41ad6f0cef91c88fbf2d6d4a10476ea77fa2fc6",
+    "artigo/vista-evs-research/recordings.parquet": "b40172b8e841628d9683b7513868f1bbaa7219c49f8f892502de00c5cf242331",
+    "artigo/vista-evs-research/all-reviews.tsv": "d2b19a79362bbc58b2ef4d252d141f9177aa4d68d8b41e10c14fc60830d073fb",
+    "artigo/vista-evs-research/prompt.txt": "78144da32ecb7febc70cb1b363b3a8e5d18639a0f136aef616637f33db7fb84b",
+    "artigo/vista-evs-research/contract.txt": "aef29bfd03f12e7aba81830e044ab859aab279a6e5c09231de91ae2b5be8bce2",
+    "research/article/analysis-final/native-id-annotations.parquet": "488ca78b4ecb7097bbb4d30059e34db95a88fd6e65e4eb66df51cf87fc40a0de",
+    "data/normalized/mgd_observations.parquet": "7079bda3f8b7ad6d3736f1cb33e3708db7dd8446154dd49f9d580bb149b60d33",
+    "data/derived/research_quality/country-all-history-20261011-022524/unique-chart-track-market-year-source.parquet": "8763df13c10040f5ea85ccbe61c13cf58a9f5541002a9d2ffeea6bc1cbe8b4e3",
+    "artigo/ranking-global/mercados.csv": "c961d730364c55a80c7bb87870368bf29673307b808967a720f51fb4853f766a",
+    "artigo/shared-hits/tables/agreement.csv": "6d1938d318105ffaada44940918cbb53290c2f7a299b6c30d3b312d5903d6e88",
+    "artigo/shared-hits/tables/summary.json": "1de128c819c4d000a4cebf9c202a4cf2b078d567ff11b570aafaf284557c83a0",
+    "artigo/shared-hits/tables/groups.csv": "2ffb56a20b79bc1460bdefb7106bf86de678b0a6e381885fd4c6ae1df0815257",
+    "artigo/shared-hits/tables/model_provenance.csv": "67c4abc6e74ad4238970900039b654259d614d744fb7b95e213377d19c0ff84e",
+    "artigo/shared-hits/tables/sources.csv": "d8a3137ee3e666ce1e70d144ecbc678cb31fd98a6af723fbd60ced143d4617a3"
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "pandas": "2.3.3",
+  "polars": "1.44.1",
+  "numpy": "2.5.2"
+}

@@ -1,0 +1,37 @@
+{
+  "confirmed_reviews": 49,
+  "reviewed_texts": 49,
+  "matching_categories": 34,
+  "proposal": {
+    "pages": 4,
+    "reference_links": 12,
+    "sha256": "7737662a6b5ef9c6360ebb721f7ad099b40899fcc63e221fbc85a216c2120bfc"
+  },
+  "article": {
+    "pages": 9,
+    "reference_links": 12,
+    "sha256": "867db217da689ed84781781c1a79172ee112ac23ead8db7f8eddf8050ca11d17"
+  },
+  "atlas": {
+    "pages": 3,
+    "reference_links": 2,
+    "sha256": "3df9531e13d577c18c32f56ad1f214a5df543bd58ffb4bc56e441078770c7a93",
+    "map_codes": 68,
+    "lookup_rows_verified": 68,
+    "theme_counts_checked": 1768
+  },
+  "colours_verified": [
+    "000000",
+    "EF3340",
+    "FDDA24"
+  ],
+  "proposal_words": 1272,
+  "proposal_including_graphic_labels": 1408,
+  "proposal_without_titles": 1258,
+  "proposal_all_words_including_references_and_credit": 1524,
+  "text_sha256": "cb96442c11a37dad4eddadf18726ee094f1839c092033212851c2aa1f3c47b78",
+  "input_checksums": 14,
+  "sql_reconstruction": "passed",
+  "pdf_text_matches_plain": "passed",
+  "pdf_metadata_and_links": "passed"
+}

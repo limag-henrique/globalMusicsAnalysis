@@ -1,0 +1,165 @@
+{
+  "start_utc": "2026-12-22T00:17:30.609393+00:00",
+  "scope": "All local regular files including ignored files, excluding this deliverable and links. Live metadata inventory, not a content review. Counts include dependencies and version control. Prior index comparison by path, size and mtime except .git.",
+  "files": 1256847,
+  "by_directory": {
+    "(root)": {
+      "files": 13,
+      "bytes": 680049,
+      "metadata_changed": 2
+    },
+    ".agents": {
+      "files": 3,
+      "bytes": 2428
+    },
+    ".codex": {
+      "files": 1,
+      "bytes": 262
+    },
+    ".firecrawl": {
+      "files": 15,
+      "bytes": 424027
+    },
+    ".git": {
+      "files": 242,
+      "bytes": 7759990463,
+      "new": 242
+    },
+    ".mypy_cache": {
+      "files": 4,
+      "bytes": 69906823
+    },
+    ".pytest_cache": {
+      "files": 5,
+      "bytes": 245880
+    },
+    ".ruff_cache": {
+      "files": 149,
+      "bytes": 125954,
+      "new": 7
+    },
+    ".superpowers": {
+      "files": 52,
+      "bytes": 550593
+    },
+    ".venv": {
+      "files": 23853,
+      "bytes": 1212877872,
+      "new": 1647
+    },
+    ".venv-origin-preserved": {
+      "files": 21978,
+      "bytes": 1018285641
+    },
+    "PromiscuidadeMusicalPostgres": {
+      "files": 1864,
+      "bytes": 21466162538
+    },
+    "artigo": {
+      "files": 325,
+      "bytes": 584166896,
+      "new": 322,
+      "metadata_changed": 3
+    },
+    "config": {
+      "files": 11,
+      "bytes": 1046789
+    },
+    "data": {
+      "files": 1138261,
+      "bytes": 217370802691,
+      "metadata_changed": 49,
+      "new": 744
+    },
+    "docs": {
+      "files": 102,
+      "bytes": 12810265
+    },
+    "graphify-out": {
+      "files": 9237,
+      "bytes": 1166293404,
+      "metadata_changed": 14,
+      "new": 117
+    },
+    "mgd": {
+      "files": 3360,
+      "bytes": 2679818642
+    },
+    "migrations": {
+      "files": 37,
+      "bytes": 139849
+    },
+    "outputs": {
+      "files": 14181,
+      "bytes": 8752073613
+    },
+    "publication": {
+      "files": 311,
+      "bytes": 311838285
+    },
+    "publication-validation": {
+      "files": 139,
+      "bytes": 67905827
+    },
+    "research": {
+      "files": 413,
+      "bytes": 251400453
+    },
+    "scripts": {
+      "files": 355,
+      "bytes": 5724432
+    },
+    "src": {
+      "files": 509,
+      "bytes": 4940392
+    },
+    "tests": {
+      "files": 5747,
+      "bytes": 80289151,
+      "new": 5203
+    },
+    "tmp": {
+      "files": 12988,
+      "bytes": 1423700835,
+      "new": 45
+    },
+    "vertex-pg16-ascii-7ov4d08p": {
+      "files": 21172,
+      "bytes": 1006935841
+    },
+    "vertex-pg16-test-tr4z4lbb": {
+      "files": 1520,
+      "bytes": 1292258033
+    }
+  },
+  "exceptions": {
+    "linksSkipped": 334,
+    "PermissionError": 1
+  },
+  "old_index_by_category": {
+    "sensitive-operational-metadata": 171,
+    "other-archival-object": 13720,
+    "documentary-record": 1890,
+    "executable-or-source-evidence": 1263,
+    "test-or-recovery-artifact": 181366,
+    "technical-infrastructure": 78167,
+    "data-or-operational-evidence": 885321,
+    "source-capture-evidence": 27262,
+    "structured-documentary-record": 6996,
+    "corpus-text-evidence": 58416,
+    "current-delivery-artifact": 15
+  },
+  "prior_catalogue_by_inspection": {
+    "full-text-structural-read": 10051,
+    "full-text-extraction-no-visual-certification": 82,
+    "prefix-text-read-1048576-bytes": 16
+  },
+  "prior_catalogue_searches_nonexclusive": {
+    "charts": 5567,
+    "lyrics": 1740,
+    "classification": 2500,
+    "methods": 3026,
+    "rights": 277
+  },
+  "unmatched_old_index_records": 5933
+}
