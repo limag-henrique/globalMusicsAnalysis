@@ -12,13 +12,15 @@ def read(name):
 
 
 def plain(x):
+    x = re.sub(r"\\panel\{[^}]+\}\{[^}]+\}", "", x)
     x = re.sub(r"\\includegraphics\[.*?\]\{.*?\}", "", x)
     x = re.sub(r"\\begin\{tabular\*\}[^\n]*\n", "", x)
     for command in ("tabstart", "tabfinish", "toprule", "midrule", "bottomrule", "end{tabular*}"):
         x = x.replace("\\" + command, "")
     x = re.sub(r"\\\\\n", "\n", x).replace(" & ", "  ")
-    x = x.replace(r"\%", "%").replace(r"\newpage", "")
+    x = x.replace(r"\&", "&").replace(r"\%", "%").replace(r"\newpage", "")
     x = re.sub(r"\\mast\{([^}]+)\}\{([^}]+)\}", r"\1\n\2\n", x)
+    x = re.sub(r"\\url\{([^}]+)\}", r"\1", x)
     x = re.sub(r"\\doi\{([^}]+)\}", r"https://doi.org/\1", x)
     x = re.sub(r"\\rec\{([^}]+)\}\{([^}]+)\}", r"\2 (\1)", x)
     for cmd in ["emph", "texttt", "entry", "topic", "desc", "sectiontop"]:
@@ -31,7 +33,7 @@ body = plain(read("proposal").split(r"\begin{document}")[1].split(r"\refs")[0])
 refs = plain(read("references")).replace("\n", "\n\n")
 credit = plain(read("proposal-credit"))
 text = body + "\n\nReferences\n\n" + refs + "\n\n" + credit + "\n"
-assert text.count("CRediT") == 1 and text.count("https://") == 12
+assert text.count("CRediT") == 1 and text.count("https://") == 13
 (base / "proposal.txt").write_text(text, encoding="utf8")
 print(
     "Words including title, subtitle, headings, format and disclosure",

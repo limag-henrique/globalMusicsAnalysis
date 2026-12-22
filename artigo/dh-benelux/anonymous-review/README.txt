@@ -1,0 +1,3 @@
+Run python calculate.py with Python 3 after extracting. No dependencies.
+Each panel row represents one rated Spotify ID pooled across the 55 qualifying markets in 2019-2021. Identifiers removed. opening_track=1 denotes Mienteme. C denotes casual sex, E explicitness. The atlas counts each ID once per market. years.csv supplies annual totals including unrated streams.
+prompt.txt and contract.txt are archived instructions and schema, not per-request logs. Scores range from absent (0) through incidental (1), substantial (2) and central (3). No lyric texts or individual reader records are included. These data support aggregate reanalysis, not model replay.

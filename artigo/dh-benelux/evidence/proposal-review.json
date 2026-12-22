@@ -5,6 +5,30 @@
     "taxonomy": "lyrics-classification-v1",
     "prompt": "lyrics-classification-prompt-v2"
   },
+  "assessment_flow": {
+    "Gemini": {
+      "total": 6,
+      "abstentions": 0,
+      "scored_without_confirmed_match": 3,
+      "unconfirmed_with_reported_exposure": 1,
+      "eligible": 3
+    },
+    "Qwen": {
+      "total": 56,
+      "abstentions": 1,
+      "scored_without_confirmed_match": 6,
+      "unconfirmed_with_reported_exposure": 0,
+      "eligible": 49
+    }
+  },
+  "markets_with_disagreement_at_least_half": [
+    "ID",
+    "JP",
+    "PH",
+    "SG",
+    "TW"
+  ],
+  "unrated_stream_share": 29.879102512857944,
   "thresholds": [
     {
       "threshold": 1,

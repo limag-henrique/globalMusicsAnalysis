@@ -4,8 +4,8 @@
   "matching_categories": 34,
   "proposal": {
     "pages": 4,
-    "reference_links": 12,
-    "sha256": "7737662a6b5ef9c6360ebb721f7ad099b40899fcc63e221fbc85a216c2120bfc"
+    "reference_links": 13,
+    "sha256": "fb9a7578218cd032310039d60be4bce8be60501d875f02b4b7a28094892ec776"
   },
   "article": {
     "pages": 9,
@@ -25,11 +25,11 @@
     "EF3340",
     "FDDA24"
   ],
-  "proposal_words": 1272,
-  "proposal_including_graphic_labels": 1408,
-  "proposal_without_titles": 1258,
-  "proposal_all_words_including_references_and_credit": 1524,
-  "text_sha256": "cb96442c11a37dad4eddadf18726ee094f1839c092033212851c2aa1f3c47b78",
+  "proposal_words": 1316,
+  "proposal_including_graphic_labels": 1453,
+  "proposal_without_titles": 1306,
+  "proposal_all_words_including_references_and_credit": 1600,
+  "text_sha256": "5ebfaa0520a3b51f96970e1cc198f65467675bc13627f4cf9141f7652362170b",
   "input_checksums": 14,
   "sql_reconstruction": "passed",
   "pdf_text_matches_plain": "passed",

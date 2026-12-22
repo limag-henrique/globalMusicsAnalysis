@@ -64,7 +64,12 @@ atlas_path = (
 atlas = pd.read_parquet(
     atlas_path, columns=["origin_platform", "market_code", "chart_family", "chart_track_id"]
 ).query("origin_platform=='SPOTIFY' and chart_family in ['TOP_200','VIRAL_50']")
-atlas_markets = pd.read_csv(evidence / "atlas.csv").code
+atlas_summary = pd.read_csv(evidence / "atlas.csv")
+atlas_markets = atlas_summary.code
+large_disagreement = sorted(
+    atlas_summary.loc[atlas_summary.switched_union_pct >= 50, "code"].tolist()
+)
+assert large_disagreement == ["ID", "JP", "PH", "SG", "TW"]
 assert set(markets) - set(atlas_markets) == {"HK"}
 atlas_ids = set(atlas.loc[atlas.market_code.isin(atlas_markets), "chart_track_id"])
 shared = len(set(panel.index) & atlas_ids)
@@ -87,6 +92,16 @@ assert (pairs.C_difference * pairs.E_difference).ne(0).all(), "ties require sepa
 assert int(pairs.reversed_order.sum()) == 81
 assert int((pairs.reversed_order & (pairs.min_abs_pp >= 1)).sum()) == 11
 
+market_shares = pd.read_csv(evidence / "markets.csv").set_index("market")
+for market in ("US", "BR"):
+    assert market_shares.at[market, "streams"] > market_shares.loc[["BE", "NL"], "streams"].sum()
+    assert market_shares.at[market, "C_pct"] > thresholds[1]["casual_pct"]
+    assert market_shares.at[market, "E_pct"] > thresholds[1]["explicit_pct"]
+unrated_stream_share = (
+    100 * (market_shares.all_streams.sum() - panel.streams.sum()) / market_shares.all_streams.sum()
+)
+assert round(unrated_stream_share, 2) == 29.88
+
 vertex = json.loads((downloads / "vertex 1.json").read_text("utf-8-sig"))["evaluations"]
 qwen_path = downloads / "avaliacoes-comparadas-com-ia-2026-12-22T01-02-21-720Z.json"
 qwen = json.loads(qwen_path.read_text("utf-8-sig"))["evaluations"]
@@ -106,6 +121,24 @@ def confirmed_unexposed(entry):
         and review["identityVerdict"] == "confirmed"
         and review["aiExposed"] is False
     )
+
+
+def assessment_flow(entries):
+    reviews = [e["review"] for e in eligible_entries(entries)]
+    scored = [review for review in reviews if review["status"] == "scored"]
+    unconfirmed = [review for review in scored if review["identityVerdict"] != "confirmed"]
+    return dict(
+        total=len(reviews),
+        abstentions=len(reviews) - len(scored),
+        scored_without_confirmed_match=len(unconfirmed),
+        unconfirmed_with_reported_exposure=sum(bool(review["aiExposed"]) for review in unconfirmed),
+        eligible=sum(confirmed_unexposed(e) for e in eligible_entries(entries)),
+    )
+
+
+flow = {"Gemini": assessment_flow(vertex), "Qwen": assessment_flow(qwen)}
+assert tuple(flow["Gemini"].values()) == (6, 0, 3, 1, 3)
+assert tuple(flow["Qwen"].values()) == (56, 1, 6, 0, 49)
 
 
 def text_matches_archive(entry, native_id):
@@ -165,6 +198,9 @@ conditional_agreement = Fraction(exact - matrix[0][0], any_selected)
 
 report = dict(
     snapshot=dict(created_utc=model_manifest["created_utc"], **model_manifest["model"]),
+    assessment_flow=flow,
+    markets_with_disagreement_at_least_half=large_disagreement,
+    unrated_stream_share=unrated_stream_share,
     thresholds=thresholds,
     atlas_overlap=dict(
         shared=shared, panel_only=len(panel_only), panel_only_market="HK", atlas_only=97067

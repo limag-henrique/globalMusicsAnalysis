@@ -39,21 +39,36 @@ def mark(x, y, kind, w=21, h=19):
                 line(x + j, y + 1, x + j + 2.3, y + 3.7, gold, 0.65)
 
 
-sheet("atlas-map", 273)
-for code, (ix, iy) in loc.items():
-    p = float(stats[code]["switched_union_pct"])
-    kind = sum(p >= v for v in [40, 45, 50])
-    x = 1 + 22.8 * ix
-    y = 250 - 20.6 * iy
-    mark(x, y, kind)
-    txt(x + 10.5, y + 6.1, code, ink if kind < 3 else gold, 10.8, True, "center")
-for i, (xx, title) in enumerate(
-    zip([0, 106, 226, 345], ["Below 40%", "40 to <45%", "45 to <50%", "50% or more"], strict=True)
-):
-    mark(xx + 1, 8, i, 19, 13)
-    txt(xx + 25, 11, title, ink, 10.5)
-line(1, 34, 455, 34, ink, 0.35)
-drawing.c.save()
+def draw_map(name, positions):
+    assert len(set(positions.values())) == 68
+    sheet(name, 273)
+    for code, (ix, iy) in positions.items():
+        p = float(stats[code]["switched_union_pct"])
+        kind = sum(p >= v for v in [40, 45, 50])
+        x = 1 + 22.8 * ix
+        y = 250 - 20.6 * iy
+        mark(x, y, kind)
+        txt(x + 10.5, y + 6.1, code, ink if kind < 3 else gold, 10.8, True, "center")
+    for i, (xx, title) in enumerate(
+        zip(
+            [0, 106, 226, 345],
+            ["Below 40%", "40 to <45%", "45 to <50%", "50% or more"],
+            strict=True,
+        )
+    ):
+        mark(xx + 1, 8, i, 19, 13)
+        txt(xx + 25, 11, title, ink, 10.5)
+    line(1, 34, 455, 34, ink, 0.35)
+    drawing.c.save()
+
+
+draw_map("atlas-map", loc)
+# Align NL with BE in the proposal while keeping the companion atlas unchanged.
+proposal_grid = loc.copy()
+for market in ("IE", "GB", "NL"):
+    column, row = loc[market]
+    proposal_grid[market] = (column - 1, row)
+draw_map("proposal-map", proposal_grid)
 
 
 def fmt(num):

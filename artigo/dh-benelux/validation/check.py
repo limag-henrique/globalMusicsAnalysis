@@ -166,19 +166,43 @@ body, refs = plain.split("\nReferences\n")
 wordcount = len(body.split())
 assert 1000 <= wordcount <= 1500
 assert 1000 <= len("\n".join(body.splitlines()[2:]).split()) <= 1500
-assert plain.count("Person A") == 1 and "Oral presentation, 15 minutes" in body
+opening = body.splitlines()[3]
+assert opening.startswith("Can we find songs about casual sex")
+assert (
+    "15-minute oral presentation" in body and "chart analysis, atlas and pilot are complete" in body
+)
+assert (
+    body.count("Person A") == 1
+    and "Person A directed the research and revision, verified calculations against archived inputs"
+    in body
+)
+assert refs.count("Person A") == 1 and "validation and writing – review & editing" in refs
 assert all(
     t in body
     for t in [
-        "analyses are complete",
-        "We expect indirect references",
-        "Drucker (2011)",
+        "expect only partial overlap",
+        "Drucker 2011",
+        "Next, we will sample lyrics in several languages",
         "Jaccard distance",
         "Membership disagreement (%)",
         "69.39%",
+        "29.88%",
+        "three of six Gemini assessments for unconfirmed recording matches, "
+        "including one with prior exposure to the score",
+        "one abstention and six unconfirmed matches",
+        "49 of 56 assessments qualified",
+        "total across both models to 52",
+        "East or Southeast Asia",
+        "Unframed spaces have no estimate",
+        "Our October 2026 archive",
+        "primary Gemini panel",
+        "independently",
+        "without seeing",
+        "public and heritage",
+        "takes responsibility for the analysis, figures and text",
         "31.82%",
-        "All three fall outside the primary panel",
-        "679 remaining IDs came through Hong Kong",
+        "All three fell outside the main sample",
+        "Hong Kong accounts for all 679 panel IDs absent from the atlas",
         "41.04%",
         "17.28%",
         "17.23%",
@@ -190,7 +214,7 @@ assert all(
         "17%",
         "Miénteme",
         "34+35",
-        "Brussels",
+        "model or transcription errors",
         "AI assistant",
     ]
 )
@@ -203,7 +227,7 @@ def normalize(x):
 denied = re.compile(
     r"promiscuidademusical|marco\b|\b[a-z]:[\\/]|file://|github\.com|@\w+\.\w+|orcid"
     r"|private-key|vertex_1|qwen.*\.json"
-    r"|insert name|TBD|TODO|university of|affiliation|DRAFT ONLY",
+    r"|insert name|TBD|TODO|university of(?! Chicago Press)|affiliation|DRAFT ONLY",
     re.I,
 )
 assert not denied.search(plain)
@@ -219,6 +243,12 @@ assert "34 of 49" in body
 assert "Persons B and C" in refs
 peer = json.loads((e / "proposal-review.json").read_text(encoding="utf8"))
 assert peer["direct_gemini"]["agrees_at_two"] == 3
+flow = peer["assessment_flow"].values()
+assert sum(round_["total"] for round_ in flow) == 62
+assert sum(round_["scored_without_confirmed_match"] for round_ in flow) == 9
+assert sum(round_["abstentions"] for round_ in flow) == 1
+assert sum(round_["eligible"] for round_ in flow) == 52
+assert peer["markets_with_disagreement_at_least_half"] == ["ID", "JP", "PH", "SG", "TW"]
 assert peer["direct_gemini"]["in_primary_panel"] == 0
 assert peer["qwen"]["exclusive_opportunities"] == 7
 assert peer["qwen"]["archived_gemini_matching_id_and_text"] == 0
@@ -235,7 +265,7 @@ for row in peer["thresholds"]:
     assert "  ".join(columns) in body
 assert f"{peer['thresholds'][1]['equal_id_distance_pct']:.2f}%" in body
 report = {"confirmed_reviews": 49, "reviewed_texts": 49, "matching_categories": 34}
-for name, n, refcount in [("proposal", 4, 12), ("article", 9, 12), ("atlas", 3, 2)]:
+for name, n, refcount in [("proposal", 4, 13), ("article", 9, 12), ("atlas", 3, 2)]:
     path = base / (name + ".pdf")
     doc = pdf.open(path)
     assert (
@@ -283,6 +313,7 @@ for name, n, refcount in [("proposal", 4, 12), ("article", 9, 12), ("atlas", 3, 
                 "https://doi.org/",
                 "https://www.youtube.com/watch?v=",
                 "https://www.kaggle.com/datasets/",
+                "https://anonymous.4open.science/r/DH-Benelux-182F/",
                 "https://dhq-static.digitalhumanities.org/pdf/000091.pdf",
             )
         )
@@ -297,7 +328,8 @@ for name, n, refcount in [("proposal", 4, 12), ("article", 9, 12), ("atlas", 3, 
         ):
             assert "\n".join([category] + list(map(str, row + [sum(row)]))) in page
     plots = {}
-    for plot in ["atlas-map"] if name == "atlas" else ["volumes", "markets", "atlas-map"]:
+    map_file = "proposal-map" if name == "proposal" else "atlas-map"
+    for plot in [map_file] if name == "atlas" else ["volumes", "markets", map_file]:
         with pdf.open(base / "source" / (plot + ".pdf")) as fig:
             plots[plot] = fig[0].get_text().strip()
             assert plots[plot] in alltext
@@ -333,9 +365,10 @@ for name, n, refcount in [("proposal", 4, 12), ("article", 9, 12), ("atlas", 3, 
             theme_counts_checked=audit["tested_cells"],
         )
         continue
-    assert "CRediT" in alltext and alltext.count("Person A") == 1
+    assert alltext.count("CRediT") == 1
     main, reftext = alltext.split("References\n")
-    assert "Person A" not in main
+    assert reftext.count("Person A") == 1
+    assert main.count("Person A") == int(name == "proposal")
     for link in urls:
         if "doi.org" in link:
             doi = link[16:]

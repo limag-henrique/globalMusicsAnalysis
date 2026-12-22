@@ -1,0 +1,123 @@
+What Counts as Musical Promiscuity?
+The Same 17%, Different Songs
+
+Can we find songs about casual sex by searching for sexually explicit lyrics? Across 55 Spotify markets, songs about casual sex accounted for 17.28% of the streams we could classify. The figure for sexually explicit lyrics was almost identical at 17.23%. Yet about two in five streams counted by either search came from songs on just one list.
+
+Consider two songs we chose after comparing the lists. In “Miénteme”, TINI and Maria Becerra (2021) sing about lovers who agree to spend the night together and be friends again in the morning. The promise suggests a casual encounter, even though the lyric says little about sex. Yet the narrator’s lover already introduces her as a friend. The word could just as easily conceal an ongoing relationship.
+
+In “34+35”, by contrast, Ariana Grande (2020) describes a sexual act while imagining a lifetime together. A search for explicit lyrics picks up Grande’s song and misses “Miénteme”. How directly a singer describes sex tells us little about the kind of relationship the song depicts.
+
+The term “musical promiscuity” can blur that distinction and imply a judgement about reputation (Hobbs and Gallup 2011). We study sexual scripts in lyrics (Simon and Gagnon 1986) without inferring partner counts or listeners’ behaviour.
+
+Research on relationships in reggaetón (Merlyn 2020) and lyrical explicitness (Rospocher and Eksir 2023, Sticco 2026) leads us to expect only partial overlap. How much of the repertoire changes when one category stands in for the other?
+
+From lyrics to chart shares
+
+We traced how interpretations of individual lyrics (Drucker 2011) shape chart totals (Underwood 2019). Our October 2026 archive records two Gemini ratings per lyric. Casual sex covers brief or uncommitted sexual encounters, even when implied, while explicitness measures how directly the lyric describes sex, whatever the relationship.
+
+We counted substantial (2) and central (3) themes, excluding passing references (1) and absences (0). Gemini rated casual sex as central to “Miénteme” and explicitness as absent. It gave “34+35” the opposite scores.
+
+The archive records gemini-3.8-flash on Vertex AI, taxonomy v1 and prompt v2. The prompt requests textual evidence and distinguishes depiction from endorsement. Text hashes identify matching transcriptions, although providers and exact model versions per request remain unknown. Reusing scores avoided further cloud processing, but we lack energy measurements.
+
+We then matched the ratings by track ID to Spotify’s daily Top 200 (MGD+, Seufitelli et al. 2023). Each year from 2019 to 2021, markets needed at least 350 chart dates, 300 rated IDs and ratings for half their IDs or more. Chart audiences vary (Bello and Garcia 2021). South Africa was the only African market to qualify.
+
+Ratings cover 57,113 of 77,171 IDs and 70.12% of streams. Coverage rose from 66.80% in 2019 to 72.55% in 2021 and ranged from 51.21% to 78.99% across markets. Incomplete texts, failed requests and uncertain matches explain some of the missing 29.88%. Uneven coverage could bias the estimates.
+
+Where the two lists differ
+
+Figure 1. The lists share 41.32 billion streams out of 55.46 billion for casual sex and 55.29 billion for explicitness. Totals and segments are rounded separately.
+
+The striped sections almost cancel out, leaving a gap of 0.05 percentage points. Together they account for 28.10 billion streams, or 40.48% of the streams on either list.
+
+Counting tracks gives a similar result. Switching to explicitness keeps 3,851 IDs, drops 1,443 and adds 1,237. Thus 2,680 of 6,531 IDs appear on only one list, a Jaccard distance of 41.04%.
+
+“Miénteme” alone drew 259 million streams, more than the 164 million separating the lists. Without it, explicitness leads by 0.03 percentage points. By removing each track in turn, we found just 16 that could reverse the result.
+
+The near tie also depends on the cutoff (Table 1). At 2, even if both searches agreed on every unrated track, at least 6.14% of all chart streams would still appear on only one list.
+
+Table 1. Shares of rated streams, gap in percentage points and stream-weighted Jaccard distance.
+
+Minimum score  Casual sex  Explicitness  Gap (pp)  Jaccard distance
+
+1  33.36%  31.54%  1.82  27.59%
+2  17.28%  17.23%  0.05  40.48%
+3  5.01%  3.36%  1.65  57.90%
+
+Belgium and the Netherlands
+
+Figure 2. Shares of rated streams in Belgium (circles) and the Netherlands (squares). The right panel uses local stream counts for the 1,811 IDs common to both markets.
+
+The Netherlands leads for casual sex (9.36% to 8.35%) and Belgium for explicitness (8.89% to 8.39%). Belgium leads on both measures for shared tracks, suggesting that repertoire helps explain the reversal. Of 1,485 market pairs, 81 change order (5.45%), just 11 by at least one percentage point each way.
+
+International Music Promiscuity Atlas
+
+For a librarian, even a hit with millions of streams occupies one catalogue entry. We therefore counted each track ID once per market, allowing for different IDs on separate releases.
+
+In Luxembourg, switching to explicitness cuts a list of 582 entries to 579. With only 435 in common, the librarian must remove 147 and add 144. That changes 291 of 726 entries (40.08%). In Singapore the totals differ by one, yet 255 of 504 entries change (50.60%).
+
+Membership disagreement (%)
+
+Figure 3. For each market, the map shows the percentage of track IDs on either list that appear on only one. Unframed spaces have no estimate.
+
+The atlas combines Top 200 and Viral 50 charts for 68 markets from January 2017 to 13 March 2022, with Viral ending in 2021 (Dave 2022, Seufitelli et al. 2023). Of 153,501 rated IDs, 14,329 appear on at least one list and 6,165 on only one (43.02%).
+
+With 56,434 IDs in both datasets, we checked the 97,067 unique to the atlas. The proportion was similar (44.66%). Hong Kong accounts for all 679 panel IDs absent from the atlas.
+
+All five markets above 50% are in East or Southeast Asia (Indonesia, Japan, the Philippines, Singapore and Taiwan). Market location alone cannot identify a song’s language.
+
+How often did readers agree with the ratings?
+
+In our pilot, two readers each assessed at least 30 songs. They read 62 different texts, so we could measure agreement with the models but not between readers.
+
+We excluded three of six Gemini assessments for unconfirmed recording matches, including one with prior exposure to the score. In the other three, track IDs and lyric hashes matched and readers agreed on both labels. All three fell outside the main sample.
+
+We repeated the comparison with a local model, Qwen3.5-4B. After one abstention and six unconfirmed matches, 49 of 56 assessments qualified, bringing the total across both models to 52.
+
+Readers and Qwen agreed on 34 of 49 texts (69.39%), mostly because they rejected both labels for the same 27 texts. Among the other 22, agreement fell to seven (31.82%). In the seven cases where either side chose just one category, they never agreed.
+
+Although 13 track IDs appeared in both rounds, all 13 lyric hashes differed. We therefore cannot separate differences in interpretation from model or transcription errors.
+
+The chart analysis, atlas and pilot are complete. Next, we will sample lyrics in several languages from the primary Gemini panel. Two readers will independently assess the same texts without seeing the scores. We will cover all four outcomes, prioritising songs on just one list in East and Southeast Asia.
+
+What a catalogue should tell us
+
+Categories shape what people find (Bowker and Star 1999). When public and heritage catalogues change how they classify songs (Jacobs and Wallach 2021), they should list additions and removals alongside the new total.
+
+In our 15-minute oral presentation, we will ask the audience to interpret the promise of friendship in “Miénteme”, then show how it can reverse the result.
+
+Person A directed the research and revision, verified calculations against archived inputs and takes responsibility for the analysis, figures and text. An AI assistant supported analysis, code and drafting. The supplement includes the prompt, schema and calculations (Anonymous 2026).
+
+References
+
+Anonymous. 2026. Supplementary data and code. https://anonymous.4open.science/r/DH-Benelux-182F/
+
+Bello, P., and D. Garcia. 2021. Cultural divergence in popular music: The increasing diversity of music consumption on Spotify across countries. Humanities and Social Sciences Communications 8, 182. https://doi.org/10.1057/s41599-021-00855-1
+
+Bowker, G. C., and S. L. Star. 1999. Sorting Things Out: Classification and Its Consequences. MIT Press.
+
+Dave, D. 2022. Spotify Charts. Kaggle. https://www.kaggle.com/datasets/dhruvildave/spotify-charts
+
+Drucker, J. 2011. Humanities approaches to graphical display. Digital Humanities Quarterly 5 (1). https://dhq-static.digitalhumanities.org/pdf/000091.pdf
+
+Grande, A. 2020. “34+35.” Positions. Republic Records. Official video. https://www.youtube.com/watch?v=B6_iQvaIjXw
+
+Hobbs, D. R., and G. G. Gallup Jr. 2011. Songs as a medium for embedded reproductive messages. Evolutionary Psychology 9 (3), 390–416. https://doi.org/10.1177/147470491100900309
+
+Jacobs, A. Z., and H. Wallach. 2021. Measurement and fairness. Proceedings of FAccT ’21, 375–385. https://doi.org/10.1145/3442188.3445901
+
+Merlyn, M.-F. 2020. Dime lo que escuchas y te diré quién eres. Representaciones de la mujer en las 100 canciones de reggaetón más populares en 2018. Feminismo/s 35, 291–320. https://doi.org/10.14198/fem.2020.35.11
+
+Rospocher, M., and S. Eksir. 2023. Assessing fine-grained explicitness of song lyrics. Information 14 (3), 159. https://doi.org/10.3390/info14030159
+
+Seufitelli, D. B., G. P. Oliveira, M. O. Silva, and M. M. Moro. 2023. MGD+: An enhanced music genre dataset with success-based networks. Zenodo. https://doi.org/10.5281/zenodo.8086643
+
+Simon, W., and J. H. Gagnon. 1986. Sexual scripts: Permanence and change. Archives of Sexual Behavior 15, 97–120. https://doi.org/10.1007/BF01542219
+
+Sticco, I. M. 2026. Towards an LLM-based method for quantifying the sexual content in song lyrics. arXiv, preprint, version 1. https://doi.org/10.48550/arXiv.2608.08885
+
+TINI and Maria Becerra. 2021. “Miénteme.” Hollywood Records. Official video. https://www.youtube.com/watch?v=iuUEsXAAQ4g
+
+Underwood, T. 2019. Distant Horizons: Digital Evidence and Literary Change. University of Chicago Press.
+
+CRediT
+Person A contributed conceptualization, methodology, investigation, data curation, validation and writing – review & editing. Persons B and C assessed lyrics (investigation).
