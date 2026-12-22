@@ -1,11 +1,19 @@
 # Common ground without consensus?
 ## Sexual scripts, shared hits and regional divides in 24 European music markets
 
-O [artigo de 12 páginas](Shared_hits_VISTA_2027_atlas.pdf) inclui o [abstract de 273 palavras](abstract.txt). O nome do PDF foi mantido para preservar os links. O [manuscrito LaTeX](Shared_hits_VISTA_2027_atlas.tex) é a fonte da edição atual. O PDF antigo permanece localmente como registro e não integra o novo pacote. O LaTeX da pasta superior é de outra versão.
+O [artigo de 9 páginas](Shared_hits_VISTA_2027_atlas.pdf) inclui o [abstract de 291 palavras](abstract.txt). O nome do PDF foi mantido para preservar os links. O [manuscrito LaTeX](Shared_hits_VISTA_2027_atlas.tex) é a fonte da edição atual. O PDF antigo permanece localmente como registro e não integra o novo pacote. O LaTeX da pasta superior é de outra versão.
 
-## Apêndice A · Índice por mercado
+## Decomposição da mudança
 
-As páginas 10 a 12 trazem o índice exploratório de temas nas letras. O [recorte europeu](index-europe.csv) cobre os mesmos 24 mercados de 2019–2021 do artigo. O [ranking global](index-global.csv) cobre os 68 mercados do arquivo histórico, reunindo Top 200 e Viral 50 de janeiro de 2017 a 13 de março de 2022. A série Viral 50 termina em 2021. Cada ID conta uma vez por mercado em cada recorte. A cobertura varia entre mercados e modelos.
+A parcela da sobreposição geral atribuída à categoria cresceu 7,3634 pontos percentuais entre 2019 e 2020. Os dez líderes anuais contribuíram com 6,9034 pontos desse aumento. A razão calculada antes de arredondar foi 0,9375342568 (93,8%). As listas variam por ano. O resultado descreve a composição da mudança e não identifica uma causa. A Figura 2 e a Tabela 5 separam os líderes e o restante. Consulte [change.csv](change.csv) para as diferenças em frações, identificadas pelo ano final, e [decomposition.csv](decomposition.csv) para os níveis.
+
+O script revision.py parte de components.csv. Com o arquivo local recordings.parquet, extensions.py reconstrói os resultados anuais diretamente dos streams e compara os totais com decomposition.csv. Para 2020 também executa 5.000 sorteios por tema, com o limiar 2, preservando o número de IDs por alcance. As sementes 202700, 202701 e 202702 correspondem a misoginia, agência sexual e reciprocidade. Consulte [other-themes.csv](other-themes.csv). Essa comparação exploratória não corrige por múltiplos testes.
+
+As 30 posições anuais correspondem a 28 IDs. As duas fichas de reader-pilot estão em branco. Antes de coletar as 56 leituras, confirmar o texto integral e o hash, a fluência e o consentimento. Fornecer o mesmo texto aos dois leitores sem artista, previsão, posição ou respostas de terceiros. Usar a escala da seção 2, registrar reconhecimento e exposição e preservar as respostas anteriores à conciliação. A chave local fica fora da distribuição. Nenhum resultado dessas fichas entrou no artigo.
+
+## Material separado · Índice por mercado
+
+O apêndice histórico, fora do PDF da conferência, traz o índice exploratório de temas nas letras. O [recorte europeu](index-europe.csv) cobre os mesmos 24 mercados de 2019–2021 do artigo. O [ranking global](index-global.csv) cobre os 68 mercados do arquivo histórico, reunindo Top 200 e Viral 50 de janeiro de 2017 a 13 de março de 2022. A série Viral 50 termina em 2021. Cada ID conta uma vez por mercado em cada recorte. A cobertura varia entre mercados e modelos.
 
 O cálculo preserva os 17 temas e quatro grupos do índice de ranking-global/construir.py. Cada nota de 2 ou 3 indica presença. Cada grupo vale 20 unidades, divididas igualmente entre seus temas. Para cada modelo, 100 vezes a soma de unidades dividida por 80 vezes o número de IDs avaliados dá a nota de 0 a 100. O resultado principal usa a união dos IDs avaliados, cada qual com o mesmo peso. As colunas one_id e one_id_rank contêm a nota e a posição. A coluna one_id_casual_pct aplica a mesma regra ao tema sexo casual. Entre IDs comuns, fazemos a média das duas notas quando os textos coincidem e preservamos a classificação Vertex nos demais casos. Se apenas um modelo avaliou um ID, usamos essa avaliação. Os cálculos somam as unidades Vertex, as unidades exclusivas do Qwen e metade da diferença Qwen menos Vertex nos textos idênticos. O denominador é 80 vezes o número de IDs na união. O índice mede temas nas letras e não permite inferir o comportamento da população.
 
@@ -59,7 +67,7 @@ Para regenerar tudo, após extrair o ZIP, execute na raiz com Python 3.12, panda
 
     python -B artigo/shared-hits/vista-2027/atlas.py
 
-O programa gera as sete figuras, as cinco tabelas principais e as duas tabelas do apêndice a partir dos agregados e compila as 12 páginas diretamente em LaTeX. Edite o corpo no arquivo principal .tex, o resumo em abstract.txt e a bibliografia em bibliography.txt. Edite o apêndice em index-appendix.tex. Os outros arquivos .tex são gerados. A base cartográfica é [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), escala 1:50m e projeção azimutal equivalente de Lambert. O script verify.py testa as estatísticas, a cobertura, os créditos e os recortes históricos. article.py confere a ordem de leitura da página 2, os links bibliográficos, o número de páginas e o texto do resumo. As imagens de revisão são geradas em tmp.
+O programa gera as sete figuras e as cinco tabelas principais a partir dos agregados e compila as 9 páginas diretamente em LaTeX. Edite o corpo no arquivo principal .tex, o resumo em abstract.txt e a bibliografia em bibliography.txt. Edite o apêndice em index-appendix.tex. Os outros arquivos .tex são gerados. A base cartográfica é [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), escala 1:50m e projeção azimutal equivalente de Lambert. O script verify.py testa as estatísticas, a cobertura, os créditos e os recortes históricos. article.py confere a ordem de leitura da página 2, os links bibliográficos, o número de páginas e o texto do resumo. As imagens de revisão são geradas em tmp.
 
 Para reconstruir também os agregados a partir das fontes locais, na pasta deste README, antes de executar atlas.py, use PyArrow e Polars além das dependências anteriores.
 

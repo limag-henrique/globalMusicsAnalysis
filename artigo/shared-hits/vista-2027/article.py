@@ -8,40 +8,42 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pymupdf as pdf
-from country_index import generate_index
 
 TITLE = [
     "Common ground without consensus?",
-    "Sexual scripts, shared hits and regional divides",
-    "in 24 European music markets",
+    "Sexual scripts, shared hits and regional divides in 24 European music markets",
 ]
 
 
 def composition(s):
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.16), layout="constrained", sharey=True)
-    for ax, k, title, color in zip(
-        axes,
-        ["mean_rated_overlap", "joint_share_of_rated"],
-        ["Overlap of all rated tracks", "Category share of that overlap"],
-        ["#21468B", "#AE1C28"],
-        strict=True,
-    ):
-        vals = s[k].values * 100
-        ax.bar([0, 1, 2], vals, width=0.56, color=color)
-        ax.set_xticks([0, 1, 2], s.index)
-        ax.set_yticks([0, 10, 20, 30], ["0%", "10%", "20%", "30%"])
-        ax.set_ylim(0, 39)
-        ax.set_title(title, fontsize=10.4, weight="bold")
-        ax.tick_params(length=0, labelsize=9.3)
-        ax.grid(axis="y", color="#dee3e8", lw=0.6)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.0), layout="constrained")
+    x = np.arange(len(s))
+    for j, ax in enumerate(axes):
+        ax.set_xticks(x, s.index)
+        ticks = [0, 10, 20, 30] if not j else [0, 4, 8, 12]
+        ax.set_yticks(ticks, [f"{n}%" for n in ticks])
+        ax.set_ylim(0, 39 if not j else 16)
+        ax.tick_params(length=0, labelsize=9)
+        ax.grid(axis="y", color="#dee3e8", lw=.6)
         ax.set_axisbelow(True)
         for spine in ax.spines.values():
             spine.set_visible(False)
-        for i, v in enumerate(vals):
-            ax.text(i, v + 1, f"{v:.1f}%", ha="center", fontsize=9.8)
-    for ext in ["pdf", "png"]:
-        fig.savefig("composition." + ext, dpi=210, bbox_inches="tight", pad_inches=0.04)
-    plt.close(fig)
+    axes[0].set_title("Overall overlap", fontsize=10, weight="bold")
+    axes[1].set_title("Category share of overall overlap", fontsize=10, weight="bold")
+    total = 100*s.mean_rated_overlap.to_numpy()
+    axes[0].bar(x, total, width=.59, color=BLUE)
+    hits = 100*s.leaders_share_of_rated.to_numpy()
+    rest = 100*s.rest_share_of_rated.to_numpy()
+    ax = axes[1]
+    ax.bar(x, hits, width=.62, color=RED, label="Top ten")
+    ax.bar(x, rest, bottom=hits, width=.62, color="#B9CCE9", label="Rest")
+    ax.legend(loc="upper left", bbox_to_anchor=(-.03, 1.04), fontsize=8, frameon=False, handlelength=1)
+    for i in x:
+        axes[0].text(i,total[i]+1,f"{total[i]:.1f}%",ha="center",fontsize=10)
+        ax.text(i,hits[i]+rest[i]+.4,f"{hits[i]+rest[i]:.1f}%",ha="center",fontsize=9.5,weight="bold")
+        ax.text(i,hits[i]/2,f"{hits[i]:.1f}",ha="center",va="center",color="white",fontsize=8.2)
+        ax.text(i,hits[i]+rest[i]/2,f"{rest[i]:.1f}",ha="center",va="center",color="#10274A",fontsize=8.2)
+    save(fig, "composition")
 
 
 BLUE, RED = "#21468B", "#AE1C28"
@@ -200,14 +202,13 @@ def generate(summary):
     write_rows(
         "wider",
         [
-            [k, *[f"{v:.1%}" for v in summary.iloc[:, i]]]
-            for i, k in enumerate(
-                [
-                    "Mean overlap, all rated tracks",
-                    "Category share of that overlap",
-                    "Ten leaders’ share of that overlap",
-                ]
-            )
+            [label, *[f"{v:.1%}" for v in summary[col]]]
+            for col, label in [
+                ("mean_rated_overlap", "Mean overlap, all rated tracks"),
+                ("joint_share_of_rated", "Category share of that overlap"),
+                ("leaders_share_of_rated", "Annual top ten"),
+                ("rest_share_of_rated", "Rest of the category"),
+            ]
         ],
     )
     body = Path("abstract.txt").read_text(encoding="utf8").strip()
@@ -217,6 +218,7 @@ def generate(summary):
         + doi
         + "}{"
         + tex(text)
+        + r" doi:" + tex(doi)
         + r"}\par"
         for text, doi in (
             s.split("|") for s in Path("bibliography.txt").read_text(encoding="utf8").splitlines()
@@ -227,7 +229,6 @@ def generate(summary):
 
 def build(summary, regional):
     generate(summary)
-    generate_index()
     subprocess.run(["tectonic", "Shared_hits_VISTA_2027_atlas.tex"], check=True)
     with pdf.open("Shared_hits_VISTA_2027_atlas.pdf") as doc:
         print("PDF page lengths", [len(pg.get_text()) for pg in doc])
@@ -235,7 +236,7 @@ def build(summary, regional):
         preview.mkdir(exist_ok=True, parents=True)
         for page in doc:
             page.get_pixmap().save(preview / f"{page.number + 1}.png")
-        assert len(doc) == 12
+        assert len(doc) == 9
         text = " ".join(doc[1].get_text().split())
         terms = [
             "2.1",
@@ -270,14 +271,9 @@ def build(summary, regional):
 
         assert clean(Path("abstract.txt").read_text(encoding="utf8")) in clean(doc[0].get_text())
         assert len({link.get("uri") for link in doc[8].get_links() if link.get("uri")}) == 16
-        for sample, start, stop in [("europe", 9, 10), ("global", 10, 12)]:
-            rows = pd.read_csv(f"index-{sample}.csv")
-            appendix = " ".join(" ".join(doc[i].get_text().split()) for i in range(start, stop))
-            for row in rows.itertuples():
-                line = (
-                    f"{row.one_id_rank} {row.country} {row.v_n:,} {row.q_n:,} "
-                    f"{row.v_index:.2f} {row.q_index:.2f} {row.one_id:.2f} "
-                    f"{row.one_id_casual_pct:.1f}% {row.combined:.2f} {row.combined_rank}"
-                )
-                assert line in appendix, line
-        print("Verified abstract, reading order, bibliography links and 92 appendix rows.")
+        full = " ".join(page.get_text() for page in doc)
+        assert clean(" ".join(TITLE)) in clean(doc[0].get_text())
+        assert full.count("93.8%") >= 3
+        assert all("15.7%" in doc[i].get_text() for i in [0, 2, 8])
+        assert "counterculture" not in full.lower() and "Appendix A" not in full
+        print("Verified abstract, reading order, 16 DOI links and nine conference pages.")

@@ -49,19 +49,29 @@ def validate(regional, summary):
     assert audit.loc["global"].tolist() == [94, 94, 1, 89, 0, 4]
     assert audit.loc["europe"].tolist() == [19, 19, 1, 15, 0, 3]
     body = Path("abstract.txt").read_text(encoding="utf8").strip()
-    assert len(body.split()) <= 300
+    assert len(body.split()) <= 300 and "12 of 13" in body
+    delta = summary.loc[2020] - summary.loc[2019]
+    fraction = delta.leaders_share_of_rated / delta.joint_share_of_rated
+    assert f"{fraction:.1%}" in body
+    assert np.allclose(summary.joint_share_of_rated, summary.rest_share_of_rated + summary.leaders_share_of_rated)
+    extra = pd.read_csv("other-themes.csv").set_index("theme")
+    assert extra.observed.round(3).to_dict() == {"misogyny": .835, "sexual_agency": .722, "reciprocity": .588}
+    assert (extra.observed > extra.high).sum() == 1 and extra.loc["misogyny","observed"] > extra.loc["misogyny","high"]
     assert all(
         str(x) in body
         for x in [
-            "The model assigned substantial or central ratings for both sexual "
-            "explicitness and objectification to 2,289 tracks.",
-            "12 of 13",
+            "2,289 tracks for both sexual explicitness and objectification",
+            f"{stats[2]:.1%} of their original overlap within the category",
+            f"{stats[3]:.1%} for pairs across subregions",
+            "central 95% of 5,000 simulations",
             "77.0%",
             "9.8%",
             "57.3%",
             "45.6%",
+            "93.8%",
             "15.7%",
-            "17.6%",
+            "Nine listed a US artist first.",
+            "social cohesion",
             "12.9%",
             "5.5%",
             "3.2%",

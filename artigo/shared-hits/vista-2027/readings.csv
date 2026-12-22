@@ -1,0 +1,4 @@
+sample,readings,texts,exposed,reader_positive,model_positive,both_positive,model_only,both_negative
+all,78,47,30,20,25,18,7,51
+no_exposure,48,41,0,8,12,6,6,34
+confirmed_no_exposure,13,13,0,2,3,2,1,10

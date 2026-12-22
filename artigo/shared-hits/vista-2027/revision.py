@@ -28,5 +28,11 @@ def decomposition(pairs):
         (summary * 100).round(2).values,
         [[30.62, 5.52, 2.90, 53.75], [32.18, 12.88, 9.81, 77.04], [30.90, 3.24, 1.82, 56.88]],
     )
+    summary["rest_share_of_rated"] = summary.joint_share_of_rated - summary.leaders_share_of_rated
+    changes = summary[["joint_share_of_rated", "leaders_share_of_rated", "rest_share_of_rated"]].diff().iloc[1:]
+    assert np.allclose(changes.joint_share_of_rated, changes.leaders_share_of_rated + changes.rest_share_of_rated)
+    changes["leaders_fraction_of_change"] = changes.leaders_share_of_rated / changes.joint_share_of_rated
+    assert list((100 * changes.leaders_fraction_of_change).round(1)) == [93.8, 82.8]
+    changes.to_csv("change.csv")
     summary.to_csv("decomposition.csv")
     return summary

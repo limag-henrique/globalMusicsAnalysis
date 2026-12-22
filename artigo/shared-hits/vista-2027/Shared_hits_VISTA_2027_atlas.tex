@@ -20,7 +20,7 @@
 \newcommand{\plate}[2]{\par{\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1.pdf}\par}}
 \newcommand{\rows}[1]{\csname @@input\endcsname #1.tex }
 \begin{document}
-{\centering\LARGE\bfseries Common ground without consensus?\\[3pt]
+{\centering\fontsize{17}{20}\selectfont\bfseries Common ground without consensus?\\[4pt]
 \Large Sexual scripts, shared hits and regional divides\\
 in 24 European music markets\par}
 \medskip
@@ -31,14 +31,14 @@ in 24 European music markets\par}
 \noindent\textit{Keywords: social cohesion, belonging, sexual scripts, cultural circulation, Europe}\par
 \endgroup
 \medskip
-\main{1}{Can people share a song without sharing its values?}
+\main{1}{What do European music markets share?}
 Imagine two people who know the same chorus by heart. One hears someone claiming the freedom to choose a partner. The other hears a person being treated as an object. What could a song mean for social cohesion if the people who know it disagree so sharply?
 
 One possibility is that the song gives them a starting point for conversation. Star and Griesemer (1989) describe how groups can work with the same object while giving it different meanings. A familiar hit might serve as such a \emph{boundary object}. Although musical tastes can signal shared values (Boer et al., 2011), finding out whether listeners recognise a song requires a separate test (Spivack et al., 2019). Charts show where people had the opportunity to hear it.
 
 Songs about intimacy offer a way to study this possibility. They can suggest who takes the initiative, whose wishes matter and how a partner should respond. Listeners may accept or challenge these expectations, known as \emph{sexual scripts} (Simon and Gagnon, 1986). We draw on studies of gender in lyrics (Weitzer and Kubrin, 2009, Betti et al., 2023) to ask how songs carrying these scripts travel across borders (Verboord and Brandellero, 2018).
 
-We focus on tracks whose lyrics combine sexual explicitness and objectification. First, we ask how much of the listening shared across markets comes from just ten hits in this category. We then put those hits in the context of all rated music. Finally, we remove them to see whether markets in the same part of Europe still have more music in common than markets in different subregions.
+Two markets can share the same fraction of listening in successive years while sharing very different songs. We separate three questions. How much listening overlaps across markets? How much of that overlap comes from songs combining sexual explicitness and objectification? How much of the change in that share comes from each year's ten biggest hits in the category?
 
 \newpage
 \main{2}{Concepts, data and methods}
@@ -63,7 +63,7 @@ Suppose a track accounts for 8\% of plays in one market and 3\% in another. The 
 This measure is the Bray--Curtis similarity of the two sets of shares, or one minus their total variation distance, expressed as a percentage. We give equal weight to all 276 pairs. Because each market appears in 23 pairs, regression would require a method that accounts for this dependence, such as MRQAP (Dekker et al., 2007).
 
 \sub{2.4}{How closely did model and human judgements agree?}
-Across 78 human readings of 47 texts, Gemini identified 18 of 20 cases readers placed in the category and added seven. Readers had seen model answers in 30 cases. For 13 of the 48 readings with no reported exposure, we confirmed that readers and Gemini saw identical texts. They agreed that two belonged in the category and ten fell outside it. Only Gemini included the last one. This small sample cannot establish accuracy across languages.
+In 78 human readings of 47 texts, readers and Gemini shared 18 positive and 51 negative decisions. Readers had seen model answers in 30 cases. Positive agreement, twice the shared positives divided by all positive calls, was 80\% overall and 60\% in the 48 readings without reported exposure. Only 13 of those used confirmed identical texts. Both sides included two, excluded ten and disagreed on one that only Gemini included. This small sample cannot establish accuracy across languages.
 
 Before filtering by market, we matched 98 track IDs for which Gemini and Qwen rated identical lyrics. Both included one track and excluded 93. Qwen alone included four, giving 33.3\% positive agreement (Artstein and Poesio, 2008). Of the 98 matched IDs, 94 appear in the 68-market archive and 19 in the European panel.
 
@@ -80,13 +80,13 @@ Of 38,579 rated tracks, 2,289 (5.9\%) met both criteria. Casual sex was a separa
 \plate{profiles}{40mm}
 \captext{Figure 1}{Share of tracks in each group where misogyny or sexual agency played a substantial or central role.}
 
-The clearest differences appear when a track meets just one criterion. Gemini identified misogyny in 45.7\% of tracks with objectification alone and 4.4\% with explicitness alone. For agency the pattern reversed (4.0\% and 41.5\%). Requiring both criteria therefore leaves out 815 of 2,004 tracks rated for misogyny (40.7\%). Because one model produced all ratings, its errors may affect several features at once.
+Gemini flagged misogyny in 45.7\% of tracks with objectification alone and 4.4\% with explicitness alone. The pattern reversed for agency (4.0\% versus 41.5\%) and reciprocity (1.6\% versus 34.8\%). The joint rule missed 815 of 2,004 misogyny flags. The same model assigned every label, so errors may cluster.
 
-\sub{3.2}{What changed in the first pandemic year?}
+\sub{3.2}{Stable overlap, changing content}
 \plate{composition}{42mm}
-\captext{Figure 2}{The left panel shows average overlap across market pairs for all rated tracks. The right panel shows how much of that overlap came from tracks meeting both criteria.}
+\captext{Figure 2}{Left, average overlap across 276 pairs. Right, the category’s share of that overlap, split between its annual top ten by streams and all remaining qualifying tracks. The scales differ.}
 
-Overall overlap changed by less than two percentage points. Yet the category's share of that overlap more than doubled in 2020 before falling sharply in 2021. Its share of rated plays exceeded its share of rated tracks in 20 markets in 2020, compared with nine in 2019 and four in 2021.
+Overall overlap varied by just 1.6 percentage points. The category's share more than doubled in 2020, then fell to a quarter of its peak in 2021. The annual top ten accounted for \textbf{93.8\% of the rise} and 82.8\% of the subsequent fall (Table 5). In January and February 2020, before widespread lockdowns, the category already supplied 15.7\% of overall overlap.
 
 \sub{3.3}{How did missing ratings affect the comparison?}
 In 2020, overlap was 32.2\% for rated tracks, 37.8\% for unrated tracks and 33.8\% for both groups together. Using rated tracks alone understated overall overlap in all three years. We lack comparable data on the language of lyrics in the two groups, and we cannot tell how missing ratings affect each theme.
@@ -113,7 +113,7 @@ In 2020 the top ten accounted for 36.2 of the 47.0 percentage points of overlap,
 \rows{hits}\bottomrule
 \end{tabular*}\par}
 
-\emph{The Box} alone drew more than 301 million chart streams. Without it, overlap fell to 42.6\%. Removing the top three brought overlap down to 37.2\%, the top five to 32.8\% and the top twenty to 20.4\%. These comparisons hold plays of the remaining songs fixed. They cannot predict what listeners would have chosen instead.
+\emph{The Box} alone drew 301 million streams. Removing it left 42.6\% overlap. Removing three, five or twenty leaders left 37.2\%, 32.8\% or 20.4\%. These comparisons hold other plays fixed. Gemini flagged misogyny in only three of the ten leaders in 2020, representing 28.7\% of their streams.
 
 \newpage
 \main{5}{Is this concentration unusual?}
@@ -126,7 +126,7 @@ Each track kept its actual play counts in every market. We then ranked the top t
 
 In 2020, the top ten accounted for 77.0\% of overlap. The median across simulations was 69.5\%, and the middle 95\% ranged from 50.5\% to 81.7\%. The observed share fell within the simulated range in all three years.
 
-Other groups of songs with similar reach can therefore depend just as heavily on a few hits. We have little evidence that this pattern is specific to sexual content. Because we matched songs on reach, however, the comparison leaves open whether content helps a song travel farther. Nor does it establish that all catalogues behave alike.
+We repeated the 2020 comparison separately for three other labels at the same threshold, with 5,000 draws each. Agency (72.2\%) and reciprocity (58.8\%) fell inside their respective ranges. Misogyny (83.5\%) exceeded its range (30.4--79.2\%). These exploratory comparisons share tracks and model errors. They cannot isolate an effect of content.
 
 \sub{5.1}{How much do our choices affect the result?}
 \captext{Table 4}{Average overlap within the category in 2020. For each rule, we select the top ten again and compare the same pairs before and after removal. The final row ranks tracks by averaging their shares of category plays across markets.}
@@ -144,21 +144,21 @@ Across the three years, 6,577 tracks qualify if incidental references count, com
 \newpage
 \main{6}{What remains beyond the hits?}
 \sub{6.1}{How much do the same ten hits matter across all rated music?}
-The 77.0\% figure tells us how much the top ten mattered within one category. To see how much they mattered across the charts, we now divide each track's plays by all rated plays in its market. As before, we add up the smaller shares for each pair. We then compare the average contribution of the ten hits with average overlap across all rated tracks.
+We divide each track's streams by all rated streams in its market and sum the smaller shares for each pair. Each group's share is its mean contribution divided by mean overall overlap. Unlike the removal experiment, this calculation keeps the full rated denominator.
 
-\captext{Table 5}{The first row gives average overlap across all rated tracks. The next two rows show how much of it came from the category and from its ten biggest hits. The category total already includes those hits.}
+\captext{Table 5}{The final two rows split the category share. We rank qualifying IDs by pooled streams each year. The 30 positions represent 28 distinct IDs.}
 {\centering\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule Measure & 2019 & 2020 & 2021\\\midrule
 \rows{wider}\bottomrule
 \end{tabular*}\par}
 
-In 2020 the category accounted for 12.9\% of all overlap in rated music. Its top ten alone accounted for 9.8\%, nearly one tenth of the total. Given how widely these songs circulated, what did markets still share within the category once we removed them?
+From 2019 to 2020 the category gained 7.3634 percentage points of overall overlap. Its annual leaders gained 6.9034 points and the rest gained 0.4600. Dividing the first component by the total change gives \textbf{93.8\%} using unrounded shares. This comparison allows the leaders to change each year.
 
 \sub{6.2}{Did markets in the same region still share more music?}
-\plate{evidence-map}{115mm}
+\plate{evidence-map}{106mm}
 \captext{Figure 5}{Average overlap within the category between each market and its 23 partners in 2020, after removing the top ten and recalculating shares. Grey areas fall outside the study. Boundaries from Natural Earth, 1:50m, Lambert azimuthal equal-area projection.}
 
-For the 67 pairs in the same subregion, average overlap fell from 56.1\% to 32.1\%. For the 209 pairs across subregions, it fell from 44.1\% to 20.1\%. The gap therefore stayed close to twelve percentage points. Yet pairs within subregions kept 57.3\% of their original overlap, compared with 45.6\% for pairs across subregions. As a result, the ratio of the two averages rose from 1.27 to 1.60.
+Removing the leaders reduced overlap within the category by about 24 points in both groups. The gap between 67 within-subregion pairs and 209 cross-subregion pairs barely changed (11.96 to 12.05 points). The groups retained 57.3\% and 45.6\% of their initial overlap respectively, raising the ratio of their means from 1.27 to 1.60.
 
 \newpage
 \sub{6.3}{Which pairs account for the pattern?}
@@ -185,23 +185,22 @@ Spain and Hungary illustrate a different point. Similar shares of tracks can mas
 How much do shared songs narrow these differences? This time, we removed every rated track that appeared in both markets of a pair, even those outside the category. In the Netherlands and Romania example, that meant setting aside 501 tracks in each market. Across all pairs, the average absolute difference in the category's share of rated tracks widened from 2.7 to 4.0 percentage points.
 
 \newpage
-\main{7}{Shared recordings and the limits of shared meaning}
-In 2020, ten hits accounted for 77.0\% of shared listening within the category and 9.8\% across all rated music. Once we set those hits aside, the gap between pairs within and across subregions stayed near twelve percentage points. Yet markets in the same subregion kept a larger fraction of what they had shared. A few widely played songs can make that regional pattern harder to see.
+\main{7}{How much depends on ten songs?}
+In 2020, ten hits supplied 9.8\% of all rated overlap and 77.0\% within the category. The annual top ten accounted for 93.8\% of the rise in the category's share from 2019 to 2020. A stable level of shared listening can conceal a large shift in content concentrated in very few recordings. Such concentration also appeared in catalogues matched for size and reach.
 
-The first pandemic year also stands out for the mix of songs people shared. The category already accounted for 15.7\% of overall overlap in January and February, before widespread lockdowns. Italy introduced local restrictions in late February (Bosa et al., 2022). The monthly share peaked in July at 17.6\%. The rise was already under way before March, and the charts cannot isolate the effect of lockdowns.
+The first pandemic year also stands out for the mix of songs people shared. The category already accounted for 15.7\% of overall overlap in January and February, before widespread lockdowns. Italy introduced local restrictions in late February (Bosa et al., 2022). The charts cannot isolate the effect of lockdowns.
 
-Where did these hits come from? Six artists associated with the US music scene held nine of the ten lead credits. The exception, ROSALÍA's \emph{TKN}, features Travis Scott. These credits show why American influence remains relevant (Achterberg et al., 2011) even as local streaming grows (Way et al., 2020). Ten songs tell us little about the origins of the rest of Europe's music.
+Six acts associated with the US music scene led nine of the ten hits. The exception, ROSALÍA's \emph{TKN}, features Travis Scott. These credits show why American influence remains relevant (Achterberg et al., 2011) even as local streaming grows (Way et al., 2020).
 
-Social cohesion involves relationships and a sense of belonging (Chan et al., 2006, Schiefer and van der Noll, 2017). A play alone tells us little about either, but a song familiar across borders gives us a place to start. In a media literacy workshop, listeners could discuss whose wishes they hear in the chorus and who gets to choose. Researchers could then ask whether listeners can understand one another's interpretations even when they disagree.
+Social cohesion involves relationships and a sense of belonging (Chan et al., 2006, Schiefer and van der Noll, 2017). In a media literacy workshop, listeners could discuss whose wishes they hear in the chorus and who gets to choose. Researchers could then ask whether listeners can understand one another's interpretations even when they disagree.
 
 \sub{7.1}{Data and reproducibility}
-The package includes aggregate data, figure scripts, sources for artist credits and the LaTeX text. Each simulation uses its calendar year as the random seed. Recreating the aggregates requires the local research archives.
+The package includes aggregates, figure scripts, credit sources and LaTeX. The main simulations use the year as the seed. Recomputing aggregates requires the local archives.
 
 \medskip
 \noindent\textbf{References}\par
 \begingroup
-\fontsize{9}{10.4}\selectfont\parskip=1.6pt\raggedright
+\fontsize{9}{9.9}\selectfont\parskip=0.8pt\raggedright
 \input{references.tex}
 \endgroup
-\input{index-appendix.tex}
 \end{document}

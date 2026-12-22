@@ -110,10 +110,35 @@ artigo/*.toc
 scratch/
 *.tmp
 *.bak
-*.zip
 .ipynb_checkpoints/
 
 
 # Runtime data: publish verified CSV gzip snapshots instead.
 *.csv
 data/derived/lyrics/gemini_annotations.jsonl
+
+# VISTA aggregate inputs and results only
+!/artigo/shared-hits/vista-2027/components.csv
+!/artigo/shared-hits/vista-2027/coverage-check.csv
+!/artigo/shared-hits/vista-2027/credits.csv
+!/artigo/shared-hits/vista-2027/decomposition.csv
+!/artigo/shared-hits/vista-2027/change.csv
+!/artigo/shared-hits/vista-2027/index-audit.csv
+!/artigo/shared-hits/vista-2027/matched.csv
+!/artigo/shared-hits/vista-2027/monthly.csv
+!/artigo/shared-hits/vista-2027/other-themes.csv
+!/artigo/shared-hits/vista-2027/periods.csv
+!/artigo/shared-hits/vista-2027/profiles-check.csv
+!/artigo/shared-hits/vista-2027/readings.csv
+!/artigo/shared-hits/vista-2027/regions.csv
+!/artigo/shared-hits/vista-2027/sensitivity.csv
+!/artigo/shared-hits/vista-2027/window.csv
+!/artigo/shared-hits/vista-2027/atlas.csv
+!/artigo/shared-hits/tables/groups.csv
+!/artigo/shared-hits/tables/circulation.csv
+!/artigo/shared-hits/tables/leaders.csv
+!/artigo/shared-hits/tables/markets.csv
+!/artigo/shared-hits/tables/pairs.csv
+!/artigo/vista-evs-research/europe-geo.csv
+!/artigo/shared-hits/vista-2027/reader-pilot/blank-*.csv
+/artigo/shared-hits/vista-2027/reader-pilot/private-key.csv
